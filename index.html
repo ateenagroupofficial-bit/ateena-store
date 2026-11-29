@@ -2833,6 +2833,17 @@ animation:finSectionIn .4s cubic-bezier(.22,1,.36,1) both;
   #tbl-keuangan .fin-badge,#tbl-keuangan .badge{white-space:nowrap}
 }
 
+@media(max-width:768px){
+  #tbl-lr-compare,#tbl-lr-compare tbody,#tbl-lr-compare tr,#tbl-lr-compare td,#tbl-lr-order,#tbl-lr-order tbody,#tbl-lr-order tr,#tbl-lr-order td{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box}
+  #tbl-lr-compare,#tbl-lr-order{table-layout:auto!important;border-collapse:separate!important;border-spacing:0!important;font-size:11.5px!important}
+  #tbl-lr-compare thead,#tbl-lr-order thead{display:none!important}
+  #tbl-lr-compare tbody tr,#tbl-lr-order tbody tr{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 10px 8px;margin:0 0 8px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  #tbl-lr-compare tbody td,#tbl-lr-order tbody td{display:flex!important;align-items:center;justify-content:space-between;gap:8px;padding:4px 0!important;border-bottom:1px dashed rgba(148,163,184,.18)!important;text-align:right!important;white-space:normal!important;line-height:1.35}
+  #tbl-lr-compare tbody td:last-child,#tbl-lr-order tbody td:last-child{border-bottom:none!important;padding-bottom:0!important}
+  #tbl-lr-compare tbody td::before,#tbl-lr-order tbody td::before{content:attr(data-label);flex:0 0 82px;max-width:82px;color:var(--mt);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left;line-height:1.3}
+  #tbl-lr-compare tbody td[data-label="Customer"],#tbl-lr-order tbody td[data-label="Customer"]{word-break:break-word;align-items:flex-start}
+  #tbl-lr-compare .fin-badge,#tbl-lr-compare .badge,#tbl-lr-order .fin-badge,#tbl-lr-order .badge{white-space:nowrap;font-size:9px!important;padding:2px 6px!important}
+}
 body.dark .fin-stat-card{background:var(--sf)}
 body.dark .fin-list{background:var(--sf)}
 body.dark .fin-list-total{background:var(--sf2)}
@@ -7888,7 +7899,7 @@ _Ateena Clothing Store_</textarea>
     <div class="fin-panel">
       <div class="fin-panel-hdr"><div class="fin-panel-title"><svg class="pico-inline sm" aria-hidden="true" focusable="false"><use href="#ico-document"></use></svg> Order dengan HPP Lengkap</div><div class="fin-panel-sub">Ketuk baris untuk buka Detail Profit</div></div>
       <div class="tbl-wrap">
-        <table class="fin-table">
+        <table class="fin-table" id="tbl-lr-compare">
           <thead><tr><th>Order</th><th>Customer</th><th class="num">Omzet</th><th class="num">HPP</th><th class="num">Laba</th><th class="num">Margin</th><th>Status</th></tr></thead>
           <tbody id="lr-compare-tbl"></tbody>
         </table>
@@ -7901,7 +7912,7 @@ _Ateena Clothing Store_</textarea>
     <div class="fin-panel">
       <div class="fin-panel-hdr"><div class="fin-panel-title"><svg class="pico-inline sm" aria-hidden="true" focusable="false"><use href="#ico-box"></use></svg> Order &amp; Piutang Bulan Ini</div><div class="fin-panel-sub" id="lr-order-sub"></div></div>
       <div class="tbl-wrap">
-        <table class="fin-table">
+        <table class="fin-table" id="tbl-lr-order">
           <thead><tr><th>Order</th><th>Customer</th><th class="num">Total</th><th class="num">Dibayar</th><th class="num">Sisa</th><th>Status</th><th>HPP</th></tr></thead>
           <tbody id="lr-order-tbl"></tbody>
         </table>
@@ -21465,11 +21476,11 @@ function renderLabaRugi(){
       var laba=(+r.o.total||0)-r.c.totalBiaya;
       var mg=(+r.o.total||0)>0?laba/(+r.o.total||0)*100:0;
       return '<tr style="cursor:pointer" onclick="openProfitDetail('+r.o.id+')">'
-        +'<td class="mono">'+r.o.noOrder+'</td><td style="font-weight:700">'+escHtml(r.o.nama)+'</td>'
-        +'<td class="num">'+fmt(r.o.total)+'</td><td class="num" style="color:var(--r)">'+fmt(r.c.totalBiaya)+'</td>'
-        +'<td class="num" style="color:'+(laba>=0?'var(--g)':'var(--r)')+'">'+fmt(laba)+'</td>'
-        +'<td class="num">'+mg.toFixed(1)+'%</td>'
-        +'<td><span class="fin-badge ok">Lengkap</span></td></tr>';
+        +'<td class="mono" data-label="Order">'+escHtml(String(r.o.noOrder||''))+'</td><td data-label="Customer" style="font-weight:700">'+escHtml(String(r.o.nama||''))+'</td>'
+        +'<td class="num" data-label="Omzet">'+fmt(r.o.total)+'</td><td class="num" data-label="HPP" style="color:var(--r)">'+fmt(r.c.totalBiaya)+'</td>'
+        +'<td class="num" data-label="Laba" style="color:'+(laba>=0?'var(--g)':'var(--r)')+';font-weight:800">'+fmt(laba)+'</td>'
+        +'<td class="num" data-label="Margin">'+mg.toFixed(1)+'%</td>'
+        +'<td data-label="Status"><span class="fin-badge ok">Lengkap</span></td></tr>';
     }).join(''):'<tr><td colspan="7"><div class="fin-row-empty">📋 Belum ada order dengan HPP lengkap bulan ini</div></td></tr>';
   }
   var compareSub=document.getElementById('lr-compare-sub'); if(compareSub) compareSub.textContent=x.op.complete.length+'/'+x.op.count+' order · '+BULAN[lrViewMonth]+' '+lrViewYear;
@@ -21491,11 +21502,11 @@ function renderLabaRugi(){
       var c=finOrderCost(o);
       var sisa=Math.max(0,sisaBayar(o));
       return '<tr>'
-        +'<td class="mono">'+o.noOrder+'</td><td style="font-weight:700">'+escHtml(o.nama)+'</td>'
-        +'<td class="num">'+fmt(o.total)+'</td><td class="num" style="color:var(--g)">'+fmt(totalBayar(o))+'</td>'
-        +'<td class="num" style="color:'+(sisa>0?'var(--r)':'var(--mt)')+'">'+fmt(sisa)+'</td>'
-        +'<td><span class="badge b-'+String(o.status||'').toLowerCase().replace(/\s+/g,'-')+'">'+o.status+'</span></td>'
-        +'<td>'+(c.complete?'<span class="fin-badge ok">Lengkap</span>':'<span class="fin-badge warn">HPP belum diisi</span>')+'</td></tr>';
+        +'<td class="mono" data-label="Order">'+escHtml(String(o.noOrder||''))+'</td><td data-label="Customer" style="font-weight:700">'+escHtml(String(o.nama||''))+'</td>'
+        +'<td class="num" data-label="Total">'+fmt(o.total)+'</td><td class="num" data-label="Dibayar" style="color:var(--g)">'+fmt(totalBayar(o))+'</td>'
+        +'<td class="num" data-label="Sisa" style="color:'+(sisa>0?'var(--r)':'var(--mt)')+'">'+fmt(sisa)+'</td>'
+        +'<td data-label="Status"><span class="badge b-'+String(o.status||'').toLowerCase().replace(/\s+/g,'-')+'">'+escHtml(String(o.status||''))+'</span></td>'
+        +'<td data-label="HPP">'+(c.complete?'<span class="fin-badge ok">Lengkap</span>':'<span class="fin-badge warn">HPP belum diisi</span>')+'</td></tr>';
     }).join(''):'<tr><td colspan="7"><div class="fin-row-empty">📦 Belum ada order bulan ini</div></td></tr>';
   }
   var orderSub=document.getElementById('lr-order-sub'); if(orderSub) orderSub.textContent=x.op.count+' order · HPP lengkap '+x.op.complete.length+'/'+x.op.count;
