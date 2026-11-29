@@ -4945,35 +4945,35 @@ body.dark #page-gaji>.topbar.page-header-card{
   <!-- MORE MENU OVERLAY -->
   <div id="pwa-more-overlay" onclick="pwaCloseMore()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8000;"></div>
   <!-- MORE MENU PANEL -->
-  <div id="pwa-more-panel" style="display:none;position:fixed;bottom:54px;left:0;right:0;z-index:8001;background:var(--sf);border-radius:18px 18px 0 0;border-top:2px solid var(--p1);padding:14px 12px 12px;max-height:calc(100vh - 120px);overflow-y:auto;-webkit-overflow-scrolling:touch;">
+  <div id="pwa-more-panel" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:8001;background:var(--sf);border-radius:18px 18px 0 0;border-top:2px solid var(--p1);padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 60px);overflow-y:auto;-webkit-overflow-scrolling:touch;">
     <div style="text-align:center;font-size:9px;color:var(--mt);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-weight:700;">Semua Menu</div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
-      <button class="pwa-more-btn" onclick="pwaNavMore('dashboard')">📊<br>Dashboard</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('kalkulator')">🧮<br>Kalkulator Pesanan</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('hppdtf')">🖨️<br>DTF Costing</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('order')">📋<br>Order</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('siapdiambil')">📦<br>Siap Ambil</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('antrian')">⚡<br>Antrian</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('produksi')">🏭<br>Produksi</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('invoice')">🧾<br>Invoice</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('customer')">👥<br>Customer</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('kasir')">📖<br>Jurnal Umum</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('absensi')">🗓️<br>Absensi</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('rekapdesain')">🎨<br>Rekap Desain</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('gaji')">💵<br>Gaji</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('rekap')">📈<br>Rekap</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('keuangan')">💰<br>Keuangan</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('labarugi')">📄<br>Laba Rugi</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('neraca')">⚖️<br>Neraca</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('analitik')">📊<br>Analitik</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('stok')">📦<br>Stok Barang</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('database')">🗄️<br>Database</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('pengaturan')">⚙️<br>Pengaturan</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('approvals')">✅<br>Approval</button>
-      <button class="pwa-more-btn" onclick="pwaNavMore('akun')">🪪<br>Akun Karyawan</button>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+      <button class="pwa-more-btn" onclick="pwaNavMore('dashboard')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg></span><span class="pmb-lbl">Dashboard</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('kalkulator')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-calculator"></use></svg></span><span class="pmb-lbl">Kalkulator</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('hppdtf')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-printer"></use></svg></span><span class="pmb-lbl">DTF Costing</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('order')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg></span><span class="pmb-lbl">Order</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('siapdiambil')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-box"></use></svg></span><span class="pmb-lbl">Siap Ambil</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('antrian')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-bolt"></use></svg></span><span class="pmb-lbl">Antrian</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('produksi')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-factory"></use></svg></span><span class="pmb-lbl">Produksi</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('invoice')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-document"></use></svg></span><span class="pmb-lbl">Invoice</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('customer')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-user-check"></use></svg></span><span class="pmb-lbl">Customer</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('kasir')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-book"></use></svg></span><span class="pmb-lbl">Jurnal Umum</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('absensi')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-calendar"></use></svg></span><span class="pmb-lbl">Absensi</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('rekapdesain')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-palette"></use></svg></span><span class="pmb-lbl">Rekap Desain</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('gaji')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg></span><span class="pmb-lbl">Gaji</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('rekap')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg></span><span class="pmb-lbl">Rekap</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('keuangan')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg></span><span class="pmb-lbl">Keuangan</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('labarugi')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-document"></use></svg></span><span class="pmb-lbl">Laba Rugi</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('neraca')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-scale"></use></svg></span><span class="pmb-lbl">Neraca</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('analitik')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg></span><span class="pmb-lbl">Analitik</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('stok')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-box"></use></svg></span><span class="pmb-lbl">Stok Barang</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('database')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-archive"></use></svg></span><span class="pmb-lbl">Database</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('pengaturan')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-settings"></use></svg></span><span class="pmb-lbl">Pengaturan</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('approvals')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg></span><span class="pmb-lbl">Approval</span></button>
+      <button class="pwa-more-btn" onclick="pwaNavMore('akun')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-user"></use></svg></span><span class="pmb-lbl">Akun</span></button>
     </div>
-    <button onclick="pwaCloseMore();roleLogout()" style="width:100%;margin-top:10px;padding:10px;border:none;background:var(--r2);border-radius:10px;color:var(--r);font-size:13px;font-weight:800;cursor:pointer;">🚪 Log Out</button>
-    <button onclick="pwaCloseMore()" style="width:100%;margin-top:8px;padding:9px;border:none;background:var(--sf2);border-radius:10px;color:var(--mt);font-size:12px;font-weight:700;cursor:pointer;">✕ Tutup</button>
+    <button onclick="pwaCloseMore();roleLogout()" style="width:100%;margin-top:10px;padding:10px;border:none;background:var(--r2);border-radius:10px;color:var(--r);font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><svg aria-hidden="true" focusable="false" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#ico-logout"></use></svg>Log Out</button>
+    <button onclick="pwaCloseMore()" style="width:100%;margin-top:8px;padding:9px;border:none;background:var(--sf2);border-radius:10px;color:var(--mt);font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
   </div>
 </div>
 
@@ -4992,20 +4992,20 @@ body.dark #page-gaji>.topbar.page-header-card{
     <button class="mob-nav-btn" id="emn-more" onclick="empMoreOpen()"><span class="mni"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16'/></svg><svg class="mni-solid" viewBox='0 0 24 24' aria-hidden='true'><path d='M4 6.05h16v1.9H4V6.05Zm0 5h16v1.9H4v-1.9Zm0 5h16v1.9H4v-1.9Z'/></svg></span>Menu</button>
   </div>
   <div id="emp-more-overlay" onclick="empMoreClose()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8000;"></div>
-  <div id="emp-more-panel" style="display:none;position:fixed;bottom:54px;left:0;right:0;z-index:8001;background:var(--sf);border-radius:18px 18px 0 0;border-top:2px solid var(--p1);padding:14px 12px 12px;max-height:calc(100vh - 120px);overflow-y:auto;-webkit-overflow-scrolling:touch;">
+  <div id="emp-more-panel" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:8001;background:var(--sf);border-radius:18px 18px 0 0;border-top:2px solid var(--p1);padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 60px);overflow-y:auto;-webkit-overflow-scrolling:touch;">
     <div style="text-align:center;font-size:9px;color:var(--mt);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-weight:700;">Menu Karyawan</div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
-      <button class="pwa-more-btn" onclick="empMoreNav('empdash')">🏠<br>Beranda</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('order')">📋<br>Order</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('kalkulator')">🧮<br>Kalkulator Pesanan</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('empbayar')">💵<br>Bayar</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('kasir')">📖<br>Jurnal Umum</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('shift')">🕒<br>Shift</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('empactivity')">📜<br>Aktivitas</button>
-      <button class="pwa-more-btn" onclick="empMoreNav('empprofil')">🪪<br>Profil</button>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+      <button class="pwa-more-btn" onclick="empMoreNav('empdash')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-home"></use></svg></span><span class="pmb-lbl">Beranda</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('order')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg></span><span class="pmb-lbl">Order</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('kalkulator')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-calculator"></use></svg></span><span class="pmb-lbl">Kalkulator</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('empbayar')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg></span><span class="pmb-lbl">Bayar</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('kasir')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-book"></use></svg></span><span class="pmb-lbl">Jurnal Umum</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('shift')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-clock"></use></svg></span><span class="pmb-lbl">Shift</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('empactivity')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-history"></use></svg></span><span class="pmb-lbl">Aktivitas</span></button>
+      <button class="pwa-more-btn" onclick="empMoreNav('empprofil')"><span class="pmb-ico"><svg aria-hidden="true" focusable="false"><use href="#ico-user"></use></svg></span><span class="pmb-lbl">Profil</span></button>
     </div>
-    <button onclick="empMoreClose();roleLogout()" style="width:100%;margin-top:10px;padding:10px;border:none;background:var(--r2);border-radius:10px;color:var(--r);font-size:13px;font-weight:800;cursor:pointer;">🚪 Log Out</button>
-    <button onclick="empMoreClose()" style="width:100%;margin-top:8px;padding:9px;border:none;background:var(--sf2);border-radius:10px;color:var(--mt);font-size:12px;font-weight:700;cursor:pointer;">✕ Tutup</button>
+    <button onclick="empMoreClose();roleLogout()" style="width:100%;margin-top:10px;padding:10px;border:none;background:var(--r2);border-radius:10px;color:var(--r);font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><svg aria-hidden="true" focusable="false" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><use href="#ico-logout"></use></svg>Log Out</button>
+    <button onclick="empMoreClose()" style="width:100%;margin-top:8px;padding:9px;border:none;background:var(--sf2);border-radius:10px;color:var(--mt);font-size:12px;font-weight:700;cursor:pointer;">Tutup</button>
   </div>
 </div>
 
@@ -27017,11 +27017,15 @@ window.addEventListener("beforeunload",flushPendingCloudSync);
 <!-- KALC FAB + POPUP (mobile only) -->
 <style>.pwa-more-btn {
 background:var(--sf2); border:1px solid var(--bd); border-radius:10px;
-padding:9px 4px; display:flex; flex-direction:column; align-items:center;
-gap:5px; font-size:9px; color:var(--tx); cursor:pointer; font-family:inherit;
-line-height:1.3;
+padding:6px 2px 5px; display:flex; flex-direction:column; align-items:center;
+gap:0; font-size:9px; font-weight:700; color:var(--tx); cursor:pointer; font-family:inherit;
+line-height:1.1; transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .15s,border-color .15s;
 }
-.pwa-more-btn:active { background:var(--p2); }</style>
+.pwa-more-btn:active { background:var(--p3); border-color:rgba(59,108,246,.2); transform:scale(.96); }
+.pwa-more-btn .pmb-ico{width:30px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--p4);color:var(--p1);flex-shrink:0}
+.pwa-more-btn .pmb-ico svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pwa-more-btn .pmb-ico svg .fill{fill:currentColor;stroke:none}
+.pwa-more-btn span.pmb-lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px;margin-top:-1px}</style>
 <style id="kalc-pos-style">
 /* ================= KALKULATOR POS v2 ================= */
 #page-kalkulator .kalc-page-head{align-items:center;margin-bottom:16px}
