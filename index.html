@@ -7674,13 +7674,14 @@ _Ateena Clothing Store_</textarea>
     <div class="page-sub" id="prod-greeting">Daftar order yang perlu diproses</div>
     <div class="ops-hero-stats">
       <div class="ops-hero-stat"><strong id="prod-hero-proses">0</strong><span>Perlu diproses</span></div>
-      <div class="ops-hero-stat"><strong id="prod-hero-selesai">0</strong><span>Selesai</span></div>
+      <div class="ops-hero-stat"><strong id="prod-hero-selesai">0</strong><span>Selesai / Diambil</span></div>
     </div>
   </div>
   <div class="prod-toolbar">
     <button class="prod-tab active" id="prod-tab-proses" onclick="prodSetTab('proses')">🔧 Perlu Diproses</button>
-    <button class="prod-tab" id="prod-tab-selesai" onclick="prodSetTab('selesai')">✅ Selesai</button>
+    <button class="prod-tab" id="prod-tab-selesai" onclick="prodSetTab('selesai')">Selesai / Diambil</button>
   </div>
+  <div id="prod-garapan-warning"></div>
   <div id="prod-list"></div>
 </div>
 
@@ -8310,6 +8311,7 @@ _Ateena Clothing Store_</textarea>
     <div class="ab-text"><b>Upah garapan</b> otomatis dari menu <b>Catat Produksi</b> (semua item sablon/DTF, tarif per pcs, dibagi rata; bordir tidak dihitung). <b>Isi Kuantitas</b> untuk barokah manual/desain. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
   </div>
 
+  <div id="gaji-garapan-warning"></div>
   <!-- TABEL UTAMA: Kuantitas & Gaji -->
   <div class="card">
     <div class="card-header gaji-main-header">
@@ -8764,8 +8766,25 @@ _Ateena Clothing Store_</textarea>
 <div class="modal-overlay" id="modal-prod-log">
   <div class="modal" style="width:420px;padding:24px">
     <button class="modal-close" onclick="closeModal('modal-prod-log')">✕</button>
-    <div class="modal-title">📝 Catat Produksi</div>
+    <div class="modal-title" id="prod-log-title">Catat Produksi</div>
     <div style="font-size:12px;color:var(--mt);margin-bottom:18px" id="prod-log-order-info">Order</div>
+    <div class="rd-field-group" id="prod-koreksi-group" style="display:none">
+      <div class="alert-banner" style="margin-bottom:12px;background:linear-gradient(135deg,#fff7ed,#fff);border-color:#fdba74">
+        <div class="ab-icon">!</div>
+        <div class="ab-text" style="font-size:11.5px">Koreksi hanya untuk <b>order bulan ini</b> dan khusus <b>owner</b>. Perubahan dicatat di audit.</div>
+      </div>
+      <label class="rd-field-label">Catatan Produksi yang Dikoreksi</label>
+      <div class="modal-field" style="margin-bottom:8px">
+        <div class="modal-field-ico">&#9998;</div>
+        <div class="modal-field-inner"><select id="prod-koreksi-log-select" onchange="prodKoreksiLogChanged()"></select></div>
+      </div>
+      <label class="rd-field-label">Alasan Koreksi <span class="rd-required">*</span></label>
+      <div class="modal-field" style="margin-bottom:0" id="prod-koreksi-alasan-field">
+        <div class="modal-field-ico">!</div>
+        <div class="modal-field-inner"><input id="prod-koreksi-alasan" placeholder="Misal: lupa memasukkan karyawan" oninput="clearFieldError('prod-koreksi-alasan')"></div>
+      </div>
+      <div class="rd-field-error" id="prod-koreksi-alasan-err">Alasan koreksi wajib diisi</div>
+    </div>
 
     <div class="rd-field-group">
       <label class="rd-field-label">Karyawan yang Mengerjakan <span class="rd-required">*</span></label>
@@ -8810,11 +8829,23 @@ _Ateena Clothing Store_</textarea>
 
     <div class="btn-row">
       <button class="btn btn-ghost" onclick="closeModal('modal-prod-log')">Batal</button>
-      <button class="btn btn-primary" onclick="prodSimpanLog()" style="flex:1;justify-content:center">Simpan Catatan</button>
+      <button class="btn btn-primary" id="prod-log-save-btn" onclick="prodSimpanLog()" style="flex:1;justify-content:center">Simpan Catatan</button>
     </div>
   </div>
 </div>
 
+  <!-- MODAL PERINGATAN GARAPAN -->
+<div class="modal-overlay" id="modal-garapan-warning">
+  <div class="modal" style="width:420px;padding:24px">
+    <div class="modal-title" style="color:var(--y)">Garapan Belum Lengkap</div>
+    <div id="garapan-warning-msg" style="font-size:12.5px;line-height:1.65;color:var(--tx);margin:10px 0 18px"></div>
+    <div class="btn-row" style="flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="prodWarningBatal()">Batal</button>
+      <button class="btn btn-primary" id="garapan-warning-catat" onclick="prodWarningCatat()">Catat Produksi</button>
+      <button class="btn" id="garapan-warning-lanjut" onclick="prodWarningLanjut()" style="background:var(--y);color:#fff;border-color:transparent">Tetap Selesaikan</button>
+    </div>
+  </div>
+</div>
   <!-- MODAL KASIR -->
 <div class="modal-overlay" id="modal-kasir">
     <div class="modal kasir-add-modal">
@@ -11225,14 +11256,20 @@ window.addEventListener('resize',function(){ if(statusPopoverEl) closeStatusPopo
 function ubahStatus(id,v){
   const o=orders.find(x=>x.id===id);
   if(!authSession()){showAuthGate();return;}
+  if(!o) return;
+  var apply=function(){ ubahStatusApply(o,v); };
+  if((v==='Selesai'||v==='Diambil') && prodWarnGarapanSebelumStatus(o,v,apply)) return;
+  apply();
+}
+function ubahStatusApply(o,v){
   if(o){
     const prev=o.status;
     o.status=v;
-    auditLog('status_order_diubah',{orderId:id,noOrder:o.noOrder,dari:prev,ke:v});
+    auditLog('status_order_diubah',{orderId:o.id,noOrder:o.noOrder,dari:prev,ke:v});
     // Refresh halaman yang aktif (dash atau order)
     if(typeof renderOrder==='function'){ try{ renderOrder(); }catch(e){} }
     if(document.getElementById('dash-tbl')){ try{ renderDash(); }catch(e){} }
-    if(v==="Selesai"&&prev!=="Selesai"&&o.hp) bukaWASelesai(id);
+    if(v==="Selesai"&&prev!=="Selesai"&&o.hp) bukaWASelesai(o.id);
     // Notifikasi status berubah
     if(v==="Selesai"&&prev!=="Selesai"){
       showNotif('📦 Pesanan Selesai Diproduksi!', o.nama+' — '+o.noOrder+' siap diambil');
@@ -15086,6 +15123,10 @@ function simpanEdit(){
     if(_normK.changed) notifLenganDikoreksi(o.noOrder);
     closeModal("modal-edit");
     renderOrder();
+    if((o.status==='Selesai'||o.status==='Diambil') && prevStatus!==o.status && prodGarapanKurang(o)>0){
+      setTimeout(function(){ prodNotifGarapanKurang(o); }, 500);
+    }
+    if(typeof renderGarapanWarning==='function') renderGarapanWarning();
     return;
   }
   // Owner: simpan penuh + audit sebelum/sesudah untuk perubahan harga
@@ -15123,6 +15164,10 @@ function simpanEdit(){
   closeModal("modal-edit");
   renderOrder();
   if(_normProduk.changed) notifLenganDikoreksi(o.noOrder);
+  if((o.status==='Selesai'||o.status==='Diambil') && prevStatus!==o.status && prodGarapanKurang(o)>0){
+    setTimeout(function(){ prodNotifGarapanKurang(o); }, 500);
+  }
+  if(typeof renderGarapanWarning==='function') renderGarapanWarning();
   // WA notif jika status berubah ke Selesai
   if(prevStatus!=="Selesai"&&o.status==="Selesai"&&o.hp){
     bukaWASelesai(o.id);
@@ -22679,6 +22724,7 @@ function renderGaji(){
   if(lbl) lbl.textContent=BULAN[gajiViewMonth]+' '+gajiViewYear;
 
   gajiRenderTarifStrip();
+  if(typeof renderGarapanWarning==='function') renderGarapanWarning();
 
   ['split-modal','split-csr','split-saham','split-pengelola'].forEach(function(id,i){
     var el=document.getElementById(id);
@@ -24087,10 +24133,16 @@ function renderSiapDiambil(){
 
 function tandaiDiambil(id){
   const o=orders.find(x=>x.id===id);if(!o)return;
+  var doTake=function(){
+    o.status="Diambil";
+    autoSave();
+    renderSiapDiambil();
+    renderDash();
+    if(typeof renderGarapanWarning==='function') renderGarapanWarning();
+  };
+  if(prodWarnGarapanSebelumStatus(o,'Diambil',doTake)) return;
   if(!confirm(`Tandai order ${o.noOrder} - ${o.nama} sudah diambil?`))return;
-  o.status="Diambil";
-  renderSiapDiambil();
-  renderDash();
+  doTake();
 }
 
 // ===== ANTRIAN PRODUKSI =====
@@ -24239,6 +24291,52 @@ function prodPcsTercatat(o){
     return s+(eligible?(+l.pcs||0):0);
   },0);
 }
+function prodIsOwner(){
+  return !(typeof userRole!=='undefined' && userRole==='karyawan');
+}
+function prodOrderBulanIni(o,refDate){
+  var now=refDate||new Date();
+  var y=now.getFullYear(), m=now.getMonth();
+  var raw=String((o&&o.tgl)||'').trim();
+  var p=raw.split('-');
+  if(p.length>=2 && +p[0]===y && (+p[1]-1)===m) return true;
+  return ((o&&o.produksiLog)||[]).some(function(l){return prodLogBulanCocok(l,o,y,m);});
+}
+function prodGarapanTercatatUpah(o){
+  return ((o&&o.produksiLog)||[]).reduce(function(s,l){
+    return s+(l&&l.upah?(+l.upah.pcs||0):0);
+  },0);
+}
+function prodGarapanKurang(o){
+  var pcs=prodHitungPcsSablonOrder(o);
+  if(!pcs) return 0;
+  return Math.max(0,pcs-prodGarapanTercatatUpah(o));
+}
+function prodGarapanBelumLengkapList(refDate){
+  var now=refDate||new Date();
+  return (typeof orders!=='undefined'?orders:[]).filter(function(o){
+    if(!o || o.status==='Dibatalkan') return false;
+    if(o.status!=='Selesai' && o.status!=='Diambil') return false;
+    if(!prodOrderBulanIni(o,now)) return false;
+    return prodGarapanKurang(o)>0;
+  });
+}
+function prodIsAkhirBulan(refDate){
+  var d=refDate||new Date();
+  var day=d.getDate();
+  return day>=25 && day<=30;
+}
+function prodAktorNama(){
+  try{
+    var s=sessionValidate();
+    if(s) return s.role==='owner'?'Owner':(s.name||s.empId||'Owner');
+  }catch(e){}
+  return 'Owner';
+}
+function prodNotifGarapanKurang(o){
+  var kurang=prodGarapanKurang(o);
+  if(kurang>0) showNotif('Peringatan Garapan','Order '+(o.noOrder||'')+' masih '+kurang+' pcs belum ada upah karyawan. Gunakan Koreksi Produksi (owner, bulan ini).');
+}
 function prodCariKaryawan(nama){
   var n=String(nama||'').trim().toLowerCase();
   if(!n) return null;
@@ -24375,6 +24473,78 @@ function prodUpdateUpahPreview(){
     +'<div style="font-size:11px;color:var(--mt);margin-top:2px">'+pcs+' pcs × '+fmt(tarif)+' ÷ '+n+' karyawan = <b>'+fmt(per[0]||0)+'/orang</b>'+(pcs%n?' · pembulatan rata':'')+'</div>';
 }
 
+function renderGarapanWarning(refDate){
+  var ids=['prod-garapan-warning','gaji-garapan-warning'];
+  var now=refDate||new Date();
+  var list=prodIsAkhirBulan(now)?prodGarapanBelumLengkapList(now):[];
+  var html='';
+  if(list.length){
+    var isOwner=prodIsOwner();
+    var rows=list.slice(0,5).map(function(o){
+      var kurang=prodGarapanKurang(o);
+      var btn=isOwner?'<button class="btn btn-sm" onclick="prodOpenLog('+o.id+',true)">Koreksi</button>':'';
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(217,119,6,.18)">'
+        +'<div style="min-width:0"><div style="font-weight:800;font-size:12px">'+escHtml(o.noOrder||'-')+' - '+escHtml(o.nama||'-')+'</div>'
+        +'<div style="font-size:11px;color:var(--mt)">'+kurang+' pcs belum ada upah - status '+escHtml(o.status)+'</div></div>'
+        +btn+'</div>';
+    }).join('');
+    html='<div class="alert-banner" style="margin-bottom:12px;background:linear-gradient(135deg,#fff7ed,#fff);border-color:#fdba74">'
+      +'<div class="ab-icon" style="background:#f59e0b;color:#fff">!</div>'
+      +'<div class="ab-text" style="width:100%"><b>Perhatian akhir bulan (tanggal '+now.getDate()+'):</b> '+list.length+' order bulan ini belum lengkap upah garapannya. Segera isi sebelum rekap gaji.'
+      +'<div style="margin-top:6px">'+rows+'</div>'
+      +(list.length>5?'<div style="font-size:11px;color:var(--mt);padding-top:6px">+'+(list.length-5)+' order lainnya</div>':'')
+      +'</div></div>';
+  }
+  ids.forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=html;});
+}
+let prodGarapanWarningProceed=null;
+let prodGarapanWarningOrderId=null;
+function prodWarnGarapanSebelumStatus(o,nextStatus,onProceed){
+  if(!o || (nextStatus!=='Selesai' && nextStatus!=='Diambil')) return false;
+  var pcs=prodHitungPcsSablonOrder(o);
+  var kurang=prodGarapanKurang(o);
+  if(pcs<=0 || kurang<=0) return false;
+  prodGarapanWarningProceed=onProceed||null;
+  prodGarapanWarningOrderId=o.id;
+  var isDone=(o.status==='Selesai'||o.status==='Diambil');
+  var bisaKoreksi=isDone && prodOrderBulanIni(o);
+  var msg=document.getElementById('garapan-warning-msg');
+  if(msg) msg.innerHTML='Order <b>'+escHtml(o.noOrder||'-')+'</b> - '+escHtml(o.nama||'-')+' memiliki <b>'+pcs+' pcs sablon/DTF</b>, tetapi <b>'+kurang+' pcs</b> belum punya catatan upah karyawan.'
+    +'<div style="margin-top:8px;font-size:11.5px;color:var(--mt)">'+(isDone?(bisaKoreksi?'Gunakan <b>Koreksi Produksi</b> (khusus owner, bulan ini).':'Order ini bukan order bulan ini, jadi koreksi produksi tidak tersedia.'):'Catat produksi dulu agar upah masuk ke rekap gaji.')+'</div>';
+  var catat=document.getElementById('garapan-warning-catat');
+  if(catat){
+    var canCatat=isDone?(prodIsOwner()&&bisaKoreksi):true;
+    catat.style.display=canCatat?'inline-flex':'none';
+    catat.textContent=isDone?'Koreksi Produksi':'Catat Produksi';
+  }
+  var lanjut=document.getElementById('garapan-warning-lanjut');
+  if(lanjut) lanjut.textContent=nextStatus==='Diambil'?'Tetap Diambil':'Tetap Selesaikan';
+  openModal('modal-garapan-warning');
+  return true;
+}
+function prodWarningBatal(){
+  closeModal('modal-garapan-warning');
+  prodGarapanWarningProceed=null; prodGarapanWarningOrderId=null;
+  try{ if(typeof renderOrder==='function') renderOrder(); }catch(e){}
+  try{ if(typeof renderProduksi==='function') renderProduksi(); }catch(e){}
+  try{ if(typeof renderAntrian==='function') renderAntrian(); }catch(e){}
+  try{ if(typeof renderSiapDiambil==='function') renderSiapDiambil(); }catch(e){}
+}
+function prodWarningCatat(){
+  var id=prodGarapanWarningOrderId;
+  closeModal('modal-garapan-warning');
+  prodGarapanWarningProceed=null; prodGarapanWarningOrderId=null;
+  if(!id) return;
+  var o=(typeof orders!=='undefined'?orders:[]).find(function(x){return x.id===id;});
+  var mode=!!(o&&(o.status==='Selesai'||o.status==='Diambil'));
+  prodOpenLog(id,mode);
+}
+function prodWarningLanjut(){
+  var fn=prodGarapanWarningProceed;
+  closeModal('modal-garapan-warning');
+  prodGarapanWarningProceed=null; prodGarapanWarningOrderId=null;
+  if(typeof fn==='function') fn();
+}
 function prodSetTab(tab){
   prodActiveTab=tab;
   document.getElementById('prod-tab-proses').classList.toggle('active',tab==='proses');
@@ -24385,8 +24555,9 @@ function prodSetTab(tab){
 function renderProduksi(){
   const listEl=document.getElementById('prod-list');
   if(!listEl) return;
+  if(typeof renderGarapanWarning==='function') renderGarapanWarning();
   var prodProsesEl=document.getElementById('prod-hero-proses'); if(prodProsesEl) prodProsesEl.textContent=orders.filter(function(o){return o.status==='DP'||o.status==='Produksi';}).length;
-  var prodSelesaiEl=document.getElementById('prod-hero-selesai'); if(prodSelesaiEl) prodSelesaiEl.textContent=orders.filter(function(o){return o.status==='Selesai';}).length;
+  var prodSelesaiEl=document.getElementById('prod-hero-selesai'); if(prodSelesaiEl) prodSelesaiEl.textContent=orders.filter(function(o){return o.status==='Selesai'||o.status==='Diambil';}).length;
 
   const greetEl=document.getElementById('prod-greeting');
   if(greetEl){
@@ -24397,10 +24568,10 @@ function renderProduksi(){
 
   const list=prodActiveTab==='proses'
     ? orders.filter(o=>o.status==='DP'||o.status==='Produksi')
-    : orders.filter(o=>o.status==='Selesai').slice().reverse().slice(0,30);
+    : orders.filter(o=>o.status==='Selesai'||o.status==='Diambil').slice().reverse().slice(0,30);
 
   if(!list.length){
-    listEl.innerHTML=`<div class="empty"><div class="ei">${prodActiveTab==='proses'?'🎉':'📭'}</div><p>${prodActiveTab==='proses'?'Semua order sudah diproses!':'Belum ada order selesai'}</p></div>`;
+    listEl.innerHTML='<div class="empty"><div class="ei">-</div><p>'+(prodActiveTab==='proses'?'Semua order sudah diproses!':'Belum ada order selesai/diambil')+'</p></div>';
     return;
   }
 
@@ -24417,39 +24588,38 @@ function renderProduksi(){
     if(o.eta){
       diffDays=Math.ceil((new Date(o.eta)-today2)/(1000*60*60*24));
       const cls=diffDays<0?'overdue':diffDays<=1?'soon':'';
-      const txt=diffDays<0?`⚠️ Lewat ${Math.abs(diffDays)} hari`:diffDays===0?'🚨 Hari ini!':diffDays===1?'Besok':`${diffDays} hari lagi`;
-      deadlineHtml=`<div class="prod-deadline"><div class="prod-deadline-lbl">Deadline</div><div class="prod-deadline-val ${cls}">${txt}</div></div>`;
+      const txt=diffDays<0?('Lewat '+Math.abs(diffDays)+' hari'):diffDays===0?'Hari ini!':diffDays===1?'Besok':(diffDays+' hari lagi');
+      deadlineHtml='<div class="prod-deadline"><div class="prod-deadline-lbl">Deadline</div><div class="prod-deadline-val '+cls+'">'+txt+'</div></div>';
     }
     const isOverdue=diffDays!==null&&diffDays<0&&prodActiveTab==='proses';
     const logs=o.produksiLog||[];
     const totalPcsLogged=logs.reduce((s,l)=>s+(l.pcs||0),0);
     const sudahPacking=logs.some(l=>l.packing);
-
-    return `<div class="prod-card ${isOverdue?'overdue':''}">
-      <div class="prod-card-hdr">
-        <div>
-          <div class="prod-card-no">${o.noOrder} · ${o.tgl}</div>
-          <div class="prod-card-cust">${o.nama}</div>
-        </div>
-        ${deadlineHtml}
-      </div>
-      <div class="prod-produk">${fmtProdukLines(o.produk,3)}</div>
-      ${logs.length?`<div class="prod-log-list">${logs.map(l=>{
-        const multi=(l.workers&&l.workers.length>1);
-        const isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
-        const upahTxt=(!isEmp && l.upah && +l.upah.total>0)?` · upah ${fmt(l.upah.total)}`:'';
-        const splitTxt=(!isEmp && l.upah && (l.upah.split||[]).length>1)?` (${fmt(l.upah.split[0].upah)}/orang)`:'';
-        return `<div class="prod-log-item"><span class="pli-ico">${l.packing?'📦':(multi?'👥':'✂️')}</span><span><b>${escHtml(l.nama)}</b> — ${l.pcs} pcs${l.packing?' · sudah packing':''}${multi?' · '+l.workers.length+' karyawan':''}${upahTxt}${splitTxt}</span></div>`;
-      }).join('')}</div>`:''}
-      ${prodActiveTab==='proses'?`
-      <div class="prod-card-actions">
-        <button class="btn" onclick="prodOpenLog(${o.id})">📝 Catat Produksi</button>
-        <button class="btn btn-success" onclick="prodTandaiSelesai(${o.id})">✅ Selesai</button>
-      </div>`:`<div style="font-size:11px;color:var(--mt);text-align:center">Total dicatat: ${totalPcsLogged} pcs${sudahPacking?' · ✓ sudah packing':''}</div>`}
-    </div>`;
+    const kurang=prodGarapanKurang(o);
+    const isOwner=prodIsOwner();
+    const bisaKoreksi=isOwner && prodOrderBulanIni(o) && prodHitungPcsSablonOrder(o)>0;
+    const statusBadge='<span style="font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;background:'+(o.status==='Diambil'?'#e5e7eb':'#dcfce7')+';color:'+(o.status==='Diambil'?'#475569':'#166534')+'">'+escHtml(o.status)+'</span>';
+    const logHtml=logs.length?'<div class="prod-log-list">'+logs.map(l=>{
+      const multi=(l.workers&&l.workers.length>1);
+      const isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
+      const upahTxt=(!isEmp && l.upah && +l.upah.total>0)?(' - upah '+fmt(l.upah.total)):'';
+      const splitTxt=(!isEmp && l.upah && (l.upah.split||[]).length>1)?(' ('+fmt(l.upah.split[0].upah)+'/orang)'):'';
+      const koreksiTxt=(l.koreksi?' - koreksi':'');
+      return '<div class="prod-log-item"><span class="pli-ico">'+(l.packing?'P':(multi?'2':'1'))+'</span><span><b>'+escHtml(l.nama)+'</b> - '+l.pcs+' pcs'+(l.packing?' - sudah packing':'')+(multi?' - '+l.workers.length+' karyawan':'')+upahTxt+splitTxt+koreksiTxt+'</span></div>';
+    }).join('')+'</div>':'';
+    const footer=prodActiveTab==='proses'
+      ? '<div class="prod-card-actions"><button class="btn" onclick="prodOpenLog('+o.id+')">Catat Produksi</button><button class="btn btn-success" onclick="prodTandaiSelesai('+o.id+')">Selesai</button></div>'
+      : '<div style="font-size:11px;color:var(--mt);text-align:center">Total dicatat: '+totalPcsLogged+' pcs'+(sudahPacking?' - sudah packing':'')
+        +(kurang>0?'<div style="color:#b45309;font-weight:800;margin-top:6px">'+kurang+' pcs belum ada upah karyawan</div>':'')
+        +(bisaKoreksi?'<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="prodOpenLog('+o.id+',true)">Koreksi Produksi</button>':'')
+        +'</div>';
+    return '<div class="prod-card '+(isOverdue?'overdue':'')+'">'
+      +'<div class="prod-card-hdr"><div><div class="prod-card-no">'+escHtml(o.noOrder)+' - '+escHtml(o.tgl)+'</div><div class="prod-card-cust">'+escHtml(o.nama)+'</div></div>'
+      +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+statusBadge+deadlineHtml+'</div></div>'
+      +'<div class="prod-produk">'+fmtProdukLines(o.produk,3)+'</div>'
+      +logHtml+footer+'</div>';
   }).join('');
 }
-
 function prodAddWorkerRow(nama, focus){
   const wrap=document.getElementById('prod-nama-field');
   if(!wrap) return;
@@ -24482,39 +24652,141 @@ function prodRemoveWorkerRow(btn){
   if(typeof prodUpdateUpahPreview==='function') prodUpdateUpahPreview();
 }
 
-function prodOpenLog(orderId){
+let prodLogKoreksi=false;
+let prodKoreksiLogIndex=-1;
+
+function prodKoreksiLogsCurrent(o){
+  var now=new Date(); var y=now.getFullYear(), m=now.getMonth();
+  return ((o&&o.produksiLog)||[]).map(function(l,i){return {log:l,index:i};}).filter(function(x){
+    return prodLogBulanCocok(x.log,o,y,m);
+  });
+}
+function prodKoreksiLogLabel(l){
+  var d=null;
+  if(l&&l.waktu){ var dt=new Date(l.waktu); if(!isNaN(dt.getTime())) d=dt; }
+  var tgl=d?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'}):'-';
+  var upah=(l&&l.upah)?('upah '+fmt(l.upah.total)):'belum ada upah';
+  return tgl+' - '+(l.nama||'Tanpa nama')+' - '+(+l.pcs||0)+' pcs - '+upah;
+}
+function prodFillKoreksiLogSelect(o){
+  var sel=document.getElementById('prod-koreksi-log-select');
+  if(!sel) return;
+  var rows=prodKoreksiLogsCurrent(o);
+  var sisa=Math.max(0,prodHitungPcsSablonOrder(o)-prodPcsTercatat(o));
+  var opts=[];
+  rows.forEach(function(x){
+    opts.push('<option value="'+x.index+'">'+escHtml(prodKoreksiLogLabel(x.log))+'</option>');
+  });
+  if(sisa>0 || !rows.length){
+    opts.push('<option value="-1">+ Tambah catatan produksi baru'+(sisa>0?' ('+sisa+' pcs sisa)':'')+'</option>');
+  }
+  sel.innerHTML=opts.join('');
+  var pick=-1;
+  for(var i=rows.length-1;i>=0;i--){ if(!rows[i].log.upah){ pick=rows[i].index; break; } }
+  if(pick<0 && rows.length) pick=rows[rows.length-1].index;
+  if(pick>=0) sel.value=String(pick); else sel.value='-1';
+  prodKoreksiLogIndex=pick;
+}
+function prodKoreksiLogChanged(){
+  var o=orders.find(function(x){return x.id===prodLogOrderId;});
+  if(!o) return;
+  var sel=document.getElementById('prod-koreksi-log-select');
+  var idx=sel?parseInt(sel.value,10):-1;
+  if(isNaN(idx)) idx=-1;
+  prodKoreksiLogIndex=idx;
+  var wrap=document.getElementById('prod-nama-field');
+  if(wrap) wrap.innerHTML='';
+  var l=idx>=0?o.produksiLog[idx]:null;
+  var pcsSablon=prodHitungPcsSablonOrder(o);
+  var canUpah=pcsSablon>0;
+  var hint=document.getElementById('prod-upah-pcs-hint');
+  if(l){
+    var names=(l.workers&&l.workers.length?l.workers:[l.nama||'']).filter(function(n){return String(n||'').trim();});
+    if(!names.length) names=[''];
+    names.forEach(function(n){prodAddWorkerRow(n,false);});
+    document.getElementById('prod-pcs').value=l.pcs||'';
+    document.getElementById('prod-packing').checked=!!l.packing;
+    var enabled=document.getElementById('prod-upah-enabled');
+    if(enabled) enabled.checked=!!l.upah || canUpah;
+    prodFillTarifSelect();
+    if(l.upah){
+      var tsel=document.getElementById('prod-tarif-select');
+      var hasOpt=!!(tsel && Array.prototype.some.call(tsel.options,function(op){return op.value===l.upah.tarifId;}));
+      if(tsel){
+        if(l.upah.tarifId && l.upah.tarifId!=='manual' && hasOpt) tsel.value=l.upah.tarifId;
+        else { tsel.value='manual'; var man=document.getElementById('prod-tarif-manual'); if(man) man.value=l.upah.tarifPerPcs||''; }
+        prodTarifChanged();
+      }
+    }
+    if(hint) hint.textContent=' - koreksi catatan '+(l.waktu?new Date(l.waktu).toLocaleDateString('id-ID',{day:'2-digit',month:'short'}):'-')+' - '+(+l.pcs||0)+' pcs';
+  } else {
+    prodAddWorkerRow('',false);
+    var sisa=Math.max(0,pcsSablon-prodPcsTercatat(o));
+    document.getElementById('prod-pcs').value=sisa>0?sisa:'';
+    document.getElementById('prod-packing').checked=false;
+    var enabled=document.getElementById('prod-upah-enabled');
+    if(enabled) enabled.checked=canUpah;
+    prodFillTarifSelect();
+    if(hint) hint.textContent=canUpah?(' - '+pcsSablon+' pcs sablon/DTF - tambah catatan baru'):'';
+  }
+  clearFieldError('prod-nama'); clearFieldError('prod-pcs');
+  prodUpdateUpahPreview();
+}
+
+function prodOpenLog(orderId,koreksi){
   prodLogOrderId=orderId;
   const o=orders.find(x=>x.id===orderId);
   if(!o) return;
-  document.getElementById('prod-log-order-info').textContent=o.noOrder+' — '+o.nama;
+  var isKoreksi=!!koreksi;
+  if(isKoreksi){
+    if(!prodIsOwner()){ showNotif('Akses Ditolak','Koreksi produksi hanya untuk owner.'); return; }
+    if(o.status!=='Selesai' && o.status!=='Diambil'){ showNotif('Bukan Order Selesai','Koreksi hanya untuk order Selesai/Diambil.'); return; }
+    if(!prodOrderBulanIni(o)){ showNotif('Koreksi Ditolak','Koreksi hanya untuk order bulan ini.'); return; }
+    if(prodHitungPcsSablonOrder(o)<=0){ showNotif('Tidak Ada Sablon','Order ini tidak punya item sablon/DTF.'); return; }
+  }
+  prodLogKoreksi=isKoreksi;
+  prodKoreksiLogIndex=-1;
+  var title=document.getElementById('prod-log-title');
+  if(title) title.textContent=isKoreksi?'Koreksi Produksi':'Catat Produksi';
+  var saveBtn=document.getElementById('prod-log-save-btn');
+  if(saveBtn) saveBtn.textContent=isKoreksi?'Simpan Koreksi':'Simpan Catatan';
+  var kg=document.getElementById('prod-koreksi-group');
+  if(kg) kg.style.display=isKoreksi?'block':'none';
+  var alasan=document.getElementById('prod-koreksi-alasan'); if(alasan) alasan.value='';
+  clearFieldError('prod-koreksi-alasan');
+  document.getElementById('prod-log-order-info').textContent=o.noOrder+' - '+o.nama;
   const wrap=document.getElementById('prod-nama-field');
   if(wrap) wrap.innerHTML='';
-  prodAddWorkerRow('', false);
   document.getElementById('prod-pcs').value='';
   document.getElementById('prod-packing').checked=false;
   clearFieldError('prod-nama'); clearFieldError('prod-pcs');
   const dl=document.getElementById('prod-karyawan-list');
-  if(dl) dl.innerHTML=(typeof karyawanData!=='undefined'?karyawanData:[]).map(k=>`<option value="${escHtml(k.nama)}">`).join('');
+  if(dl) dl.innerHTML=(typeof karyawanData!=='undefined'?karyawanData:[]).map(k=>'<option value="'+escHtml(k.nama)+'">').join('');
 
-  // Upah garapan: semua item sablon/DTF (bordir tidak dihitung).
   var pcsSablon=prodHitungPcsSablonOrder(o);
   var canUpah=pcsSablon>0;
-  var sudah=prodPcsTercatat(o);
-  var sisa=Math.max(0,pcsSablon-sudah);
   var group=document.getElementById('prod-upah-group');
   var enabled=document.getElementById('prod-upah-enabled');
   if(group) group.style.display=canUpah?'block':'none';
   if(enabled) enabled.checked=canUpah;
-  var hint=document.getElementById('prod-upah-pcs-hint');
-  if(hint){
-    hint.textContent=canUpah
-      ? ('· '+pcsSablon+' pcs sablon/DTF'+(sudah?' · sudah tercatat '+sudah+' pcs':'')+(sisa===0?' · sisa 0 pcs':''))
-      : '';
-  }
-  if(canUpah){
-    document.getElementById('prod-pcs').value=sisa>0?sisa:'';
-    prodFillTarifSelect();
-    prodUpdateUpahPreview();
+  if(isKoreksi){
+    prodFillKoreksiLogSelect(o);
+    prodKoreksiLogChanged();
+  } else {
+    prodAddWorkerRow('',false);
+    var sudah=prodPcsTercatat(o);
+    var sisa=Math.max(0,pcsSablon-sudah);
+    var hint=document.getElementById('prod-upah-pcs-hint');
+    if(hint){
+      hint.textContent=canUpah
+        ? (' - '+pcsSablon+' pcs sablon/DTF'+(sudah?' - sudah tercatat '+sudah+' pcs':'')+(sisa===0?' - sisa 0 pcs':''))
+        : '';
+    }
+    if(canUpah){
+      document.getElementById('prod-pcs').value=sisa>0?sisa:'';
+      prodFillTarifSelect();
+      prodUpdateUpahPreview();
+    }
   }
   openModal('modal-prod-log');
   setTimeout(()=>{const el=wrap?wrap.querySelector('.prod-worker-name'):null;if(el)el.focus();},300);
@@ -24533,19 +24805,40 @@ function prodSimpanLog(){
   });
   const pcs=+document.getElementById('prod-pcs').value||0;
   const packing=document.getElementById('prod-packing').checked;
+  const isKoreksi=!!prodLogKoreksi;
+  let alasan='';
   let hasError=false;
   if(!names.length){showFieldError('prod-nama');hasError=true;}else{clearFieldError('prod-nama');}
   if(pcs<=0){showFieldError('prod-pcs');hasError=true;}else{clearFieldError('prod-pcs');}
+  if(isKoreksi){
+    alasan=(document.getElementById('prod-koreksi-alasan').value||'').trim();
+    if(!alasan){showFieldError('prod-koreksi-alasan');hasError=true;}else{clearFieldError('prod-koreksi-alasan');}
+  }
   if(hasError) return;
 
   const o=orders.find(x=>x.id===prodLogOrderId);
   if(!o) return;
+  if(isKoreksi){
+    if(!prodIsOwner() || (o.status!=='Selesai'&&o.status!=='Diambil') || !prodOrderBulanIni(o)){
+      showNotif('Koreksi Ditolak','Koreksi hanya untuk owner, order Selesai/Diambil, dan bulan ini.');
+      return;
+    }
+  }
   if(!o.produksiLog) o.produksiLog=[];
+  const pcsSablon=prodHitungPcsSablonOrder(o);
+  if(isKoreksi){
+    var otherPcs=0;
+    (o.produksiLog||[]).forEach(function(l,i){ if(i!==prodKoreksiLogIndex) otherPcs+=(+l.pcs||0); });
+    if(pcs+otherPcs>pcsSablon){
+      showNotif('Pcs Melebihi Order','Total pcs produksi tidak boleh melebihi '+pcsSablon+' pcs sablon/DTF.');
+      return;
+    }
+  }
   const namaGabung=names.join(' & ');
   const workerIds=names.map(function(n){var k=prodCariKaryawan(n);return k?k.id:'';});
   const isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
   const enabled=document.getElementById('prod-upah-enabled');
-  const canUpah=!!(enabled && enabled.checked && prodHitungPcsSablonOrder(o)>0);
+  const canUpah=!!(enabled && enabled.checked && pcsSablon>0);
   const tarif=canUpah?prodGetTarifPerPcs():0;
   let upah=null;
   if(canUpah && tarif>0 && pcs>0 && names.length){
@@ -24567,29 +24860,60 @@ function prodSimpanLog(){
       split:names.map(function(n,i){ return {id:workerIds[i]||'', nama:n, pcs:pcsShare, upah:shares[i]}; })
     };
   }
+  if(isKoreksi && !upah){
+    showNotif('Upah Belum Diisi','Aktifkan hitung upah dan pilih tarif untuk menyimpan koreksi.');
+    return;
+  }
   const entry={nama:namaGabung, workers:names, workerIds:workerIds, pcs:pcs, packing:packing, waktu:new Date().toISOString()};
   if(upah) entry.upah=upah;
-  o.produksiLog.push(entry);
-  if(o.status==='DP') o.status='Produksi';
+  if(isKoreksi){
+    const aktor=prodAktorNama();
+    const nowIso=new Date().toISOString();
+    entry.koreksi=true; entry.koreksiAlasan=alasan; entry.koreksiOleh=aktor; entry.koreksiWaktu=nowIso;
+    var target=prodKoreksiLogIndex>=0?o.produksiLog[prodKoreksiLogIndex]:null;
+    if(target){
+      target.nama=entry.nama;
+      target.workers=entry.workers;
+      target.workerIds=entry.workerIds;
+      target.pcs=entry.pcs;
+      target.packing=entry.packing;
+      target.upah=upah;
+      target.koreksi=true;
+      target.koreksiAlasan=alasan;
+      target.koreksiOleh=aktor;
+      target.koreksiWaktu=nowIso;
+      auditLog('koreksi_produksi',{orderId:o.id,noOrder:o.noOrder,logIndex:prodKoreksiLogIndex,pcs:pcs,upah:upah.total,alasan:alasan});
+    } else {
+      o.produksiLog.push(entry);
+      auditLog('koreksi_produksi_baru',{orderId:o.id,noOrder:o.noOrder,pcs:pcs,upah:upah.total,alasan:alasan});
+    }
+  } else {
+    o.produksiLog.push(entry);
+    if(o.status==='DP') o.status='Produksi';
+  }
   autoSave();
   closeModal('modal-prod-log');
+  prodLogKoreksi=false;
+  prodKoreksiLogIndex=-1;
   renderProduksi();
-  var notifMsg=namaGabung+' — '+pcs+' pcs'+(packing?' · sudah packing':'');
-  if(upah && !isEmp) notifMsg+=' · upah '+fmt(upah.total);
-  showNotif('✅ Produksi Dicatat', notifMsg);
+  if(typeof renderGarapanWarning==='function') renderGarapanWarning();
+  var notifMsg=namaGabung+' - '+pcs+' pcs'+(packing?' - sudah packing':'');
+  if(upah && !isEmp) notifMsg+=' - upah '+fmt(upah.total);
+  showNotif(isKoreksi?'Koreksi Produksi Disimpan':'Produksi Dicatat', notifMsg);
 }
-
 function prodTandaiSelesai(orderId){
   const o=orders.find(x=>x.id===orderId);
   if(!o) return;
-  confirmAction('Tandai Selesai Produksi?','Order '+o.noOrder+' — '+o.nama+' akan ditandai selesai diproduksi.',function(){
+  var doFinish=function(){
     o.status='Selesai';
     autoSave();
     renderProduksi();
-    showNotif('🎉 Order Selesai Diproduksi',o.noOrder+' — '+o.nama);
-  });
+    if(typeof renderGarapanWarning==='function') renderGarapanWarning();
+    showNotif('Order Selesai Diproduksi',o.noOrder+' - '+o.nama);
+  };
+  if(prodWarnGarapanSebelumStatus(o,'Selesai',doFinish)) return;
+  confirmAction('Tandai Selesai Produksi?','Order '+o.noOrder+' - '+o.nama+' akan ditandai selesai diproduksi.',doFinish);
 }
-
 // ===== ============================================================ =====
 // ===== TAHAP E: MODUL OTENTIKASI, PERAN, AUDIT, PERSETUJUAN, SHIFT =====
 // ===== (fitur baru — data lama tidak disentuh)                     =====
@@ -25542,11 +25866,15 @@ function empCatatBayar(){
   if(metodeLabel==='Cash'){ kasirAutoTambah(o.id,payIdx,tglBayar,nominal,o.nama,o.noOrder,finalKet,'kas_toko'); }
   else { kasirAutoTambah(o.id,payIdx,tglBayar,nominal,o.nama,o.noOrder,finalKet,'rekening_modal'); }
   var kid=kasirAutoId(o.id,payIdx); var kr=(kasirData||[]).find(t=>t.id===kid); if(kr){kr.createdBy=s.empId;kr.ts=Date.now();saveKasir();}
+  var prevStatus=o.status;
   if(isLunas(o)&&o.status!=='Diambil')o.status='Selesai';
   auditLog('pembayaran_dicatat',{orderId:o.id,noOrder:o.noOrder,nominal:nominal,metode:metodeLabel,trxId:trxId});
   autoSave();
   showNotif('✅ Pembayaran Dicatat',fmt(nominal)+' · '+o.noOrder);
   renderEmpBayar();
+  if(prevStatus!=='Selesai' && o.status==='Selesai' && prodGarapanKurang(o)>0){
+    setTimeout(function(){ prodNotifGarapanKurang(o); }, 500);
+  }
 }
 
 // -- Shift & kas karyawan --
@@ -25818,6 +26146,12 @@ function empMoreNav(page){empMoreClose();navToPage(page);}
 
 function ubahStatusAntrian(id,v){
   const o=orders.find(x=>x.id===id);
+  if(!o) return;
+  var apply=function(){ ubahStatusAntrianApply(o,v); };
+  if((v==='Selesai'||v==='Diambil') && prodWarnGarapanSebelumStatus(o,v,apply)) return;
+  apply();
+}
+function ubahStatusAntrianApply(o,v){
   if(o){
     const prev=o.status;
     o.status=v;
