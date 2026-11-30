@@ -8307,7 +8307,7 @@ _Ateena Clothing Store_</textarea>
   <!-- Panduan singkat + ringkasan tarif berjalan -->
   <div class="alert-banner" style="background:linear-gradient(135deg,#e8efff,#fff);border-color:#afc8ff">
     <div class="ab-icon">💡</div>
-    <div class="ab-text"><b>Upah garapan</b> otomatis dari menu <b>Catat Produksi</b> (kaos sablon, tarif per pcs, dibagi rata). <b>Isi Kuantitas</b> untuk barokah manual/desain. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
+    <div class="ab-text"><b>Upah garapan</b> otomatis dari menu <b>Catat Produksi</b> (semua item sablon/DTF, tarif per pcs, dibagi rata; bordir tidak dihitung). <b>Isi Kuantitas</b> untuk barokah manual/desain. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
   </div>
 
   <!-- TABEL UTAMA: Kuantitas & Gaji -->
@@ -22764,7 +22764,7 @@ function renderGaji(){
     +'<td style="text-align:right;font-weight:900;color:var(--g)" id="gaji-footer-total">-</td>'
     +'<td></td>'
     +'</tr></tfoot></table></div>';
-  html+='<div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.6">💡 <b>Garapan</b> dihitung otomatis dari Catat Produksi (kaos sablon, tarif per pcs, dibagi rata). <b>Isi Kuantitas</b> dipakai untuk barokah manual/desain. Total gaji = Gaji Pokok + Tunjangan + Garapan + Barokah Manual.</div>';
+  html+='<div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.6">💡 <b>Garapan</b> dihitung otomatis dari Catat Produksi (semua item sablon/DTF, tarif per pcs, dibagi rata; bordir tidak dihitung). <b>Isi Kuantitas</b> dipakai untuk barokah manual/desain. Total gaji = Gaji Pokok + Tunjangan + Garapan + Barokah Manual.</div>';
   wrapEl.innerHTML=html;
 
   cardHtml+='<div style="font-size:11px;color:var(--mt);text-align:center;padding:6px 4px 0;line-height:1.6">💡 Garapan otomatis dari Catat Produksi. Barokah manual lewat Isi Kuantitas.</div>';
@@ -24190,12 +24190,35 @@ let prodActiveTab='proses';
 let prodLogOrderId=null;
 
 // ===== GARAPAN / UPAH KARYAWAN =====
-// Upah hanya untuk kaos sablon. Jersey, bendera, banner, merchandise = vendor (tanpa upah karyawan).
-function prodIsNonKaosLine(line){
-  var s=String(line||'').trim();
-  if(!s) return true;
-  if(/^[🏉🏁🖼️🎁]/u.test(s)) return true;
-  if(/\b(jersey|bendera|banner|spanduk|merchandise|gantungan|totebag|pin)\b/i.test(s)) return true;
+// Upah berlaku untuk semua item yang memakai sablon: kaos, jersey, DTF (Logo/A5/A4/F4/A3),
+// Plastisol, Hologram, Reflektif, dan bendera logo DTF. Bordir tidak dihitung (vendor).
+function prodLineQty(s){
+  var t=String(s||'');
+  var m=t.match(/\bx\s*(\d+)\s*@\s*\d+\s*$/i)
+    || t.match(/\)\s*x\s*(\d+)\b/i)
+    || t.match(/\bx\s*(\d+)\s*\)/i)
+    || t.match(/\bx\s*(\d+)\b/i);
+  return m?(parseInt(m[1],10)||0):0;
+}
+function prodLineSablonText(s){
+  var m=String(s||'').match(/\[Sablon:\s*([^\]]+)\]/i);
+  return m?m[1]:'';
+}
+function prodLinePunyaSablon(s){
+  var txt=String(s||'').trim();
+  if(!txt) return false;
+  var sablonTxt=prodLineSablonText(txt);
+  var hasTag=!!sablonTxt;
+  // Bordir murni (tanpa teknik sablon lain) bukan garapan karyawan.
+  if(/\bbordir\b/i.test(sablonTxt)){
+    var adaTeknikLain=/\b(?:dtf|plastisol|hologram|reflektif|logo|a\d|f4)\b/i.test(sablonTxt);
+    if(!adaTeknikLain) return false;
+  }
+  if(hasTag) return true;
+  // Bendera logo DTF / item DTF-only tidak selalu punya tag [Sablon: ...].
+  if(/\bdtf\b/i.test(txt)) return true;
+  // Jaga-jaga untuk data lama yang menulis teknik sablon tanpa tag.
+  if(/\b(?:plastisol|hologram|reflektif)\b/i.test(txt)) return true;
   return false;
 }
 function prodHitungPcsSablonOrder(o){
@@ -24203,22 +24226,17 @@ function prodHitungPcsSablonOrder(o){
   var total=0;
   lines.forEach(function(line){
     var s=String(line||'').trim();
-    if(!s||prodIsNonKaosLine(s)) return;
-    if(!/\[Sablon:\s*[^\]]+\]/i.test(s)) return;
-    var m=s.match(/x\s*(\d+)\s*\)?\s*$/i) || s.match(/\bx\s*(\d+)\b/i);
-    if(m) total+=parseInt(m[1],10)||0;
+    if(!s || !prodLinePunyaSablon(s)) return;
+    total+=prodLineQty(s);
   });
   return total;
 }
 function prodPcsTercatat(o){
-  var nonKaos=String((o&&o.produk)||'').split('|').some(function(line){
-    var s=String(line||'').trim();
-    return !!s && prodIsNonKaosLine(s);
-  });
+  var eligible=prodHitungPcsSablonOrder(o)>0;
   return ((o&&o.produksiLog)||[]).reduce(function(s,l){
     if(l.upah) return s+(+l.upah.pcs||0);
-    // Log lama tanpa upah: hitung hanya untuk order kaos murni.
-    return s+(nonKaos?0:(+l.pcs||0));
+    // Log lama tanpa upah: hitung jika order ini punya item sablon.
+    return s+(eligible?(+l.pcs||0):0);
   },0);
 }
 function prodCariKaryawan(nama){
@@ -24478,7 +24496,7 @@ function prodOpenLog(orderId){
   const dl=document.getElementById('prod-karyawan-list');
   if(dl) dl.innerHTML=(typeof karyawanData!=='undefined'?karyawanData:[]).map(k=>`<option value="${escHtml(k.nama)}">`).join('');
 
-  // Upah garapan: hanya untuk kaos sablon.
+  // Upah garapan: semua item sablon/DTF (bordir tidak dihitung).
   var pcsSablon=prodHitungPcsSablonOrder(o);
   var canUpah=pcsSablon>0;
   var sudah=prodPcsTercatat(o);
@@ -24490,7 +24508,7 @@ function prodOpenLog(orderId){
   var hint=document.getElementById('prod-upah-pcs-hint');
   if(hint){
     hint.textContent=canUpah
-      ? ('· '+pcsSablon+' pcs sablon'+(sudah?' · sudah tercatat '+sudah+' pcs':'')+(sisa===0?' · sisa 0 pcs':''))
+      ? ('· '+pcsSablon+' pcs sablon/DTF'+(sudah?' · sudah tercatat '+sudah+' pcs':'')+(sisa===0?' · sisa 0 pcs':''))
       : '';
   }
   if(canUpah){
