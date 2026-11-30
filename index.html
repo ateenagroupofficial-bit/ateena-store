@@ -2466,6 +2466,39 @@ body.dark .gaji-mob-stat{background:var(--sf2)}
 body.dark .gaji-mob-qty{background:rgba(59,108,246,.12);border-color:rgba(59,108,246,.2)}
 body.dark .gaji-mob-total{background:linear-gradient(135deg,rgba(5,150,105,.14),rgba(16,185,129,.08));border-color:rgba(5,150,105,.22)}
 
+/* ===== REKAP GARAPAN ===== */
+.garapan-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.garapan-kpi{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:9px 11px;min-width:0}
+.garapan-kpi-lbl{font-size:9px;font-weight:800;color:var(--mt);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.garapan-kpi-val{font-size:14px;font-weight:900;color:var(--tx);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.garapan-list{display:grid;gap:8px}
+.garapan-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.garapan-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.garapan-card-title{font-size:12.5px;font-weight:800;color:var(--tx);line-height:1.3}
+.garapan-card-sub{font-size:10.5px;color:var(--mt);margin-top:1px;line-height:1.35}
+.garapan-card-total{font-size:13px;font-weight:900;color:var(--g);white-space:nowrap;text-align:right}
+.garapan-card-meta{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.garapan-pill{display:inline-flex;align-items:center;gap:4px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;color:var(--mt);white-space:nowrap}
+.garapan-pill.blue{background:var(--p4);border-color:rgba(59,108,246,.16);color:var(--p1)}
+.garapan-pill.green{background:var(--g2);border-color:rgba(5,150,105,.16);color:var(--g)}
+.garapan-split{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.garapan-split-chip{display:inline-flex;align-items:center;gap:4px;background:var(--p4);border:1px solid rgba(59,108,246,.14);border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;color:var(--tx)}
+.garapan-split-chip b{color:var(--p1)}
+.garapan-empty{padding:18px 10px;text-align:center;color:var(--mt);font-size:12px;background:var(--sf2);border:1px dashed var(--bd);border-radius:12px}
+.garapan-summary{margin-top:12px}
+.garapan-summary-title{font-size:10px;font-weight:800;color:var(--mt);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.garapan-summary-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.garapan-summary-table th{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mt);text-align:left;padding:6px 5px;border-bottom:1px solid var(--bd)}
+.garapan-summary-table td{padding:6px 5px;border-bottom:1px dashed rgba(148,163,184,.2)}
+.garapan-summary-table td.r,.garapan-summary-table th.r{text-align:right}
+.garapan-summary-table tr:last-child td{border-bottom:none}
+@media(max-width:768px){
+  .garapan-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .garapan-kpi{padding:8px 9px}
+  .garapan-kpi-val{font-size:13px}
+  .garapan-card{padding:9px 10px}
+}
+
 @media(max-width:768px){
 #gaji-tbl-wrap .tbl-wrap{display:none}
 .gaji-card-list{display:flex}
@@ -8274,7 +8307,7 @@ _Ateena Clothing Store_</textarea>
   <!-- Panduan singkat + ringkasan tarif berjalan -->
   <div class="alert-banner" style="background:linear-gradient(135deg,#e8efff,#fff);border-color:#afc8ff">
     <div class="ab-icon">💡</div>
-    <div class="ab-text">Atur tarif jasa di ⚙️ <b>Pengaturan Tarif</b>, lalu klik <b>🧮 Isi Kuantitas</b> di tiap baris karyawan untuk input jumlah. Gaji otomatis terhitung. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
+    <div class="ab-text"><b>Upah garapan</b> otomatis dari menu <b>Catat Produksi</b> (kaos sablon, tarif per pcs, dibagi rata). <b>Isi Kuantitas</b> untuk barokah manual/desain. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
   </div>
 
   <!-- TABEL UTAMA: Kuantitas & Gaji -->
@@ -8288,6 +8321,21 @@ _Ateena Clothing Store_</textarea>
     </div>
     <div id="gaji-tbl-wrap"></div>
     <div class="gaji-card-list" id="gaji-card-list"></div>
+  </div>
+
+  <!-- REKAP GARAPAN ORDER -->
+  <div class="card" id="gaji-garapan-card">
+    <div class="card-header" style="flex-wrap:wrap;gap:8px">
+      <div class="card-title"><span class="ct-dot" style="background:#2563eb"></span>Rekap Garapan Order</div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <select id="gaji-garapan-filter" class="biz-range-select" onchange="gajiGarapanFilterChange(this.value)" style="font-size:11px;padding:6px 8px">
+          <option value="all">Semua Karyawan</option>
+        </select>
+      </div>
+    </div>
+    <div id="gaji-garapan-kpi" class="garapan-kpi-grid"></div>
+    <div id="gaji-garapan-list" class="garapan-list"></div>
+    <div id="gaji-garapan-summary"></div>
   </div>
 
   <!-- Pembagian Hasil Usaha — opsional, level perusahaan -->
@@ -8351,6 +8399,8 @@ _Ateena Clothing Store_</textarea>
     <div id="gk-desain-rows" style="margin-bottom:6px"></div>
 
     <div class="summary-box" style="margin-top:14px">
+      <div class="sum-row" style="font-size:11px;color:var(--mt)"><span>Garapan otomatis</span><span id="gk-garapan">Rp 0</span></div>
+      <div class="sum-row" style="font-size:11px;color:var(--mt)"><span>Barokah manual</span><span id="gk-manual">Rp 0</span></div>
       <div class="sum-row"><span>TOTAL NILAI BAROKAH</span><span id="gk-total">Rp 0</span></div>
     </div>
     <div class="btn-row">
@@ -8730,10 +8780,27 @@ _Ateena Clothing Store_</textarea>
       <div class="modal-field" style="margin-bottom:0" id="prod-pcs-field">
         <div class="modal-field-ico">📦</div>
         <div class="modal-field-inner">
-          <input type="number" id="prod-pcs" placeholder="0" min="1" oninput="clearFieldError('prod-pcs')">
+          <input type="number" id="prod-pcs" placeholder="0" min="1" oninput="clearFieldError('prod-pcs');prodUpdateUpahPreview()">
         </div>
       </div>
       <div class="rd-field-error" id="prod-pcs-err">⚠️ Masukkan jumlah pcs</div>
+    </div>
+
+    <div class="rd-field-group" id="prod-upah-group" style="display:none">
+      <label class="rd-field-label">Upah Karyawan (Sablon) <span id="prod-upah-pcs-hint" style="font-weight:600;color:var(--mt);font-size:11px"></span></label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sf2);border-radius:12px;margin-bottom:8px;cursor:pointer">
+        <input type="checkbox" id="prod-upah-enabled" style="width:18px;height:18px;accent-color:var(--p1);flex-shrink:0" onchange="prodUpdateUpahPreview()">
+        <span style="font-size:12.5px;font-weight:700">Hitung upah garapan order ini</span>
+      </label>
+      <div class="modal-field" style="margin-bottom:8px">
+        <div class="modal-field-ico">💵</div>
+        <div class="modal-field-inner"><select id="prod-tarif-select" onchange="prodTarifChanged()"></select></div>
+      </div>
+      <div class="modal-field" style="margin-bottom:8px;display:none" id="prod-tarif-manual-wrap">
+        <div class="modal-field-ico">Rp</div>
+        <div class="modal-field-inner"><input type="number" id="prod-tarif-manual" min="0" placeholder="Tarif per pcs" oninput="prodUpdateUpahPreview()"></div>
+      </div>
+      <div id="prod-upah-preview" style="font-size:12px;line-height:1.5;padding:9px 11px;background:var(--sf2);border:1px solid var(--bd);border-radius:10px"></div>
     </div>
 
     <label style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--sf2);border-radius:12px;margin-bottom:18px;cursor:pointer">
@@ -10663,6 +10730,7 @@ let karyawanData=[]; // [{id,nama,jabatan,gajiPokok,tunjangan}]
 let TARIF_SABLON_ARR=[]; // [{id,nama,harga}] — misal: Sablon 1x Cetak, Sablon 2x Cetak
 let TARIF_DESAIN_ARR=[]; // [{id,nama,harga}] — misal: Desain Mudah, Desain Susah
 let gajiKuantitasEditId=null; // id karyawan yang sedang diisi kuantitasnya di popup
+let gajiGarapanFilter='all'; // filter rekap garapan: 'all' | id karyawan
 let gajiViewMonth=new Date().getMonth();
 let gajiViewYear=new Date().getFullYear();
 let lrViewMonth=new Date().getMonth();
@@ -22244,42 +22312,196 @@ function hitungTotalQtyKaryawan(y,m,kid){
   Object.keys(d.desain).forEach(function(tid){ totalDesain+=d.desain[tid]||0; });
   return {sablon:totalSablon, desain:totalDesain};
 }
-function hitungNilaiBarokahKaryawan(y,m,kid){
+function hitungBarokahManualKaryawan(y,m,kid){
   var d=bqGetDetail(y,m,kid);
   var total=0;
   TARIF_SABLON_ARR.forEach(function(t){ total+=(d.sablon[t.id]||0)*t.harga; });
   TARIF_DESAIN_ARR.forEach(function(t){ total+=(d.desain[t.id]||0)*t.harga; });
   return total;
 }
+function hitungNilaiBarokahKaryawan(y,m,kid){
+  var manual=hitungBarokahManualKaryawan(y,m,kid);
+  var garapan=(typeof hitungUpahGarapanKaryawan==='function')?hitungUpahGarapanKaryawan(y,m,kid):0;
+  return manual+garapan;
+}
 
 function gajiRecalcRow(kid){
   var k=karyawanData.find(function(x){return x.id===kid;});
   if(!k) return;
   var qtyTotal=hitungTotalQtyKaryawan(gajiViewYear,gajiViewMonth,kid);
-  var nilaiBarokah=hitungNilaiBarokahKaryawan(gajiViewYear,gajiViewMonth,kid);
+  var nilaiManual=hitungBarokahManualKaryawan(gajiViewYear,gajiViewMonth,kid);
+  var nilaiGarapan=hitungUpahGarapanKaryawan(gajiViewYear,gajiViewMonth,kid);
+  var nilaiBarokah=nilaiManual+nilaiGarapan;
   var totalGaji=(k.gajiPokok||0)+(k.tunjangan||0)+nilaiBarokah;
   var qsEl=document.getElementById('gaji-row-qtysablon-'+kid); if(qsEl) qsEl.textContent=qtyTotal.sablon;
   var qdEl=document.getElementById('gaji-row-qtydesain-'+kid); if(qdEl) qdEl.textContent=qtyTotal.desain;
+  var gEl=document.getElementById('gaji-row-garapan-'+kid); if(gEl) gEl.textContent=fmt(nilaiGarapan);
+  var mEl=document.getElementById('gaji-row-manual-'+kid); if(mEl) mEl.textContent=fmt(nilaiManual);
   var bEl=document.getElementById('gaji-row-barokah-'+kid); if(bEl) bEl.textContent=fmt(nilaiBarokah);
   var tEl=document.getElementById('gaji-row-total-'+kid); if(tEl) tEl.textContent=fmt(totalGaji);
   // Kartu mobile (elemen duplikat dengan sufiks -m-)
   var qsMEl=document.getElementById('gaji-row-qtysablon-m-'+kid); if(qsMEl) qsMEl.textContent=qtyTotal.sablon;
   var qdMEl=document.getElementById('gaji-row-qtydesain-m-'+kid); if(qdMEl) qdMEl.textContent=qtyTotal.desain;
+  var gMEl=document.getElementById('gaji-row-garapan-m-'+kid); if(gMEl) gMEl.textContent=fmt(nilaiGarapan);
+  var mMEl=document.getElementById('gaji-row-manual-m-'+kid); if(mMEl) mMEl.textContent=fmt(nilaiManual);
   var bMEl=document.getElementById('gaji-row-barokah-m-'+kid); if(bMEl) bMEl.textContent=fmt(nilaiBarokah);
   var tMEl=document.getElementById('gaji-row-total-m-'+kid); if(tMEl) tMEl.textContent=fmt(totalGaji);
   gajiRecalcFooter();
 }
 function gajiRecalcFooter(){
-  var totalSemua=0, totalBarokahSemua=0;
+  var totalSemua=0, totalBarokahSemua=0, totalGarapanSemua=0, totalManualSemua=0;
   karyawanData.forEach(function(k){
-    var nilaiBarokah=hitungNilaiBarokahKaryawan(gajiViewYear,gajiViewMonth,k.id);
+    var nilaiManual=hitungBarokahManualKaryawan(gajiViewYear,gajiViewMonth,k.id);
+    var nilaiGarapan=hitungUpahGarapanKaryawan(gajiViewYear,gajiViewMonth,k.id);
+    var nilaiBarokah=nilaiManual+nilaiGarapan;
+    totalManualSemua+=nilaiManual;
+    totalGarapanSemua+=nilaiGarapan;
     totalBarokahSemua+=nilaiBarokah;
     totalSemua+=(k.gajiPokok||0)+(k.tunjangan||0)+nilaiBarokah;
   });
+  var fG=document.getElementById('gaji-footer-garapan'); if(fG) fG.textContent=fmt(totalGarapanSemua);
+  var fM=document.getElementById('gaji-footer-manual'); if(fM) fM.textContent=fmt(totalManualSemua);
   var fB=document.getElementById('gaji-footer-barokah'); if(fB) fB.textContent=fmt(totalBarokahSemua);
   var fT=document.getElementById('gaji-footer-total'); if(fT) fT.textContent=fmt(totalSemua);
 }
 
+function gajiGarapanFilterChange(v){
+  gajiGarapanFilter=v||'all';
+  renderGajiGarapan();
+}
+function gajiGarapanCollect(y,m){
+  var out=[];
+  (typeof orders!=='undefined'?orders:[]).forEach(function(o){
+    (o.produksiLog||[]).forEach(function(l){
+      if(!prodLogBulanCocok(l,o,y,m)) return;
+      var d=l.waktu?new Date(l.waktu):null;
+      if(!d || isNaN(d.getTime())) d=new Date(String(o.tgl||'')+'T00:00:00');
+      out.push({o:o,log:l,date:d,pcs:+l.pcs||0,upah:prodLogUpahTotal(l),workers:(l.workers||[]),split:(l.upah&&l.upah.split)||[]});
+    });
+  });
+  out.sort(function(a,b){ return (b.date?b.date.getTime():0)-(a.date?a.date.getTime():0); });
+  return out;
+}
+function renderGajiGarapan(){
+  var listEl=document.getElementById('gaji-garapan-list');
+  var kpiEl=document.getElementById('gaji-garapan-kpi');
+  var sumEl=document.getElementById('gaji-garapan-summary');
+  var filterEl=document.getElementById('gaji-garapan-filter');
+  if(!listEl||!kpiEl) return;
+
+  var all=gajiGarapanCollect(gajiViewYear,gajiViewMonth);
+  var names={};
+  all.forEach(function(it){
+    (it.workers||[]).forEach(function(n){ if(n) names[String(n).trim()]=1; });
+    (it.split||[]).forEach(function(s){ if(s.nama) names[String(s.nama).trim()]=1; });
+  });
+  var nameList=Object.keys(names).sort();
+  if(filterEl){
+    var cur=gajiGarapanFilter;
+    filterEl.innerHTML='<option value="all">Semua Karyawan</option>'+nameList.map(function(n){return '<option value="'+escHtml(n)+'">'+escHtml(n)+'</option>';}).join('');
+    if(cur!=='all' && nameList.indexOf(cur)<0) cur='all';
+    filterEl.value=cur;
+    gajiGarapanFilter=cur;
+  }
+
+  var filterName=gajiGarapanFilter;
+  var rows=all.filter(function(it){
+    if(filterName==='all') return true;
+    var hit=(it.workers||[]).some(function(n){return String(n).trim()===filterName;});
+    if(!hit) hit=(it.split||[]).some(function(s){return String(s.nama||'').trim()===filterName;});
+    return hit;
+  });
+
+  var totalUpah=0,totalPcs=0,orderSet={};
+  rows.forEach(function(it){
+    orderSet[it.o.id]=1;
+    if(filterName==='all'){
+      totalUpah+=it.upah;
+      totalPcs+=it.pcs;
+    } else {
+      var share=(it.split||[]).find(function(s){return String(s.nama||'').trim()===filterName;});
+      if(share){ totalUpah+=+share.upah||0; totalPcs+=+share.pcs||0; }
+      else { totalPcs+=it.pcs; }
+    }
+  });
+  var orderCount=Object.keys(orderSet).length;
+  var workerCount={};
+  rows.forEach(function(it){ (it.workers||[]).forEach(function(n){ if(n) workerCount[String(n).trim()]=1; }); });
+  var workerTotal=(filterName==='all')?Object.keys(workerCount).length:(rows.length?1:0);
+  kpiEl.innerHTML=
+    '<div class="garapan-kpi"><div class="garapan-kpi-lbl">Order</div><div class="garapan-kpi-val">'+orderCount+'</div></div>'
+    +'<div class="garapan-kpi"><div class="garapan-kpi-lbl">Total Pcs</div><div class="garapan-kpi-val">'+totalPcs+'</div></div>'
+    +'<div class="garapan-kpi"><div class="garapan-kpi-lbl">Total Upah</div><div class="garapan-kpi-val" style="color:var(--g)">'+fmt(totalUpah)+'</div></div>'
+    +'<div class="garapan-kpi"><div class="garapan-kpi-lbl">Karyawan</div><div class="garapan-kpi-val">'+workerTotal+'</div></div>';
+
+  if(!rows.length){
+    listEl.innerHTML='<div class="garapan-empty">Belum ada catatan produksi/garapan di bulan ini.</div>';
+    if(sumEl) sumEl.innerHTML='';
+    return;
+  }
+
+  listEl.innerHTML=rows.map(function(it){
+    var o=it.o,l=it.log;
+    var d=it.date?it.date.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
+    var upah=it.upah;
+    var split=it.split||[];
+    var selected=(filterName!=='all')?(split.find(function(s){return String(s.nama||'').trim()===filterName;})||null):null;
+    var cardUpah=selected?(+selected.upah||0):upah;
+    var cardPcs=selected?(+selected.pcs||0):it.pcs;
+    var splitHtml='';
+    if(split.length){
+      splitHtml='<div class="garapan-split">'+split.map(function(s){
+        var isSel=selected && String(s.nama||'').trim()===filterName;
+        return '<span class="garapan-split-chip"'+(isSel?' style="border-color:var(--g);background:var(--g2)"':'')+'><b>'+escHtml(s.nama||'-')+'</b> · '+(+s.pcs||0)+' pcs · '+fmt(+s.upah||0)+'</span>';
+      }).join('')+'</div>';
+    }
+    var meta='<div class="garapan-card-meta">'
+      +'<span class="garapan-pill blue">'+escHtml(d)+'</span>'
+      +'<span class="garapan-pill">'+cardPcs+' pcs</span>'
+      +(selected?'<span class="garapan-pill green">Bagian '+escHtml(filterName)+'</span>':'')
+      +(l.packing?'<span class="garapan-pill green">Packing</span>':'')
+      +(l.upah?'<span class="garapan-pill blue">'+escHtml(l.upah.tarifNama||'Sablon')+' · '+fmt(l.upah.tarifPerPcs||0)+'/pcs</span>':'<span class="garapan-pill">Tanpa upah</span>')
+      +'</div>';
+    return '<div class="garapan-card">'
+      +'<div class="garapan-card-head">'
+        +'<div style="min-width:0"><div class="garapan-card-title">'+escHtml(String(o.noOrder||''))+' · '+escHtml(String(o.nama||''))+'</div><div class="garapan-card-sub">'+escHtml((it.workers||[]).join(' & ')||'-')+'</div></div>'
+        +'<div class="garapan-card-total">'+(cardUpah>0?fmt(cardUpah):'—')+'</div>'
+      +'</div>'
+      +meta+splitHtml
+    +'</div>';
+  }).join('');
+
+  // Ringkasan per karyawan
+  var map={};
+  rows.forEach(function(it){
+    var split=it.split||[];
+    if(split.length){
+      split.forEach(function(s){
+        var key=String(s.nama||'').trim(); if(!key) return;
+        if(!map[key]) map[key]={nama:key,order:{},pcs:0,upah:0};
+        map[key].order[it.o.id]=1;
+        map[key].pcs+=+s.pcs||0;
+        map[key].upah+=+s.upah||0;
+      });
+    } else {
+      (it.workers||[]).forEach(function(n){
+        var key=String(n||'').trim(); if(!key) return;
+        if(!map[key]) map[key]={nama:key,order:{},pcs:0,upah:0};
+        map[key].order[it.o.id]=1;
+        map[key].pcs+=it.pcs/Math.max(1,(it.workers||[]).length);
+      });
+    }
+  });
+  var sumRows=Object.keys(map).map(function(k){return map[k];}).sort(function(a,b){return b.upah-a.upah;});
+  if(filterName!=='all') sumRows=sumRows.filter(function(r){return r.nama===filterName;});
+  if(sumEl){
+    sumEl.innerHTML=sumRows.length
+      ? '<div class="garapan-summary"><div class="garapan-summary-title">Ringkasan per Karyawan</div><table class="garapan-summary-table"><thead><tr><th>Karyawan</th><th class="r">Order</th><th class="r">Pcs</th><th class="r">Upah</th></tr></thead><tbody>'
+        +sumRows.map(function(r){return '<tr><td><b>'+escHtml(r.nama)+'</b></td><td class="r">'+Object.keys(r.order).length+'</td><td class="r">'+Math.round(r.pcs*100)/100+'</td><td class="r" style="font-weight:800;color:var(--g)">'+fmt(r.upah)+'</td></tr>';}).join('')
+        +'</tbody></table></div>'
+      : '';
+  }
+}
 function gajiPrevMonth(){ if(gajiViewMonth===0){gajiViewMonth=11;gajiViewYear--;}else gajiViewMonth--; renderGaji(); }
 function gajiNextMonth(){ if(gajiViewMonth===11){gajiViewMonth=0;gajiViewYear++;}else gajiViewMonth++; renderGaji(); }
 
@@ -22442,7 +22664,11 @@ function gkQtyInput(jenis,tierId,val){
   gajiRecalcRow(gajiKuantitasEditId);
 }
 function gkUpdateTotal(){
-  var total=hitungNilaiBarokahKaryawan(gajiViewYear,gajiViewMonth,gajiKuantitasEditId);
+  var manual=hitungBarokahManualKaryawan(gajiViewYear,gajiViewMonth,gajiKuantitasEditId);
+  var garapan=hitungUpahGarapanKaryawan(gajiViewYear,gajiViewMonth,gajiKuantitasEditId);
+  var total=manual+garapan;
+  var gEl=document.getElementById('gk-garapan'); if(gEl) gEl.textContent=fmt(garapan);
+  var mEl=document.getElementById('gk-manual'); if(mEl) mEl.textContent=fmt(manual);
   var el=document.getElementById('gk-total');
   if(el) el.textContent=fmt(total);
 }
@@ -22459,6 +22685,7 @@ function renderGaji(){
     if(el){ var keys=['splitModal','splitCSR','splitSaham','splitPengelola']; el.value=config[keys[i]]!=null?config[keys[i]]:[40,10,70,30][i]; }
   });
   gajiRenderPembagian();
+  if(typeof renderGajiGarapan==='function') renderGajiGarapan();
 
   var wrapEl=document.getElementById('gaji-tbl-wrap');
   var cardEl=document.getElementById('gaji-card-list');
@@ -22474,7 +22701,7 @@ function renderGaji(){
     +'<th style="text-align:right">Gaji Pokok</th>'
     +'<th style="text-align:right">Tunjangan</th>'
     +'<th style="text-align:center">Kuantitas</th>'
-    +'<th style="text-align:right">Nilai Barokah</th>'
+    +'<th style="text-align:right">Barokah + Garapan</th>'
     +'<th style="text-align:right">TOTAL GAJI</th>'
     +'<th style="text-align:center">Aksi</th>'
     +'</tr></thead><tbody>';
@@ -22482,7 +22709,9 @@ function renderGaji(){
 
   karyawanData.forEach(function(k){
     var qtyTotal=hitungTotalQtyKaryawan(gajiViewYear,gajiViewMonth,k.id);
-    var nilaiBarokah=hitungNilaiBarokahKaryawan(gajiViewYear,gajiViewMonth,k.id);
+    var nilaiManual=hitungBarokahManualKaryawan(gajiViewYear,gajiViewMonth,k.id);
+    var nilaiGarapan=hitungUpahGarapanKaryawan(gajiViewYear,gajiViewMonth,k.id);
+    var nilaiBarokah=nilaiManual+nilaiGarapan;
     var totalGaji=(k.gajiPokok||0)+(k.tunjangan||0)+nilaiBarokah;
     html+='<tr>'
       +'<td><div style="font-weight:700">'+escHtml(k.nama)+'</div><div style="font-size:11px;color:var(--mt)">'+escHtml(k.jabatan||'-')+'</div></td>'
@@ -22492,7 +22721,10 @@ function renderGaji(){
         +'<div style="font-size:11px;color:var(--mt);margin-bottom:5px">🖨️ <span id="gaji-row-qtysablon-'+k.id+'">'+qtyTotal.sablon+'</span> pcs · 🎨 <span id="gaji-row-qtydesain-'+k.id+'">'+qtyTotal.desain+'</span> pcs</div>'
         +'<button class="btn btn-sm btn-primary" onclick="gajiOpenKuantitasModal(\''+k.id+'\')" style="padding:4px 10px;font-size:11px">🧮 Isi Kuantitas</button>'
       +'</td>'
-      +'<td style="text-align:right;color:var(--p1);font-weight:700" id="gaji-row-barokah-'+k.id+'">'+fmt(nilaiBarokah)+'</td>'
+      +'<td style="text-align:right;color:var(--p1);font-weight:700">'
+        +'<span id="gaji-row-barokah-'+k.id+'">'+fmt(nilaiBarokah)+'</span>'
+        +'<div style="font-size:10px;color:var(--mt);font-weight:600;line-height:1.45;margin-top:2px">Garapan <span id="gaji-row-garapan-'+k.id+'">'+fmt(nilaiGarapan)+'</span><br>Manual <span id="gaji-row-manual-'+k.id+'">'+fmt(nilaiManual)+'</span></div>'
+      +'</td>'
       +'<td style="text-align:right;font-weight:800;color:var(--g)" id="gaji-row-total-'+k.id+'">'+fmt(totalGaji)+'</td>'
       +'<td style="text-align:center;white-space:nowrap">'
         +'<button class="btn btn-sm" onclick="gajiCetakSlip(\''+k.id+'\')" style="padding:3px 8px;margin-right:2px" title="Cetak slip gaji">🖨️</button>'
@@ -22512,7 +22744,8 @@ function renderGaji(){
         +'<div class="gaji-mob-stat"><div class="gaji-mob-stat-lbl">Gaji Pokok</div><div class="gaji-mob-stat-val">'+fmt(k.gajiPokok||0)+'</div></div>'
         +'<div class="gaji-mob-stat"><div class="gaji-mob-stat-lbl">Tunjangan</div><div class="gaji-mob-stat-val">'+fmt(k.tunjangan||0)+'</div></div>'
       +'</div>'
-      +'<div class="gaji-mob-qty">🖨️ <b id="gaji-row-qtysablon-m-'+k.id+'">'+qtyTotal.sablon+'</b> pcs sablon · 🎨 <b id="gaji-row-qtydesain-m-'+k.id+'">'+qtyTotal.desain+'</b> pcs desain — Barokah: <b id="gaji-row-barokah-m-'+k.id+'" style="color:var(--p1)">'+fmt(nilaiBarokah)+'</b></div>'
+      +'<div class="gaji-mob-qty">🖨️ <b id="gaji-row-qtysablon-m-'+k.id+'">'+qtyTotal.sablon+'</b> pcs sablon · 🎨 <b id="gaji-row-qtydesain-m-'+k.id+'">'+qtyTotal.desain+'</b> pcs desain</div>'
+      +'<div class="gaji-mob-qty" style="margin-top:4px">Barokah: <b id="gaji-row-barokah-m-'+k.id+'" style="color:var(--p1)">'+fmt(nilaiBarokah)+'</b> · Garapan <b id="gaji-row-garapan-m-'+k.id+'">'+fmt(nilaiGarapan)+'</b> · Manual <b id="gaji-row-manual-m-'+k.id+'">'+fmt(nilaiManual)+'</b></div>'
       +'<div class="gaji-mob-total"><span class="gaji-mob-total-lbl">TOTAL GAJI</span><span class="gaji-mob-total-val" id="gaji-row-total-m-'+k.id+'">'+fmt(totalGaji)+'</span></div>'
       +'<div class="gaji-mob-actions">'
         +'<button class="btn btn-primary wide" onclick="gajiOpenKuantitasModal(\''+k.id+'\')">🧮 Isi Kuantitas</button>'
@@ -22525,14 +22758,16 @@ function renderGaji(){
 
   html+='</tbody><tfoot><tr style="background:var(--sf2)">'
     +'<td colspan="4" style="font-weight:800;text-align:right">TOTAL SELURUH KARYAWAN</td>'
-    +'<td style="text-align:right;font-weight:900;color:var(--p1)" id="gaji-footer-barokah">-</td>'
+    +'<td style="text-align:right;font-weight:900;color:var(--p1)" id="gaji-footer-barokah">-'
+      +'<div style="font-size:10px;color:var(--mt);font-weight:600;margin-top:2px">Garapan <span id="gaji-footer-garapan">-</span> · Manual <span id="gaji-footer-manual">-</span></div>'
+    +'</td>'
     +'<td style="text-align:right;font-weight:900;color:var(--g)" id="gaji-footer-total">-</td>'
     +'<td></td>'
     +'</tr></tfoot></table></div>';
-  html+='<div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.6">💡 Klik <b>🧮 Isi Kuantitas</b> per karyawan untuk input jumlah tiap jenis tarif. Kelola daftar tarif lewat "⚙️ Pengaturan Tarif" di atas.</div>';
+  html+='<div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.6">💡 <b>Garapan</b> dihitung otomatis dari Catat Produksi (kaos sablon, tarif per pcs, dibagi rata). <b>Isi Kuantitas</b> dipakai untuk barokah manual/desain. Total gaji = Gaji Pokok + Tunjangan + Garapan + Barokah Manual.</div>';
   wrapEl.innerHTML=html;
 
-  cardHtml+='<div style="font-size:11px;color:var(--mt);text-align:center;padding:6px 4px 0;line-height:1.6">💡 Kelola daftar tarif lewat "⚙️ Pengaturan Tarif" di atas.</div>';
+  cardHtml+='<div style="font-size:11px;color:var(--mt);text-align:center;padding:6px 4px 0;line-height:1.6">💡 Garapan otomatis dari Catat Produksi. Barokah manual lewat Isi Kuantitas.</div>';
   if(cardEl) cardEl.innerHTML=cardHtml;
 
   gajiRecalcFooter();
@@ -22543,16 +22778,24 @@ function gajiBuildSlipHTML(k){
   var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var d=bqGetDetail(gajiViewYear,gajiViewMonth,k.id);
   var rowsHtml='';
-  var nilaiBarokah=0;
+  var nilaiManual=0, nilaiGarapan=0;
   TARIF_SABLON_ARR.forEach(function(t){
     var qty=d.sablon[t.id]||0;
-    if(qty>0){ var sub=qty*t.harga; nilaiBarokah+=sub; rowsHtml+='<tr><td>🖨️ '+escHtml(t.nama)+' ('+qty+' pcs × '+fmt(t.harga)+')</td><td class="r">'+fmt(sub)+'</td></tr>'; }
+    if(qty>0){ var sub=qty*t.harga; nilaiManual+=sub; rowsHtml+='<tr><td>🖨️ '+escHtml(t.nama)+' ('+qty+' pcs × '+fmt(t.harga)+')</td><td class="r">'+fmt(sub)+'</td></tr>'; }
   });
   TARIF_DESAIN_ARR.forEach(function(t){
     var qty=d.desain[t.id]||0;
-    if(qty>0){ var sub=qty*t.harga; nilaiBarokah+=sub; rowsHtml+='<tr><td>🎨 '+escHtml(t.nama)+' ('+qty+' pcs × '+fmt(t.harga)+')</td><td class="r">'+fmt(sub)+'</td></tr>'; }
+    if(qty>0){ var sub=qty*t.harga; nilaiManual+=sub; rowsHtml+='<tr><td>🎨 '+escHtml(t.nama)+' ('+qty+' pcs × '+fmt(t.harga)+')</td><td class="r">'+fmt(sub)+'</td></tr>'; }
   });
-  if(!rowsHtml) rowsHtml='<tr><td colspan="2" style="color:#999;text-align:center;padding:10px 0">Belum ada barokah bulan ini</td></tr>';
+  (typeof gajiGarapanItems==='function'?gajiGarapanItems(gajiViewYear,gajiViewMonth,k.id):[]).forEach(function(it){
+    var up=it.share||{}, log=it.log||{}, o=it.order||{};
+    var upah=+up.upah||0;
+    if(upah<=0) return;
+    nilaiGarapan+=upah;
+    rowsHtml+='<tr><td>🧵 Garapan '+(o.noOrder?escHtml(o.noOrder):'-')+' ('+(up.pcs||0)+' pcs × '+fmt(log.upah?log.upah.tarifPerPcs:0)+')</td><td class="r">'+fmt(upah)+'</td></tr>';
+  });
+  if(!rowsHtml) rowsHtml='<tr><td colspan="2" style="color:#999;text-align:center;padding:10px 0">Belum ada barokah/garapan bulan ini</td></tr>';
+  var nilaiBarokah=nilaiManual+nilaiGarapan;
   var gapok=k.gajiPokok||0, tunj=k.tunjangan||0;
   var totalGaji=gapok+tunj+nilaiBarokah;
   var periode=BULAN[gajiViewMonth]+' '+gajiViewYear;
@@ -23946,6 +24189,174 @@ function renderAntrian(){
 let prodActiveTab='proses';
 let prodLogOrderId=null;
 
+// ===== GARAPAN / UPAH KARYAWAN =====
+// Upah hanya untuk kaos sablon. Jersey, bendera, banner, merchandise = vendor (tanpa upah karyawan).
+function prodIsNonKaosLine(line){
+  var s=String(line||'').trim();
+  if(!s) return true;
+  if(/^[🏉🏁🖼️🎁]/u.test(s)) return true;
+  if(/\b(jersey|bendera|banner|spanduk|merchandise|gantungan|totebag|pin)\b/i.test(s)) return true;
+  return false;
+}
+function prodHitungPcsSablonOrder(o){
+  var lines=String((o&&o.produk)||'').split('|');
+  var total=0;
+  lines.forEach(function(line){
+    var s=String(line||'').trim();
+    if(!s||prodIsNonKaosLine(s)) return;
+    if(!/\[Sablon:\s*[^\]]+\]/i.test(s)) return;
+    var m=s.match(/x\s*(\d+)\s*\)?\s*$/i) || s.match(/\bx\s*(\d+)\b/i);
+    if(m) total+=parseInt(m[1],10)||0;
+  });
+  return total;
+}
+function prodPcsTercatat(o){
+  var nonKaos=String((o&&o.produk)||'').split('|').some(function(line){
+    var s=String(line||'').trim();
+    return !!s && prodIsNonKaosLine(s);
+  });
+  return ((o&&o.produksiLog)||[]).reduce(function(s,l){
+    if(l.upah) return s+(+l.upah.pcs||0);
+    // Log lama tanpa upah: hitung hanya untuk order kaos murni.
+    return s+(nonKaos?0:(+l.pcs||0));
+  },0);
+}
+function prodCariKaryawan(nama){
+  var n=String(nama||'').trim().toLowerCase();
+  if(!n) return null;
+  var arr=(typeof karyawanData!=='undefined'?karyawanData:[]);
+  for(var i=0;i<arr.length;i++){
+    if(String(arr[i].nama||'').trim().toLowerCase()===n) return arr[i];
+  }
+  return null;
+}
+function prodSplitUpah(total,n){
+  total=Math.max(0,Math.round(+total||0));
+  n=Math.max(1,Math.floor(+n||1));
+  var base=Math.floor(total/n), sisa=total-base*n, out=[];
+  for(var i=0;i<n;i++) out.push(base+(i<sisa?1:0));
+  return out;
+}
+function prodLogBulanCocok(log,o,y,m){
+  var d=log&&log.waktu?new Date(log.waktu):null;
+  if(d && !isNaN(d.getTime())) return d.getFullYear()===+y && d.getMonth()===+m;
+  var t=String((o&&o.tgl)||'');
+  var p=t.split('-');
+  return p.length>=2 && (+p[0]===+y) && ((+p[1]-1)===+m);
+}
+function prodLogUpahTotal(log){
+  return (log&&log.upah&&+log.upah.total>0)?+log.upah.total:0;
+}
+function hitungUpahGarapanKaryawan(y,m,kid){
+  var k=(typeof karyawanData!=='undefined'?karyawanData:[]).find(function(x){return x.id===kid;});
+  var nama=k?String(k.nama||'').trim().toLowerCase():'';
+  var total=0;
+  (typeof orders!=='undefined'?orders:[]).forEach(function(o){
+    (o.produksiLog||[]).forEach(function(l){
+      if(!l.upah || !prodLogBulanCocok(l,o,y,m)) return;
+      (l.upah.split||[]).forEach(function(s){
+        if((s.id && s.id===kid) || (!s.id && nama && String(s.nama||'').trim().toLowerCase()===nama)) total+=+s.upah||0;
+      });
+    });
+  });
+  return total;
+}
+function gajiGarapanItems(y,m,kid){
+  var k=(typeof karyawanData!=='undefined'?karyawanData:[]).find(function(x){return x.id===kid;});
+  var nama=k?String(k.nama||'').trim().toLowerCase():'';
+  var out=[];
+  (typeof orders!=='undefined'?orders:[]).forEach(function(o){
+    (o.produksiLog||[]).forEach(function(l){
+      if(!l.upah || !prodLogBulanCocok(l,o,y,m)) return;
+      (l.upah.split||[]).forEach(function(s){
+        if((s.id && s.id===kid) || (!s.id && nama && String(s.nama||'').trim().toLowerCase()===nama)){
+          out.push({order:o,log:l,share:s});
+        }
+      });
+    });
+  });
+  return out;
+}
+function prodGetTarifPerPcs(){
+  var sel=document.getElementById('prod-tarif-select');
+  if(sel && sel.value && sel.value!=='manual'){
+    var t=(typeof TARIF_SABLON_ARR!=='undefined'?TARIF_SABLON_ARR:[]).find(function(x){return x.id===sel.value;});
+    if(t) return +t.harga||0;
+  }
+  // Karyawan tidak boleh mengisi tarif manual (harga diatur owner).
+  if(typeof userRole!=='undefined' && userRole==='karyawan') return 0;
+  var man=document.getElementById('prod-tarif-manual');
+  return man?(+man.value||0):0;
+}
+function prodUpahSectionAktif(o){
+  if(!o) return false;
+  var chk=document.getElementById('prod-upah-enabled');
+  return !!(chk && chk.checked && prodHitungPcsSablonOrder(o)>0);
+}
+function prodFillTarifSelect(){
+  var sel=document.getElementById('prod-tarif-select');
+  if(!sel) return;
+  var arr=(typeof TARIF_SABLON_ARR!=='undefined'?TARIF_SABLON_ARR:[]);
+  var isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
+  var opts='';
+  arr.forEach(function(t){
+    opts+='<option value="'+escHtml(t.id)+'">'+escHtml(t.nama)+(isEmp?'':' — '+fmt(t.harga)+'/pcs')+'</option>';
+  });
+  if(!arr.length){
+    var fb=ensureBiayaSetting().tenagaKerjaPerPcs||0;
+    opts=isEmp?'<option value="manual">Tarif belum diatur</option>':'<option value="manual">Tarif manual ('+fmt(fb)+'/pcs)</option>';
+    var mi=document.getElementById('prod-tarif-manual');
+    if(mi && !mi.value) mi.value=fb||'';
+  } else if(!isEmp) {
+    opts+='<option value="manual">Tarif manual</option>';
+  }
+  sel.innerHTML=opts;
+  prodTarifChanged();
+}
+function prodTarifChanged(){
+  var sel=document.getElementById('prod-tarif-select');
+  var manualWrap=document.getElementById('prod-tarif-manual-wrap');
+  var isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
+  var manual=!!(sel && sel.value==='manual') && !isEmp;
+  if(manualWrap) manualWrap.style.display=manual?'block':'none';
+  if(typeof prodUpdateUpahPreview==='function') prodUpdateUpahPreview();
+}
+function prodUpdateUpahPreview(){
+  var el=document.getElementById('prod-upah-preview');
+  if(!el) return;
+  var o=orders.find(function(x){return x.id===prodLogOrderId;});
+  if(!o || !prodUpahSectionAktif(o)){
+    el.innerHTML='<span style="color:var(--mt)">Upah karyawan tidak dihitung untuk order ini.</span>';
+    return;
+  }
+  var isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
+  var pcs=+((document.getElementById('prod-pcs')||{}).value)||0;
+  var names=[];
+  Array.from(document.querySelectorAll('#prod-nama-field .prod-worker-name')).forEach(function(inp){
+    var n=(inp.value||'').trim();
+    if(n && names.indexOf(n)<0) names.push(n);
+  });
+  var tarif=prodGetTarifPerPcs();
+  var total=Math.max(0,Math.round(pcs*tarif));
+  var n=Math.max(1,names.length||1);
+  var per=prodSplitUpah(total,n);
+  var pcsPer=names.length?(pcs/names.length):pcs;
+  if(isEmp){
+    if(!tarif){
+      el.innerHTML='<span style="color:var(--mt)">Tarif upah belum diatur. Hubungi owner/admin sebelum mencatat produksi.</span>';
+      return;
+    }
+    if(!names.length){
+      el.innerHTML='<b>'+pcs+' pcs</b> · masukkan nama karyawan yang mengerjakan.';
+      return;
+    }
+    el.innerHTML='<b>'+pcs+' pcs</b> dibagi ke <b>'+names.length+' karyawan</b> · <b>'+pcsPer.toFixed(pcsPer%1?1:0)+' pcs/orang</b><div style="font-size:10px;color:var(--mt);margin-top:2px">Upah dihitung otomatis oleh sistem.</div>';
+    return;
+  }
+  el.innerHTML='<div style="font-weight:800;color:var(--g)">Total upah: '+fmt(total)+'</div>'
+    +'<div style="font-size:11px;color:var(--mt);margin-top:2px">'+pcs+' pcs × '+fmt(tarif)+' ÷ '+n+' karyawan = <b>'+fmt(per[0]||0)+'/orang</b>'+(pcs%n?' · pembulatan rata':'')+'</div>';
+}
+
 function prodSetTab(tab){
   prodActiveTab=tab;
   document.getElementById('prod-tab-proses').classList.toggle('active',tab==='proses');
@@ -24007,7 +24418,10 @@ function renderProduksi(){
       <div class="prod-produk">${fmtProdukLines(o.produk,3)}</div>
       ${logs.length?`<div class="prod-log-list">${logs.map(l=>{
         const multi=(l.workers&&l.workers.length>1);
-        return `<div class="prod-log-item"><span class="pli-ico">${l.packing?'📦':(multi?'👥':'✂️')}</span><span><b>${escHtml(l.nama)}</b> — ${l.pcs} pcs${l.packing?' · sudah packing':''}${multi?' · '+l.workers.length+' karyawan':''}</span></div>`;
+        const isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
+        const upahTxt=(!isEmp && l.upah && +l.upah.total>0)?` · upah ${fmt(l.upah.total)}`:'';
+        const splitTxt=(!isEmp && l.upah && (l.upah.split||[]).length>1)?` (${fmt(l.upah.split[0].upah)}/orang)`:'';
+        return `<div class="prod-log-item"><span class="pli-ico">${l.packing?'📦':(multi?'👥':'✂️')}</span><span><b>${escHtml(l.nama)}</b> — ${l.pcs} pcs${l.packing?' · sudah packing':''}${multi?' · '+l.workers.length+' karyawan':''}${upahTxt}${splitTxt}</span></div>`;
       }).join('')}</div>`:''}
       ${prodActiveTab==='proses'?`
       <div class="prod-card-actions">
@@ -24026,7 +24440,7 @@ function prodAddWorkerRow(nama, focus){
   row.innerHTML='<div class="modal-field" style="margin-bottom:0">'
     +'<div class="modal-field-ico">👤</div>'
     +'<div class="modal-field-inner">'
-    +'<input class="prod-worker-name" placeholder="Nama karyawan..." list="prod-karyawan-list" oninput="clearFieldError(\'prod-nama\')">'
+    +'<input class="prod-worker-name" placeholder="Nama karyawan..." list="prod-karyawan-list" oninput="clearFieldError(\'prod-nama\');prodUpdateUpahPreview()">'
     +'</div>'
     +'</div>'
     +'<button type="button" class="prod-worker-del" title="Hapus karyawan" onclick="prodRemoveWorkerRow(this)">✕</button>';
@@ -24037,6 +24451,7 @@ function prodAddWorkerRow(nama, focus){
     if(focus!==false) setTimeout(function(){input.focus();},50);
   }
   clearFieldError('prod-nama');
+  if(typeof prodUpdateUpahPreview==='function') prodUpdateUpahPreview();
 }
 
 function prodRemoveWorkerRow(btn){
@@ -24046,6 +24461,7 @@ function prodRemoveWorkerRow(btn){
   row.remove();
   if(!wrap.querySelector('.prod-worker-row')) prodAddWorkerRow('', false);
   clearFieldError('prod-nama');
+  if(typeof prodUpdateUpahPreview==='function') prodUpdateUpahPreview();
 }
 
 function prodOpenLog(orderId){
@@ -24061,6 +24477,27 @@ function prodOpenLog(orderId){
   clearFieldError('prod-nama'); clearFieldError('prod-pcs');
   const dl=document.getElementById('prod-karyawan-list');
   if(dl) dl.innerHTML=(typeof karyawanData!=='undefined'?karyawanData:[]).map(k=>`<option value="${escHtml(k.nama)}">`).join('');
+
+  // Upah garapan: hanya untuk kaos sablon.
+  var pcsSablon=prodHitungPcsSablonOrder(o);
+  var canUpah=pcsSablon>0;
+  var sudah=prodPcsTercatat(o);
+  var sisa=Math.max(0,pcsSablon-sudah);
+  var group=document.getElementById('prod-upah-group');
+  var enabled=document.getElementById('prod-upah-enabled');
+  if(group) group.style.display=canUpah?'block':'none';
+  if(enabled) enabled.checked=canUpah;
+  var hint=document.getElementById('prod-upah-pcs-hint');
+  if(hint){
+    hint.textContent=canUpah
+      ? ('· '+pcsSablon+' pcs sablon'+(sudah?' · sudah tercatat '+sudah+' pcs':'')+(sisa===0?' · sisa 0 pcs':''))
+      : '';
+  }
+  if(canUpah){
+    document.getElementById('prod-pcs').value=sisa>0?sisa:'';
+    prodFillTarifSelect();
+    prodUpdateUpahPreview();
+  }
   openModal('modal-prod-log');
   setTimeout(()=>{const el=wrap?wrap.querySelector('.prod-worker-name'):null;if(el)el.focus();},300);
 }
@@ -24087,12 +24524,41 @@ function prodSimpanLog(){
   if(!o) return;
   if(!o.produksiLog) o.produksiLog=[];
   const namaGabung=names.join(' & ');
-  o.produksiLog.push({nama:namaGabung, workers:names, pcs, packing, waktu:new Date().toISOString()});
+  const workerIds=names.map(function(n){var k=prodCariKaryawan(n);return k?k.id:'';});
+  const isEmp=(typeof userRole!=='undefined' && userRole==='karyawan');
+  const enabled=document.getElementById('prod-upah-enabled');
+  const canUpah=!!(enabled && enabled.checked && prodHitungPcsSablonOrder(o)>0);
+  const tarif=canUpah?prodGetTarifPerPcs():0;
+  let upah=null;
+  if(canUpah && tarif>0 && pcs>0 && names.length){
+    const totalUpah=Math.max(0,Math.round(pcs*tarif));
+    const shares=prodSplitUpah(totalUpah,names.length);
+    const sel=document.getElementById('prod-tarif-select');
+    const tarifId=sel?sel.value:'manual';
+    const tarifNama=(function(){
+      if(sel && sel.value && sel.value!=='manual'){
+        var t=(typeof TARIF_SABLON_ARR!=='undefined'?TARIF_SABLON_ARR:[]).find(function(x){return x.id===sel.value;});
+        if(t) return t.nama;
+      }
+      return 'Tarif manual';
+    })();
+    const pcsShare=Math.round((pcs/names.length)*100)/100;
+    upah={
+      jenis:'sablon', tarifId:tarifId, tarifNama:tarifNama, tarifPerPcs:tarif,
+      pcs:pcs, total:totalUpah,
+      split:names.map(function(n,i){ return {id:workerIds[i]||'', nama:n, pcs:pcsShare, upah:shares[i]}; })
+    };
+  }
+  const entry={nama:namaGabung, workers:names, workerIds:workerIds, pcs:pcs, packing:packing, waktu:new Date().toISOString()};
+  if(upah) entry.upah=upah;
+  o.produksiLog.push(entry);
   if(o.status==='DP') o.status='Produksi';
   autoSave();
   closeModal('modal-prod-log');
   renderProduksi();
-  showNotif('✅ Produksi Dicatat', namaGabung+' — '+pcs+' pcs'+(packing?' · sudah packing':''));
+  var notifMsg=namaGabung+' — '+pcs+' pcs'+(packing?' · sudah packing':'');
+  if(upah && !isEmp) notifMsg+=' · upah '+fmt(upah.total);
+  showNotif('✅ Produksi Dicatat', notifMsg);
 }
 
 function prodTandaiSelesai(orderId){
