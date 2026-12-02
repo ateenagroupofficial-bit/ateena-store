@@ -3362,6 +3362,65 @@ body.dark .edit-item-del{background:rgba(220,38,38,.18);color:#f87171}
 }
 .ei-sablon2-toggle:hover{text-decoration:underline}
 
+/* Template Manual di Order Masuk - compact */
+.om-tpl-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;margin-top:6px;border:1.5px dashed var(--bd2);border-radius:9px;
+  background:var(--sf2);color:var(--p1);font-family:inherit;font-size:10.5px;font-weight:800;
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.om-tpl-toggle:hover{background:var(--p4);border-color:var(--p1)}
+.om-tpl-toggle.open{background:var(--p4);border-color:var(--p1);border-style:solid}
+.om-tpl-title{display:flex;align-items:center;gap:6px}
+.om-tpl-badge{
+  font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  padding:2px 5px;border-radius:5px;background:var(--p4);color:var(--p1);
+}
+.om-tpl-chevron{font-size:10px;font-weight:800;color:var(--mt)}
+.om-tpl-box{padding:8px 0 0}
+.om-tpl-tabs{margin-bottom:7px;padding:3px;border-radius:9px}
+.om-tpl-tabs .ei-mode-tab{padding:7px 6px;font-size:10.5px;line-height:1.2;border-radius:7px}
+.om-tpl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.om-tpl-grid .om-tpl-span1{grid-column:span 1}
+.om-tpl-grid .om-tpl-span2{grid-column:span 2}
+.om-tpl-grid .om-tpl-span3{grid-column:span 3}
+.om-tpl-grid .om-tpl-span4{grid-column:span 4}
+.om-tpl-grid .fgroup label{font-size:9px;letter-spacing:.04em;margin-bottom:3px;text-transform:uppercase;font-weight:800}
+.om-tpl-grid .fgroup input,.om-tpl-grid .fgroup select{
+  padding:7px 8px;font-size:11.5px;border-radius:7px;min-height:34px;height:34px;
+}
+.om-tpl-chips{display:flex;gap:4px;align-items:stretch}
+.om-tpl-chip{
+  flex:1;min-width:0;padding:0;height:34px;border:1px solid var(--bd2);border-radius:7px;
+  background:var(--sf2);color:var(--mt);font-family:inherit;font-size:10.5px;font-weight:800;
+  cursor:pointer;transition:.12s;line-height:1;
+}
+.om-tpl-chip:hover{border-color:var(--p1);color:var(--p1)}
+.om-tpl-chip.active{background:var(--p1);border-color:var(--p1);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.om-tpl-advanced-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:6px;padding:6px 8px;border:1px dashed var(--bd2);border-radius:7px;
+  background:transparent;color:var(--mt);font-family:inherit;font-size:9.5px;font-weight:800;
+  cursor:pointer;transition:.12s;text-align:left;
+}
+.om-tpl-advanced-toggle:hover,.om-tpl-advanced-toggle.open{background:var(--sf2);border-color:var(--p1);color:var(--p1)}
+.om-tpl-advanced-toggle.has-value{border-color:var(--p1);background:var(--p4);color:var(--p1)}
+.om-tpl-advanced-toggle span:last-child{font-weight:600;font-size:9px;opacity:.8}
+.om-tpl-seg{display:flex;gap:3px;background:var(--sf2);border:1px solid var(--bd2);border-radius:7px;padding:2px;height:34px}
+.om-tpl-seg-btn{
+  flex:1;border:none;background:transparent;border-radius:5px;padding:0 4px;
+  font-family:inherit;font-size:10px;font-weight:800;color:var(--mt);cursor:pointer;
+}
+.om-tpl-seg-btn.active{background:var(--p1);color:#fff}
+.om-tpl-preview{
+  padding:6px 8px;background:var(--sf2);border:1px solid var(--bd);border-radius:7px;
+  font-size:10.5px;line-height:1.35;color:var(--tx);word-break:break-word;margin:6px 0;
+  min-height:30px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.om-tpl-add{width:100%;justify-content:center;padding:9px 12px;font-size:11.5px;border-radius:9px}
+.om-tpl-note{font-size:9.5px;color:var(--mt);line-height:1.35;margin-top:5px}
+body.dark .om-tpl-preview{background:rgba(255,255,255,.04)}
+
 /* ================= TAHAP D: KOMPONEN ROLE/OTENTIKASI (fitur baru) ================= */
 .rg-tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--sf2);padding:4px;border-radius:12px}
 .rg-tab{flex:1;padding:9px;border:none;background:transparent;border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;color:var(--mt);cursor:pointer;transition:.15s}
@@ -7231,6 +7290,13 @@ _Ateena Clothing Store_</textarea>
         <button class="btn btn-primary" onclick="dbHargaPullFromCloud()" style="width:100%;justify-content:center">Ambil Database Harga dari Cloud</button>
       </div>
       <p style="font-size:11px;color:var(--mt2);margin:8px 0 0;line-height:1.5">Urutan yang aman: di perangkat mobile pilih Kirim, lalu di desktop pilih Ambil. Order, invoice, config, dan stok tidak diubah oleh tombol ini.</p>
+      <div style="margin-top:10px">
+        <div class="fgroup" style="margin-bottom:0">
+          <label>Pulihkan Database Harga dari file</label>
+          <input type="file" id="restore-db-file" accept=".json" onchange="restoreDatabaseHargaFile(this)">
+        </div>
+        <p style="font-size:11px;color:var(--mt2);margin:6px 0 0;line-height:1.5">Hanya bahan &amp; sablon (dan keterangan submenu jika ada). Order, invoice, config, dan stok tidak diubah.</p>
+      </div>
       <div style="height:1px;background:var(--bd);margin:14px 0"></div>
       <p style="font-size:12px;color:var(--mt);margin-bottom:10px;line-height:1.6">Backup lokal — download sebagai file JSON untuk cadangan tambahan.</p>
       <div class="btn-row" style="margin-top:0">
@@ -8312,6 +8378,7 @@ _Ateena Clothing Store_</textarea>
   </div>
 
   <div id="gaji-garapan-warning"></div>
+  <div id="gaji-backfill-garapan"></div>
   <!-- TABEL UTAMA: Kuantitas & Gaji -->
   <div class="card">
     <div class="card-header gaji-main-header">
@@ -8771,9 +8838,9 @@ _Ateena Clothing Store_</textarea>
     <div class="rd-field-group" id="prod-koreksi-group" style="display:none">
       <div class="alert-banner" style="margin-bottom:12px;background:linear-gradient(135deg,#fff7ed,#fff);border-color:#fdba74">
         <div class="ab-icon">!</div>
-        <div class="ab-text" style="font-size:11.5px">Koreksi hanya untuk <b>order bulan ini</b> dan khusus <b>owner</b>. Perubahan dicatat di audit.</div>
+        <div class="ab-text" id="prod-koreksi-info" style="font-size:11.5px">Koreksi hanya untuk <b>order bulan ini</b> dan khusus <b>owner</b>. Perubahan dicatat di audit.</div>
       </div>
-      <label class="rd-field-label">Catatan Produksi yang Dikoreksi</label>
+      <label class="rd-field-label" id="prod-koreksi-log-label">Catatan Produksi yang Dikoreksi</label>
       <div class="modal-field" style="margin-bottom:8px">
         <div class="modal-field-ico">&#9998;</div>
         <div class="modal-field-inner"><select id="prod-koreksi-log-select" onchange="prodKoreksiLogChanged()"></select></div>
@@ -9571,11 +9638,117 @@ _Ateena Clothing Store_</textarea>
         <div class="modal-field" style="margin-bottom:0;align-items:flex-start" id="o-produk-field">
           <div class="modal-field-ico" style="margin-top:10px">👕</div>
           <div class="modal-field-inner">
-            <textarea id="o-produk" placeholder="Kaos Hitam 24s L×10, XL×5 | Sablon DTF depan | ..." style="min-height:58px;resize:none" oninput="clearFieldError('o-produk')"></textarea>
+            <textarea id="o-produk" placeholder="Kaos (Combed 30s - Hitam L x10) [Sablon: DTF/Depan] | Kaos (Combed 30s - Hitam XL x5) [Sablon: DTF/Depan]" style="min-height:58px;resize:none" oninput="clearFieldError('o-produk');updateOrderGarapanHint()"></textarea>
           </div>
         </div>
-        <div class="rd-field-helper">💡 Pisahkan tiap item dengan <strong>|</strong> · tambahkan <strong>[Sablon: ...]</strong> untuk catatan sablon</div>
+        <div class="rd-field-helper">💡 Gunakan <strong>Template Manual</strong> di bawah agar format otomatis. Atau pisahkan tiap item dengan <strong>|</strong> · tambahkan <strong>[Sablon: ...]</strong> untuk catatan sablon. Tulis qty di baris item yang sama (contoh <strong>L x10</strong>); untuk order manual isi <strong>Garapan Karyawan</strong> di bawah.</div>
         <div class="rd-field-error" id="o-produk-err">⚠️ Detail produk wajib diisi</div>
+      </div>
+
+      <!-- Template Manual: menyusun Detail Produk sesuai format baku -->
+      <button type="button" class="om-tpl-toggle" id="om-tpl-toggle" onclick="orderTemplateToggle()">
+        <span class="om-tpl-title">Template Manual <span class="om-tpl-badge">auto</span></span>
+        <span class="om-tpl-chevron" id="om-tpl-chevron">Buka</span>
+      </button>
+      <div class="ei-collapse" id="om-tpl-collapse">
+        <div class="om-tpl-box">
+          <div class="ei-mode-tabs om-tpl-tabs">
+            <button type="button" id="om-tpl-mode-apparel" class="ei-mode-tab active" onclick="orderTemplateSetMode('apparel')">Apparel</button>
+            <button type="button" id="om-tpl-mode-custom" class="ei-mode-tab" onclick="orderTemplateSetMode('custom')">Produk Lain</button>
+          </div>
+          <div id="om-tpl-apparel-fields">
+            <div class="om-tpl-grid">
+              <div class="fgroup om-tpl-span3" style="margin-bottom:0">
+                <label>Produk</label>
+                <input id="om-tpl-produk" list="om-tpl-produk-list" placeholder="Kaos" oninput="orderTemplateUpdatePreview()">
+                <datalist id="om-tpl-produk-list"></datalist>
+              </div>
+              <div class="fgroup om-tpl-span1" style="margin-bottom:0">
+                <label>Qty</label>
+                <input id="om-tpl-qty" type="number" min="1" value="1" oninput="orderTemplateUpdatePreview()">
+              </div>
+              <div class="fgroup om-tpl-span3" style="margin-bottom:0">
+                <label>Bahan / Varian</label>
+                <input id="om-tpl-bahan" list="om-tpl-bahan-list" placeholder="Combed 30s" oninput="orderTemplateUpdatePreview()">
+                <datalist id="om-tpl-bahan-list"></datalist>
+              </div>
+              <div class="fgroup om-tpl-span1" style="margin-bottom:0">
+                <label>Warna</label>
+                <input id="om-tpl-warna" placeholder="Hitam" oninput="orderTemplateUpdatePreview()">
+              </div>
+              <div class="fgroup om-tpl-span4" style="margin-bottom:0">
+                <label>Ukuran</label>
+                <div class="om-tpl-chips" id="om-tpl-ukuran-chips" tabindex="-1">
+                  <input type="hidden" id="om-tpl-ukuran" value="">
+                  <button type="button" class="om-tpl-chip" data-size="S" onclick="orderTemplateSetUkuran('S')">S</button>
+                  <button type="button" class="om-tpl-chip" data-size="M" onclick="orderTemplateSetUkuran('M')">M</button>
+                  <button type="button" class="om-tpl-chip" data-size="L" onclick="orderTemplateSetUkuran('L')">L</button>
+                  <button type="button" class="om-tpl-chip" data-size="XL" onclick="orderTemplateSetUkuran('XL')">XL</button>
+                  <button type="button" class="om-tpl-chip" data-size="XXL" onclick="orderTemplateSetUkuran('XXL')">XXL</button>
+                  <button type="button" class="om-tpl-chip" data-size="XXXL" onclick="orderTemplateSetUkuran('XXXL')">XXXL</button>
+                </div>
+              </div>
+              <div class="fgroup om-tpl-span2" style="margin-bottom:0">
+                <label>Sablon</label>
+                <select id="om-tpl-sablon" onchange="orderTemplateUpdatePreview()"></select>
+              </div>
+              <div class="fgroup om-tpl-span2" style="margin-bottom:0">
+                <label>Posisi</label>
+                <input id="om-tpl-posisi" placeholder="Depan / Dada" oninput="orderTemplateUpdatePreview()">
+              </div>
+            </div>
+            <button type="button" class="om-tpl-advanced-toggle" id="om-tpl-advanced-toggle" onclick="orderTemplateToggleAdvanced()">
+              <span>Opsi lain</span>
+              <span id="om-tpl-advanced-txt">Lengan panjang / sablon ke-2</span>
+            </button>
+            <div class="ei-collapse" id="om-tpl-advanced-collapse">
+              <div class="om-tpl-grid" style="margin-top:6px">
+                <div class="fgroup om-tpl-span2" style="margin-bottom:0">
+                  <label>Lengan</label>
+                  <div class="om-tpl-seg" id="om-tpl-lengan-seg">
+                    <input type="hidden" id="om-tpl-lengan" value="">
+                    <button type="button" class="om-tpl-seg-btn active" data-lengan="" onclick="orderTemplateSetLengan('')">Pendek</button>
+                    <button type="button" class="om-tpl-seg-btn" data-lengan="1" onclick="orderTemplateSetLengan('1')">Panjang</button>
+                  </div>
+                </div>
+                <div class="fgroup om-tpl-span2" style="margin-bottom:0">
+                  <label>Sablon ke-2</label>
+                  <select id="om-tpl-sablon2" onchange="orderTemplateUpdatePreview()"></select>
+                </div>
+                <div class="fgroup om-tpl-span4" style="margin-bottom:0">
+                  <label>Posisi Sablon ke-2</label>
+                  <input id="om-tpl-posisi2" placeholder="Belakang / Punggung" oninput="orderTemplateUpdatePreview()">
+                </div>
+              </div>
+            </div>
+            <div class="om-tpl-preview" id="om-tpl-preview-desc">Lengkapi bahan, ukuran, dan qty untuk melihat format item.</div>
+            <button type="button" class="btn btn-primary om-tpl-add" onclick="orderTemplateAddApparel()">Tambah Item</button>
+          </div>
+          <div id="om-tpl-custom-fields" style="display:none">
+            <div class="om-tpl-grid">
+              <div class="fgroup om-tpl-span3" style="margin-bottom:0">
+                <label>Produk</label>
+                <input id="om-tpl-c-produk" list="om-tpl-c-produk-list" placeholder="Bendera Logo DTF" oninput="orderTemplateUpdatePreview()">
+                <datalist id="om-tpl-c-produk-list"></datalist>
+              </div>
+              <div class="fgroup om-tpl-span1" style="margin-bottom:0">
+                <label>Qty</label>
+                <input id="om-tpl-c-qty" type="number" min="1" value="1" oninput="orderTemplateUpdatePreview()">
+              </div>
+              <div class="fgroup om-tpl-span2" style="margin-bottom:0">
+                <label>Harga Satuan</label>
+                <input id="om-tpl-c-harga" type="number" min="0" placeholder="0" oninput="orderTemplateUpdatePreview()">
+              </div>
+              <div class="fgroup om-tpl-span2" style="margin-bottom:0">
+                <label>Keterangan</label>
+                <input id="om-tpl-c-ket" placeholder="Satin 120x80" oninput="orderTemplateUpdatePreview()">
+              </div>
+            </div>
+            <div class="om-tpl-preview" id="om-tpl-c-preview-desc">Lengkapi nama produk, qty, dan harga satuan untuk melihat format item.</div>
+            <button type="button" class="btn btn-primary om-tpl-add" onclick="orderTemplateAddCustom()">Tambah Produk Lain</button>
+          </div>
+          <div class="om-tpl-note">Qty dihitung ulang otomatis. Apparel untuk kaos/jersey; Produk Lain untuk bendera/stiker/merchandise.</div>
+        </div>
       </div>
 
       <!-- Qty + Total -->
@@ -9585,7 +9758,7 @@ _Ateena Clothing Store_</textarea>
           <div class="modal-field" style="margin-bottom:0">
             <div class="modal-field-ico">📦</div>
             <div class="modal-field-inner">
-              <input id="o-qty" type="number" min="1" placeholder="0">
+              <input id="o-qty" type="number" min="1" placeholder="0" oninput="updateOrderGarapanHint()">
             </div>
           </div>
         </div>
@@ -9599,6 +9772,31 @@ _Ateena Clothing Store_</textarea>
             </div>
           </div>
         </div>
+      </div>
+      <div style="height:10px"></div>
+
+      <!-- Garapan Karyawan -->
+      <div class="rd-field-group">
+        <label class="rd-field-label">Garapan Karyawan</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="modal-field" style="margin-bottom:0">
+            <div class="modal-field-ico">&#9998;</div>
+            <div class="modal-field-inner">
+              <select id="o-garapan-mode" onchange="orderGarapanModeChanged()">
+                <option value="auto">Otomatis</option>
+                <option value="ada">Ada sablon/DTF</option>
+                <option value="tidak">Tidak ada</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-field" style="margin-bottom:0;display:none" id="o-garapan-pcs-wrap">
+            <div class="modal-field-ico">#</div>
+            <div class="modal-field-inner">
+              <input id="o-garapan-pcs" type="number" min="0" placeholder="Kosong = Qty" oninput="updateOrderGarapanHint()">
+            </div>
+          </div>
+        </div>
+        <div class="rd-field-helper" id="o-garapan-hint">Otomatis - 0 pcs garapan</div>
       </div>
       <div style="height:10px"></div>
 
@@ -9820,7 +10018,7 @@ _Ateena Clothing Store_</textarea>
       </label>
       <div id="edit-item-list" class="edit-item-list"></div>
       <button type="button" class="edit-raw-toggle" id="edit-raw-toggle" onclick="toggleEditProdukRaw()">✏️ Edit teks manual</button>
-      <textarea id="edit-produk" oninput="renderEditItemList()" style="display:none;margin-top:8px"></textarea>
+      <textarea id="edit-produk" oninput="renderEditItemList();updateEditGarapanHint()" style="display:none;margin-top:8px"></textarea>
     </div>
 
     <!-- TAMBAH ITEM BARU — letaknya di bawah daftar item -->
@@ -9944,9 +10142,20 @@ _Ateena Clothing Store_</textarea>
      </div>
     </div>
     <div class="form-grid" style="margin-bottom:9px">
-      <div class="fgroup"><label>Qty (pcs)</label><input id="edit-qty" type="number"></div>
+      <div class="fgroup"><label>Qty (pcs)</label><input id="edit-qty" type="number" oninput="updateEditGarapanHint()"></div>
       <div class="fgroup"><label>Total Harga (Rp)</label><input id="edit-total" type="number"></div>
     </div>
+    <div class="form-grid" style="margin-bottom:9px">
+      <div class="fgroup"><label>Garapan Karyawan</label>
+        <select id="edit-garapan-mode" onchange="editGarapanModeChanged()">
+          <option value="auto">Otomatis</option>
+          <option value="ada">Ada sablon/DTF</option>
+          <option value="tidak">Tidak ada</option>
+        </select>
+      </div>
+      <div class="fgroup" id="edit-garapan-pcs-wrap" style="display:none"><label>Pcs Garapan</label><input id="edit-garapan-pcs" type="number" min="0" placeholder="Kosong = Qty" oninput="updateEditGarapanHint()"></div>
+    </div>
+    <div class="rd-field-helper" id="edit-garapan-hint" style="margin-bottom:9px">Otomatis - 0 pcs garapan</div>
     <div class="form-grid" style="margin-bottom:9px">
       <div class="fgroup"><label>DP Awal (Rp)</label><input id="edit-dp" type="number"></div>
       <div class="fgroup"><label>Tgl Estimasi Selesai</label><input id="edit-eta" type="date"></div>
@@ -10611,6 +10820,26 @@ let DB_SABLON_ARR=[
   {nama:"Logo",harga:5000},{nama:"A5",harga:15000},{nama:"A4",harga:20000},
   {nama:"F4",harga:30000},{nama:"A3",harga:35000},{nama:"Plastisol",harga:0},{nama:"Hologram",harga:0}
 ];
+
+// Snapshot daftar bawaan. Dipakai untuk mendeteksi perangkat yang masih memakai
+// Database Harga default (12 bahan / 7 sablon) supaya tidak menimpa data cloud
+// yang lebih lengkap (mis. 20 bahan / 13 sablon).
+const DB_BAHAN_SEED=JSON.parse(JSON.stringify(DB_BAHAN_ARR));
+const DB_SABLON_SEED=JSON.parse(JSON.stringify(DB_SABLON_ARR));
+function dbHargaAsArray(v){
+  if(Array.isArray(v)) return v;
+  if(v&&typeof v==='object') return Object.values(v);
+  return [];
+}
+function dbHargaListSignature(arr){
+  return dbHargaAsArray(arr).map(function(x){
+    return String(x&&x.nama!=null?x.nama:'')+'|'+Math.round(Number(x&&x.harga||0));
+  }).sort().join('\n');
+}
+function dbHargaLooksLikeDefault(bahan,sablon){
+  return dbHargaListSignature(bahan)===dbHargaListSignature(DB_BAHAN_SEED) &&
+    dbHargaListSignature(sablon)===dbHargaListSignature(DB_SABLON_SEED);
+}
 // Proxy object untuk kompatibilitas kode lama
 const DB_BAHAN=new Proxy({},{get:(_,k)=>DB_BAHAN_ARR.find(x=>x.nama===k)?.harga??undefined,has:(_,k)=>DB_BAHAN_ARR.some(x=>x.nama===k),ownKeys:()=>DB_BAHAN_ARR.map(x=>x.nama),getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});
 let DB_UKURAN={"S":0,"M":0,"L":0,"XL":0,"XXL":5000,"XXXL":10000};
@@ -10759,7 +10988,19 @@ let userRole=null; // 'owner' | 'karyawan'
 // ===== DATA KARYAWAN & GAJI =====
 let karyawanData=[]; // [{id,nama,jabatan,gajiPokok,tunjangan}]
 let TARIF_SABLON_ARR=[]; // [{id,nama,harga}] — misal: Sablon 1x Cetak, Sablon 2x Cetak
-let TARIF_DESAIN_ARR=[]; // [{id,nama,harga}] — misal: Desain Mudah, Desain Susah
+let TARIF_DESAIN_ARR=[];
+function dbHargaHashNow(){
+  try{
+    return JSON.stringify({
+      bahan:dbHargaAsArray(DB_BAHAN_ARR).map(function(x){return {nama:String(x.nama||''),harga:Math.round(Number(x.harga||0))};}),
+      sablon:dbHargaAsArray(DB_SABLON_ARR).map(function(x){return {nama:String(x.nama||''),harga:Math.round(Number(x.harga||0))};}),
+      ukuran:DB_UKURAN||{},
+      sablonWarna:DB_SABLON_WARNA||{},
+      tarifSablon:(typeof TARIF_SABLON_ARR!=='undefined'?TARIF_SABLON_ARR:[]),
+      tarifDesain:(typeof TARIF_DESAIN_ARR!=='undefined'?TARIF_DESAIN_ARR:[])
+    });
+  }catch(e){ return ''; }
+}
 let gajiKuantitasEditId=null; // id karyawan yang sedang diisi kuantitasnya di popup
 let gajiGarapanFilter='all'; // filter rekap garapan: 'all' | id karyawan
 let gajiViewMonth=new Date().getMonth();
@@ -10783,6 +11024,10 @@ let __ateenaCloudSafe=false;
 let __ateenaLastCloudOrderCount=0;
 let __ateenaLastCloudBahanCount=0;
 let __ateenaLastCloudSablonCount=0;
+// Timestamp & fingerprint khusus Database Harga. Dipisahkan dari savedAt order
+// supaya perubahan order di perangkat lama tidak menimpa Database Harga yang lebih baru.
+let __dbHargaAt='';
+let __lastDbHargaHash='';
 let useDiskonQty=false; // Diskon qty (>3 pcs / >23 pcs) sekarang opsional, tidak otomatis
 let bannerPlong=false;
 const UKURANS=["S","M","L","XL","XXL","XXXL"];
@@ -14186,6 +14431,342 @@ function updateOrderSisaPreview(){
   valEl.textContent=(sisa<=0?'Lunas ✓':fmt(sisa));
   valEl.style.color=sisa<=0?'var(--g)':'var(--r)';
 }
+
+// ===== TEMPLATE MANUAL ORDER MASUK =====
+// Membantu menyusun Detail Produk dengan format baku supaya qty, sablon,
+// dan garapan terbaca konsisten tanpa mengandalkan ingatan/format manual.
+var orderTemplateMode='apparel';
+
+function orderTemplateCleanText(v){
+  return String(v||'').replace(/\|/g,'-').replace(/\s+/g,' ').trim();
+}
+
+function orderTemplateFocus(id){
+  var el=document.getElementById(id);
+  if(el){ try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } try{ el.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
+}
+
+function orderTemplatePopulateOptions(){
+  // Datalist bahan: bahan dari Database Harga + varian/kerah jersey.
+  var bahanNames=[];
+  try{
+    (DB_BAHAN_ARR||[]).forEach(function(b){ if(b&&b.nama) bahanNames.push(String(b.nama)); });
+    Object.keys(JERSEY_TYPES||{}).forEach(function(v){
+      bahanNames.push(v);
+      var collars=(JERSEY_TYPES[v]&&JERSEY_TYPES[v].collars)||[];
+      collars.forEach(function(c){ if(c&&c.nama) bahanNames.push(v+'/'+c.nama); });
+    });
+  }catch(e){}
+  bahanNames=bahanNames.filter(function(n,i,a){return n&&a.indexOf(n)===i;});
+  var dl=document.getElementById('om-tpl-bahan-list');
+  if(dl) dl.innerHTML=bahanNames.map(function(n){return '<option value="'+escHtml(n)+'"></option>';}).join('');
+
+  // Datalist nama produk apparel.
+  var produkNames=['Kaos','Jersey','Hoodie','Sweater','Polo','Topi','Kemeja','Rompi'];
+  var pdl=document.getElementById('om-tpl-produk-list');
+  if(pdl) pdl.innerHTML=produkNames.map(function(n){return '<option value="'+escHtml(n)+'"></option>';}).join('');
+
+  // Datalist produk lain: cetakan/merchandise dari database + nama umum.
+  var customNames=['Bendera Logo DTF','Bendera Full Print','Banner','Spanduk','Stiker','Gantungan Kunci','Lanyard','Mug','Tumbler','Pin'];
+  try{
+    Object.keys(BENDERA_TYPES||{}).forEach(function(k){
+      if(BENDERA_TYPES[k]&&BENDERA_TYPES[k].label) customNames.push(BENDERA_TYPES[k].label);
+    });
+    Object.keys(MERCHANDISE_PRICE_BOOK||{}).forEach(function(k){
+      if(MERCHANDISE_PRICE_BOOK[k]&&MERCHANDISE_PRICE_BOOK[k].label) customNames.push(MERCHANDISE_PRICE_BOOK[k].label);
+    });
+  }catch(e){}
+  customNames=customNames.filter(function(n,i,a){return n&&a.indexOf(n)===i;});
+  var cdl=document.getElementById('om-tpl-c-produk-list');
+  if(cdl) cdl.innerHTML=customNames.map(function(n){return '<option value="'+escHtml(n)+'"></option>';}).join('');
+
+  // Pilihan sablon: teknik umum + ukuran/tipe dari Database Harga.
+  var sablonNames=['DTF','Plastisol','Hologram','Reflektif','Bordir'];
+  try{
+    (DB_SABLON_ARR||[]).forEach(function(s){ if(s&&s.nama) sablonNames.push(String(s.nama)); });
+  }catch(e){}
+  sablonNames=sablonNames.filter(function(n,i,a){return n&&a.indexOf(n)===i;});
+  var sablonHtml='<option value="">Tanpa sablon</option>'+sablonNames.map(function(n){return '<option value="'+escHtml(n)+'">'+escHtml(n)+'</option>';}).join('');
+  ['om-tpl-sablon','om-tpl-sablon2'].forEach(function(id){
+    var sel=document.getElementById(id);
+    if(sel) sel.innerHTML=sablonHtml;
+  });
+}
+
+function orderTemplateReset(){
+  orderTemplateMode='apparel';
+  var box=document.getElementById('om-tpl-collapse'); if(box) box.classList.remove('open');
+  var btn=document.getElementById('om-tpl-toggle'); if(btn) btn.classList.remove('open');
+  var chev=document.getElementById('om-tpl-chevron'); if(chev) chev.textContent='Buka';
+  var adv=document.getElementById('om-tpl-advanced-collapse'); if(adv) adv.classList.remove('open');
+  var advBtn=document.getElementById('om-tpl-advanced-toggle'); if(advBtn){ advBtn.classList.remove('open'); advBtn.classList.remove('has-value'); }
+  var advTxt=document.getElementById('om-tpl-advanced-txt'); if(advTxt) advTxt.textContent='Lengan panjang / sablon ke-2';
+
+  var p=document.getElementById('om-tpl-produk'); if(p) p.value='Kaos';
+  var b=document.getElementById('om-tpl-bahan'); if(b) b.value='';
+  var w=document.getElementById('om-tpl-warna'); if(w) w.value='';
+  var q=document.getElementById('om-tpl-qty'); if(q) q.value='1';
+  var po=document.getElementById('om-tpl-posisi'); if(po) po.value='';
+  var p2=document.getElementById('om-tpl-posisi2'); if(p2) p2.value='';
+
+  var cp=document.getElementById('om-tpl-c-produk'); if(cp) cp.value='';
+  var cq=document.getElementById('om-tpl-c-qty'); if(cq) cq.value='1';
+  var ch=document.getElementById('om-tpl-c-harga'); if(ch) ch.value='';
+  var ck=document.getElementById('om-tpl-c-ket'); if(ck) ck.value='';
+
+  orderTemplatePopulateOptions();
+  var s1=document.getElementById('om-tpl-sablon'); if(s1) s1.value='';
+  var s2sel=document.getElementById('om-tpl-sablon2'); if(s2sel) s2sel.value='';
+  orderTemplateSetMode('apparel');
+  orderTemplateSetUkuran('');
+  orderTemplateSetLengan('');
+  orderTemplateUpdatePreview();
+}
+
+function orderTemplateToggle(){
+  var box=document.getElementById('om-tpl-collapse');
+  var btn=document.getElementById('om-tpl-toggle');
+  var chev=document.getElementById('om-tpl-chevron');
+  if(!box) return;
+  var open=box.classList.toggle('open');
+  if(btn) btn.classList.toggle('open',open);
+  if(chev) chev.textContent=open?'Tutup':'Buka';
+  if(open) orderTemplateUpdatePreview();
+}
+
+function orderTemplateSetMode(mode){
+  orderTemplateMode=(mode==='custom')?'custom':'apparel';
+  var ap=document.getElementById('om-tpl-apparel-fields');
+  var cu=document.getElementById('om-tpl-custom-fields');
+  var ba=document.getElementById('om-tpl-mode-apparel');
+  var bc=document.getElementById('om-tpl-mode-custom');
+  if(ap) ap.style.display=orderTemplateMode==='apparel'?'':'none';
+  if(cu) cu.style.display=orderTemplateMode==='custom'?'':'none';
+  if(ba) ba.classList.toggle('active',orderTemplateMode==='apparel');
+  if(bc) bc.classList.toggle('active',orderTemplateMode==='custom');
+  orderTemplateUpdatePreview();
+}
+
+function orderTemplateSetUkuran(v){
+  v=String(v||'').toUpperCase();
+  var inp=document.getElementById('om-tpl-ukuran'); if(inp) inp.value=v;
+  var box=document.getElementById('om-tpl-ukuran-chips');
+  if(box){
+    Array.prototype.forEach.call(box.querySelectorAll('.om-tpl-chip'), function(btn){
+      btn.classList.toggle('active', (btn.getAttribute('data-size')||'')===v);
+    });
+  }
+  orderTemplateUpdatePreview();
+}
+
+function orderTemplateSetLengan(v){
+  v=(String(v)==='1')?'1':'';
+  var inp=document.getElementById('om-tpl-lengan'); if(inp) inp.value=v;
+  var box=document.getElementById('om-tpl-lengan-seg');
+  if(box){
+    Array.prototype.forEach.call(box.querySelectorAll('.om-tpl-seg-btn'), function(btn){
+      btn.classList.toggle('active', (btn.getAttribute('data-lengan')||'')===v);
+    });
+  }
+  orderTemplateUpdatePreview();
+}
+
+function orderTemplateToggleAdvanced(){
+  var box=document.getElementById('om-tpl-advanced-collapse');
+  var btn=document.getElementById('om-tpl-advanced-toggle');
+  var txt=document.getElementById('om-tpl-advanced-txt');
+  if(!box) return;
+  var open=box.classList.toggle('open');
+  if(btn) btn.classList.toggle('open',open);
+  if(txt && open) txt.textContent='Tutup opsi';
+  orderTemplateUpdatePreview();
+}
+
+function orderTemplateBahanFull(){
+  var bahan=orderTemplateCleanText((document.getElementById('om-tpl-bahan')||{}).value);
+  var warna=orderTemplateCleanText((document.getElementById('om-tpl-warna')||{}).value);
+  if(!bahan) return '';
+  // Kalau bahan sudah ditulis lengkap dengan warna, jangan digabung dua kali.
+  if(bahan.indexOf(' - ')>-1) return bahan;
+  // Varian jersey memakai format "Milano/Polo Kain Variasi" tanpa warna.
+  var isJersey=false;
+  try{
+    isJersey=Object.keys(JERSEY_TYPES||{}).some(function(k){
+      return bahan===k || bahan.indexOf(k+'/')===0;
+    });
+  }catch(e){}
+  if(isJersey) return bahan;
+  return warna?bahan+' - '+warna:bahan;
+}
+
+function orderTemplateSablonStr(){
+  var s1=orderTemplateCleanText((document.getElementById('om-tpl-sablon')||{}).value);
+  var p1=orderTemplateCleanText((document.getElementById('om-tpl-posisi')||{}).value);
+  var s2=orderTemplateCleanText((document.getElementById('om-tpl-sablon2')||{}).value);
+  var p2=orderTemplateCleanText((document.getElementById('om-tpl-posisi2')||{}).value);
+  var parts=[];
+  if(s1) parts.push(s1+(p1?'/'+p1:''));
+  if(s2) parts.push(s2+(p2?'/'+p2:''));
+  return parts.length?' [Sablon: '+parts.join(', ')+']':'';
+}
+
+function orderTemplateFormatApparelLine(produkNm,bahanFull,ukuran,qty,sablonStr,lenganPanjang){
+  return (produkNm||'Kaos')+' ('+bahanFull+' '+ukuran+' x'+qty+')'+(sablonStr||'')+(lenganPanjang?' [Lengan Panjang]':'');
+}
+
+function orderTemplateFormatCustomLine(nama,qty,harga,ket){
+  return nama+(ket?' ('+ket+')':'')+' x'+qty+' @'+harga;
+}
+
+function orderTemplateBuildApparelLine(){
+  var produk=orderTemplateCleanText((document.getElementById('om-tpl-produk')||{}).value)||'Kaos';
+  var bahan=orderTemplateBahanFull();
+  var ukuran=((document.getElementById('om-tpl-ukuran')||{}).value||'').toUpperCase();
+  var qty=Math.round(+(((document.getElementById('om-tpl-qty')||{}).value)||0));
+  if(!bahan||!ukuran||qty<=0) return null;
+  var lengan=((document.getElementById('om-tpl-lengan')||{}).value==='1');
+  var sablonStr=orderTemplateSablonStr();
+  return {
+    line:orderTemplateFormatApparelLine(produk,bahan,ukuran,qty,sablonStr,lengan),
+    qty:qty,
+    produkNm:produk,
+    bahanFull:bahan,
+    ukuran:ukuran,
+    sablonStr:sablonStr,
+    lenganPanjang:lengan
+  };
+}
+
+function orderTemplateBuildCustomLine(){
+  var nama=orderTemplateCleanText((document.getElementById('om-tpl-c-produk')||{}).value);
+  var ket=orderTemplateCleanText((document.getElementById('om-tpl-c-ket')||{}).value);
+  var qty=Math.round(+(((document.getElementById('om-tpl-c-qty')||{}).value)||0));
+  var harga=Math.round(+(((document.getElementById('om-tpl-c-harga')||{}).value)||0));
+  if(!nama||qty<=0||harga<=0) return null;
+  var full=nama+(ket?' ('+ket+')':'');
+  return {
+    line:orderTemplateFormatCustomLine(nama,qty,harga,ket),
+    qty:qty,
+    nama:full,
+    hargaPerPcs:harga
+  };
+}
+
+function orderTemplateUpdatePreview(){
+  var ap=document.getElementById('om-tpl-preview-desc');
+  var cp=document.getElementById('om-tpl-c-preview-desc');
+  if(ap){
+    var a=orderTemplateBuildApparelLine();
+    var apText=a?(a.line+(a.sablonStr?'':' (tanpa sablon)')):'Lengkapi bahan, ukuran, dan qty untuk melihat format item.';
+    ap.textContent=apText;
+    ap.title=apText;
+    ap.style.color=a?'var(--tx)':'var(--mt)';
+  }
+  if(cp){
+    var c=orderTemplateBuildCustomLine();
+    var cpText=c?c.line:'Lengkapi nama produk, qty, dan harga satuan untuk melihat format item.';
+    cp.textContent=cpText;
+    cp.title=cpText;
+    cp.style.color=c?'var(--tx)':'var(--mt)';
+  }
+  var advBtn=document.getElementById('om-tpl-advanced-toggle');
+  var advBox=document.getElementById('om-tpl-advanced-collapse');
+  var advTxt=document.getElementById('om-tpl-advanced-txt');
+  if(advBtn && advBox && advTxt){
+    var hasAdv=!!((document.getElementById('om-tpl-lengan')||{}).value) || !!((document.getElementById('om-tpl-sablon2')||{}).value) || !!orderTemplateCleanText((document.getElementById('om-tpl-posisi2')||{}).value);
+    advBtn.classList.toggle('has-value',hasAdv);
+    if(!advBox.classList.contains('open')) advTxt.textContent=hasAdv?'Aktif - buka opsi':'Lengan panjang / sablon ke-2';
+  }
+}
+
+function orderTemplateSumQty(produkStr){
+  var total=0;
+  String(produkStr||'').split('|').forEach(function(line){
+    var s=String(line||'').trim();
+    if(!s) return;
+    var q=prodLineQty(s);
+    if(q>0) total+=q;
+  });
+  return total;
+}
+
+function orderTemplateAppend(line,qty){
+  var ta=document.getElementById('o-produk');
+  if(!ta) return false;
+  var raw=(ta.value||'').trim();
+  var lines=raw?raw.split('|').map(function(s){return s.trim();}).filter(Boolean):[];
+  var merged=false;
+  var newInfo=parseProdukLineInfo(line,0);
+
+  if(newInfo && newInfo.type==='custom'){
+    for(var i=0;i<lines.length;i++){
+      var ci=parseProdukLineInfo(lines[i],0);
+      if(ci && ci.type==='custom' && ci.nama.toLowerCase()===newInfo.nama.toLowerCase() && ci.hargaPerPcs===newInfo.hargaPerPcs){
+        var mergedQty=ci.qty+qty;
+        lines[i]=orderTemplateFormatCustomLine(newInfo.nama,mergedQty,newInfo.hargaPerPcs);
+        merged=true;
+        break;
+      }
+    }
+  } else {
+    var np=editParseLineFull(line);
+    if(np){
+      for(var j=0;j<lines.length;j++){
+        var ep=editParseLineFull(lines[j]);
+        if(!ep) continue;
+        if(ep.produkNm===np.produkNm && ep.bahanFull===np.bahanFull && ep.ukuran===np.ukuran && ep.sablonStr===np.sablonStr && !!ep.lenganPanjang===!!np.lenganPanjang){
+          lines[j]=orderTemplateFormatApparelLine(np.produkNm,np.bahanFull,np.ukuran,ep.qty+qty,np.sablonStr,np.lenganPanjang);
+          merged=true;
+          break;
+        }
+      }
+    }
+  }
+
+  if(!merged) lines.push(line);
+  ta.value=lines.join(' | ');
+
+  var qtyEl=document.getElementById('o-qty');
+  if(qtyEl){
+    var sum=orderTemplateSumQty(ta.value);
+    qtyEl.value=sum>0?sum:((+qtyEl.value||0)+qty);
+  }
+  clearFieldError('o-produk');
+  updateOrderGarapanHint();
+  orderTemplateUpdatePreview();
+  return true;
+}
+
+function orderTemplateAddApparel(){
+  var item=orderTemplateBuildApparelLine();
+  if(!item){
+    if(!orderTemplateBahanFull()) orderTemplateFocus('om-tpl-bahan');
+    else if(!((document.getElementById('om-tpl-ukuran')||{}).value)) orderTemplateFocus('om-tpl-ukuran-chips');
+    else orderTemplateFocus('om-tpl-qty');
+    showNotif('Template Belum Lengkap','Isi bahan, ukuran, dan qty dulu.',{broadcast:false});
+    return;
+  }
+  orderTemplateAppend(item.line,item.qty);
+  showNotif('Item Ditambahkan','Detail Produk dan Qty sudah diperbarui sesuai template.',{broadcast:false});
+  var q=document.getElementById('om-tpl-qty'); if(q) q.value='1';
+  orderTemplateSetUkuran('');
+}
+
+function orderTemplateAddCustom(){
+  var item=orderTemplateBuildCustomLine();
+  if(!item){
+    if(!orderTemplateCleanText((document.getElementById('om-tpl-c-produk')||{}).value)) orderTemplateFocus('om-tpl-c-produk');
+    else if(+(((document.getElementById('om-tpl-c-qty')||{}).value)||0)<=0) orderTemplateFocus('om-tpl-c-qty');
+    else orderTemplateFocus('om-tpl-c-harga');
+    showNotif('Template Belum Lengkap','Isi nama produk, qty, dan harga satuan dulu.',{broadcast:false});
+    return;
+  }
+  orderTemplateAppend(item.line,item.qty);
+  showNotif('Produk Lain Ditambahkan','Detail Produk dan Qty sudah diperbarui sesuai template.',{broadcast:false});
+  var q=document.getElementById('om-tpl-c-qty'); if(q) q.value='1';
+  orderTemplateUpdatePreview();
+}
+
 let orderDuplicateSourceId=null;
 function openOrderModal(){
   // Reset semua field
@@ -14195,6 +14776,10 @@ function openOrderModal(){
   var st=document.getElementById('o-status');if(st) st.value='DP';
   var ful=document.getElementById('o-fulfillment');if(ful) ful.value='';
   var dpm=document.getElementById('o-dp-metode');if(dpm) dpm.value='Cash';
+  var gm=document.getElementById('o-garapan-mode');if(gm) gm.value='auto';
+  var gp=document.getElementById('o-garapan-pcs');if(gp) gp.value='';
+  orderGarapanModeChanged();
+  orderTemplateReset();
   var title=document.getElementById('o-modal-title');if(title) title.textContent='Tambah Order Baru';
   var sub=document.getElementById('o-modal-sub');if(sub) sub.textContent='Isi detail pesanan customer';
   var note=document.getElementById('o-duplicate-note');if(note){note.classList.remove('show');note.innerHTML='';}
@@ -14218,6 +14803,10 @@ function duplikatOrder(id){
   document.getElementById('o-status').value=(st==='DP'||st==='Produksi')?st:'DP';
   const ful=document.getElementById('o-fulfillment');if(ful) ful.value=src.fulfillment||'';
   const memo=document.getElementById('o-memo');if(memo) memo.value=src.memo||'';
+  const g=src.garapan||{mode:'auto',pcs:0};
+  const gm=document.getElementById('o-garapan-mode');if(gm){var gmode=g.mode||(g.ada===false?'tidak':g.ada===true?'ada':'auto');if(gmode==='manual')gmode='ada';gm.value=gmode;}
+  const gp=document.getElementById('o-garapan-pcs');if(gp) gp.value=((g.mode==='ada'||g.mode==='manual')?g.pcs:'')||'';
+  orderGarapanModeChanged();
   const dpm=document.getElementById('o-dp-metode');if(dpm) dpm.value='Cash';
   const title=document.getElementById('o-modal-title');if(title) title.textContent='Duplikat Order Baru';
   const sub=document.getElementById('o-modal-sub');if(sub) sub.textContent='Salin produk dari '+src.noOrder+' — isi customer & DP baru';
@@ -14230,6 +14819,64 @@ function duplikatOrder(id){
   setTimeout(function(){var el=document.getElementById('o-nama');if(el)el.focus();},350);
 }
 
+function orderGarapanDariForm(prefix){
+  var modeEl=document.getElementById(prefix+'-garapan-mode');
+  var pcsEl=document.getElementById(prefix+'-garapan-pcs');
+  var qtyEl=document.getElementById(prefix+'-qty');
+  var mode=modeEl?modeEl.value:'auto';
+  var pcs=+((pcsEl&&pcsEl.value)||0);
+  var qty=+((qtyEl&&qtyEl.value)||0);
+  if(mode==='tidak') return {mode:'tidak',pcs:0};
+  if(mode==='ada'){
+    if(!(pcs>0)) pcs=qty;
+    return {mode:'ada',pcs:Math.max(0,Math.round(pcs))};
+  }
+  return {mode:'auto',pcs:0};
+}
+function orderGarapanModeChanged(){
+  var modeEl=document.getElementById('o-garapan-mode');
+  var mode=modeEl?modeEl.value:'auto';
+  var wrap=document.getElementById('o-garapan-pcs-wrap');
+  if(wrap) wrap.style.display=mode==='ada'?'':'none';
+  var pcs=document.getElementById('o-garapan-pcs');
+  if(mode==='ada' && pcs && !pcs.value){
+    var qty=document.getElementById('o-qty');
+    pcs.value=qty?qty.value:'';
+  }
+  updateOrderGarapanHint();
+}
+function updateOrderGarapanHint(){
+  var hint=document.getElementById('o-garapan-hint');
+  if(!hint) return;
+  var produkEl=document.getElementById('o-produk');
+  var qtyEl=document.getElementById('o-qty');
+  var o={produk:produkEl?produkEl.value:'',qty:+((qtyEl&&qtyEl.value)||0),garapan:orderGarapanDariForm('o')};
+  var pcs=prodHitungPcsSablonOrder(o);
+  var mode=o.garapan.mode;
+  hint.textContent=(mode==='ada'?'Manual':mode==='tidak'?'Tidak ada':'Otomatis')+' - '+pcs+' pcs garapan';
+}
+function editGarapanModeChanged(){
+  var modeEl=document.getElementById('edit-garapan-mode');
+  var mode=modeEl?modeEl.value:'auto';
+  var wrap=document.getElementById('edit-garapan-pcs-wrap');
+  if(wrap) wrap.style.display=mode==='ada'?'':'none';
+  var pcs=document.getElementById('edit-garapan-pcs');
+  if(mode==='ada' && pcs && !pcs.value){
+    var qty=document.getElementById('edit-qty');
+    pcs.value=qty?qty.value:'';
+  }
+  updateEditGarapanHint();
+}
+function updateEditGarapanHint(){
+  var hint=document.getElementById('edit-garapan-hint');
+  if(!hint) return;
+  var produkEl=document.getElementById('edit-produk');
+  var qtyEl=document.getElementById('edit-qty');
+  var o={produk:produkEl?produkEl.value:'',qty:+((qtyEl&&qtyEl.value)||0),garapan:orderGarapanDariForm('edit')};
+  var pcs=prodHitungPcsSablonOrder(o);
+  var mode=o.garapan.mode;
+  hint.textContent=(mode==='ada'?'Manual':mode==='tidak'?'Tidak ada':'Otomatis')+' - '+pcs+' pcs garapan';
+}
 function tambahOrder(){
   const nama=document.getElementById("o-nama").value.trim();
   const produk=document.getElementById("o-produk").value.trim();
@@ -14255,7 +14902,7 @@ function tambahOrder(){
   const dpKet=dp>=total?"Pelunasan":"DP Awal";
   const payments=dp>0?[{tgl:todayISO(),nominal:dp,ket:dpKet,metode:dpMetodeLabel}]:[];
   const dupSrc=orderDuplicateSourceId?orders.find(x=>x.id===orderDuplicateSourceId):null;
-  orders.push({id:nextId++,tgl:todayISO(),noOrder:no,nama,hp:document.getElementById("o-hp").value,produk,qty:+document.getElementById("o-qty").value||0,total,dp,eta:document.getElementById("o-eta").value,status:document.getElementById("o-status").value,payments,memo,label:"",fotos:[],fulfillment});
+  orders.push({id:nextId++,tgl:todayISO(),noOrder:no,nama,hp:document.getElementById("o-hp").value,produk,qty:+document.getElementById("o-qty").value||0,total,dp,eta:document.getElementById("o-eta").value,status:document.getElementById("o-status").value,payments,memo,label:"",fotos:[],fulfillment,garapan:orderGarapanDariForm('o')});
   orderDuplicateSourceId=null;
   closeModal("modal-order-tambah");
   renderOrder();
@@ -14303,6 +14950,12 @@ function bukaEdit(id){
   document.getElementById("edit-fulfillment").value=o.fulfillment||"";
   document.getElementById("edit-label").value=o.label||"";
   document.getElementById("edit-memo").value=o.memo||"";
+  var g=o.garapan||{mode:'auto',pcs:0};
+  var gm=document.getElementById('edit-garapan-mode');
+  if(gm){ var gmode=g.mode||(g.ada===false?'tidak':g.ada===true?'ada':'auto'); if(gmode==='manual') gmode='ada'; gm.value=gmode; gm.disabled=!prodIsOwner(); }
+  var gp=document.getElementById('edit-garapan-pcs');
+  if(gp){ gp.value=(g.mode==='ada'?g.pcs:'')||''; gp.disabled=!prodIsOwner(); }
+  editGarapanModeChanged();
   // Simpan tarif diskon qty order ini (kalau ada) — dipakai "Tambah Item Baru" biar item baru
   // ikut dapat diskon yang sama, dan biar tarifnya bisa naik otomatis kalau qty tembus ambang batas.
   editDiskonPerPcs = o.diskonPerPcs||0;
@@ -15138,6 +15791,7 @@ function simpanEdit(){
   o.produk=_normProduk.produk;
   if(_normProduk.changed) document.getElementById("edit-produk").value=_normProduk.produk;
   o.qty=+document.getElementById("edit-qty").value;
+  o.garapan=orderGarapanDariForm('edit');
   o.total=newTotal;
   o.diskonPerPcs=editDiskonPerPcs||0;
   o.totalDiskon=hitungDiskonDariProduk(o.produk, o.diskonPerPcs);
@@ -17878,6 +18532,23 @@ function applyCloudDbExtras(cloudData,force){
   }
   return applied;
 }
+function applyCloudDbHarga(data){
+  if(!data) return false;
+  let changed=false;
+  const bahan=dbHargaAsArray(data.dbBahan);
+  const sablon=dbHargaAsArray(data.dbSablon);
+  if(bahan.length){ DB_BAHAN_ARR.splice(0,DB_BAHAN_ARR.length,...bahan); changed=true; }
+  if(sablon.length){ DB_SABLON_ARR.splice(0,DB_SABLON_ARR.length,...sablon); changed=true; }
+  if(data.dbUkuran) Object.assign(DB_UKURAN,data.dbUkuran);
+  if(data.dbSablonWarna) Object.assign(DB_SABLON_WARNA,data.dbSablonWarna);
+  if(Array.isArray(data.tarifSablonArr)&&data.tarifSablonArr.length) TARIF_SABLON_ARR.splice(0,TARIF_SABLON_ARR.length,...data.tarifSablonArr);
+  if(Array.isArray(data.tarifDesainArr)&&data.tarifDesainArr.length) TARIF_DESAIN_ARR.splice(0,TARIF_DESAIN_ARR.length,...data.tarifDesainArr);
+  if(changed){
+    __dbHargaAt=data.dbHargaAt||data.savedAt||new Date().toISOString();
+    __lastDbHargaHash=dbHargaHashNow();
+  }
+  return changed;
+}
 function afterCloudWrite(payload){
   if(payload&&payload.dbExtrasAt) dbExtrasClearDirty(payload.dbExtrasAt);
 }
@@ -17895,6 +18566,8 @@ function backupData(){
     stokSku: stokSkuData,
     stokTx: stokTxData,
     dbExtras: getDbHargaExtras(),
+    dbHargaAt:__dbHargaAt||new Date().toISOString(),
+    dbHargaHash:dbHargaHashNow(),
     exportedAt:new Date().toISOString()
   };
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
@@ -17931,6 +18604,8 @@ function restoreData(input){
       if(Array.isArray(data.stokSku)&&data.stokSku.length) stokSkuData.splice(0,stokSkuData.length,...data.stokSku);
       if(Array.isArray(data.stokTx)&&data.stokTx.length) stokTxData.splice(0,stokTxData.length,...data.stokTx);
       if(data.dbExtras) applyDbHargaExtras(data.dbExtras,{markDirty:true});
+      __dbHargaAt=new Date().toISOString();
+      __lastDbHargaHash=dbHargaHashNow();
       nextId=data.nextId||Math.max(...orders.map(o=>o.id),6)+1;
       nextInvNum=data.nextInvNum||invoices.length+1;
       __ateenaCloudSafe=true;
@@ -17976,6 +18651,8 @@ function restoreLocalBackup(){
   if(Array.isArray(data.stokSku)&&data.stokSku.length) stokSkuData.splice(0,stokSkuData.length,...data.stokSku);
   if(Array.isArray(data.stokTx)&&data.stokTx.length) stokTxData.splice(0,stokTxData.length,...data.stokTx);
   if(data.dbExtras) applyDbHargaExtras(data.dbExtras,{markDirty:true});
+  __dbHargaAt=new Date().toISOString();
+  __lastDbHargaHash=dbHargaHashNow();
   nextId=data.nextId||Math.max(...orders.map(o=>o.id),6)+1;
   nextInvNum=data.nextInvNum||invoices.length+1;
   __ateenaCloudSafe=true;
@@ -17989,6 +18666,52 @@ function restoreLocalBackup(){
   try{ renderDash(); }catch(e){}
   try{ renderOrder(); }catch(e){}
   try{ renderDatabase(); }catch(e){}
+}
+
+// Pulihkan HANYA Database Harga (bahan/sablon/keterangan submenu) dari file.
+// Order, invoice, config, stok, dan data lain tidak disentuh.
+function restoreDatabaseHargaFile(input){
+  if(!authIsOwner()){showNotif('Owner Saja','Hanya Pemilik yang boleh memulihkan Database Harga.');input.value='';return;}
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const data=JSON.parse(ev.target.result);
+      const bahan=dbHargaAsArray(data.dbBahan);
+      const sablon=dbHargaAsArray(data.dbSablon);
+      if(!bahan.length||!sablon.length) throw new Error('File harus berisi dbBahan dan dbSablon.');
+      if(!confirm('Pulihkan Database Harga dari file?\nBahan: '+bahan.length+', Sablon: '+sablon.length+'\nOrder, invoice, config, dan stok TIDAK diubah.'+(data.note?'\n\n'+data.note:''))){input.value='';return;}
+      try{
+        localStorage.setItem('ateena_db_before_restore_v1',JSON.stringify({
+          dbBahan:DB_BAHAN_ARR,dbSablon:DB_SABLON_ARR,
+          dbExtras:getDbHargaExtras(),savedAt:new Date().toISOString()
+        }));
+      }catch(e){}
+      clearTimeout(saveTimer);saveTimer=null;
+      clearTimeout(cloudSyncTimer);cloudSyncTimer=null;
+      DB_BAHAN_ARR.splice(0,DB_BAHAN_ARR.length,...bahan);
+      DB_SABLON_ARR.splice(0,DB_SABLON_ARR.length,...sablon);
+      if(data.dbExtras) applyDbHargaExtras(data.dbExtras,{markDirty:true});
+      __dbHargaAt=new Date().toISOString();
+      __lastDbHargaHash=dbHargaHashNow();
+      __ateenaCloudSafe=true;
+      __ateenaLastCloudBahanCount=DB_BAHAN_ARR.length;
+      __ateenaLastCloudSablonCount=DB_SABLON_ARR.length;
+      saveData();
+      try{ refreshDatabaseHargaUI(); }catch(e){}
+      try{ renderDatabase(); }catch(e){}
+      try{ renderDash(); }catch(e){}
+      try{ auditLog('restore_database_harga',{bahan:DB_BAHAN_ARR.length,sablon:DB_SABLON_ARR.length,file:file.name}); }catch(e){}
+      showNotif('Database Harga Dipulihkan','Bahan '+DB_BAHAN_ARR.length+' dan sablon '+DB_SABLON_ARR.length+' berhasil dimuat dari file.');
+      if(fbDb&&fbConnected) dbHargaPushToCloud(true);
+    }catch(err){
+      alert('File Database Harga tidak valid: '+err.message);
+    }
+    input.value='';
+  };
+  reader.onerror=function(){alert('Gagal membaca file.');input.value='';};
+  reader.readAsText(file);
 }
 
 // ===== CETAK STRUK =====
@@ -18402,6 +19125,11 @@ const LS_BACKUP_KEY = "ateena_data_backup_v1";
 
 function saveData(){
   try{
+    const dbHash=dbHargaHashNow();
+    if(dbHash!==__lastDbHargaHash){
+      __lastDbHargaHash=dbHash;
+      __dbHargaAt=new Date().toISOString();
+    }
     const payload = JSON.stringify({
       orders, invoices, config, nextId, nextInvNum,
       dbBahan: DB_BAHAN_ARR,
@@ -18416,6 +19144,8 @@ function saveData(){
       stokSku: stokSkuData,
       stokTx: stokTxData,
       dbExtras: getDbHargaExtras(),
+      dbHargaAt: __dbHargaAt || new Date().toISOString(),
+      dbHargaHash: dbHash,
       savedAt: new Date().toISOString()
     });
     // Simpan salinan data sebelumnya. Kalau data baru ternyata salah/reset,
@@ -18451,6 +19181,8 @@ function loadData(){
     if(data.tarifDesainArr && data.tarifDesainArr.length) TARIF_DESAIN_ARR.splice(0, TARIF_DESAIN_ARR.length, ...data.tarifDesainArr);
     if(data.stokSku && data.stokSku.length) stokSkuData.splice(0, stokSkuData.length, ...data.stokSku);
     if(data.stokTx && data.stokTx.length) stokTxData.splice(0, stokTxData.length, ...data.stokTx);
+    __dbHargaAt=data.dbHargaAt||data.savedAt||'';
+    __lastDbHargaHash=dbHargaHashNow();
     return data.savedAt;
   } catch(e){ return false; }
 }
@@ -22725,6 +23457,7 @@ function renderGaji(){
 
   gajiRenderTarifStrip();
   if(typeof renderGarapanWarning==='function') renderGarapanWarning();
+  if(typeof renderBackfillGarapan==='function') renderBackfillGarapan();
 
   ['split-modal','split-csr','split-saham','split-pengelola'].forEach(function(id,i){
     var el=document.getElementById(id);
@@ -24246,11 +24979,22 @@ let prodLogOrderId=null;
 // Plastisol, Hologram, Reflektif, dan bendera logo DTF. Bordir tidak dihitung (vendor).
 function prodLineQty(s){
   var t=String(s||'');
-  var m=t.match(/\bx\s*(\d+)\s*@\s*\d+\s*$/i)
-    || t.match(/\)\s*x\s*(\d+)\b/i)
-    || t.match(/\bx\s*(\d+)\s*\)/i)
-    || t.match(/\bx\s*(\d+)\b/i);
-  return m?(parseInt(m[1],10)||0):0;
+  // Mendukung "x10", "L x10", "Lx10, XLx5", "x10 @120000", dan qty ganda.
+  // Qty ganda dijumlahkan supaya order manual multi-ukuran tetap terbaca.
+  var re=/(?:^|[^A-Za-z0-9])(?:(?:XXXL|XXL|XL|L|M|S)\s*)?[x×]\s*(\d+)\b/gi;
+  var total=0, found=false, m;
+  while((m=re.exec(t))){
+    // "120 x 80" adalah ukuran, bukan qty. Tapi "120x80 x3" berarti qty 3
+    // setelah ukuran, jadi hanya lewati kalau belum ada pola ukuran di depannya.
+    var prefix=m[0].charAt(0);
+    if(/\s/.test(prefix) && m.index>0 && /\d/.test(t.charAt(m.index-1))){
+      var before=t.slice(0,m.index);
+      if(!/\d+\s*[x\u00d7]\s*\d+/i.test(before)) continue;
+    }
+    total+=parseInt(m[1],10)||0;
+    found=true;
+  }
+  return found?total:0;
 }
 function prodLineSablonText(s){
   var m=String(s||'').match(/\[Sablon:\s*([^\]]+)\]/i);
@@ -24262,26 +25006,48 @@ function prodLinePunyaSablon(s){
   var sablonTxt=prodLineSablonText(txt);
   var hasTag=!!sablonTxt;
   // Bordir murni (tanpa teknik sablon lain) bukan garapan karyawan.
-  if(/\bbordir\b/i.test(sablonTxt)){
-    var adaTeknikLain=/\b(?:dtf|plastisol|hologram|reflektif|logo|a\d|f4)\b/i.test(sablonTxt);
+  if(/\bbordir\b/i.test(hasTag?sablonTxt:txt)){
+    var cekTeknik=(hasTag?sablonTxt:txt).replace(/\bbordir\b/gi,' ');
+    var adaTeknikLain=/\b(?:sablon|dtf|plastisol|hologram|reflektif|logo|a\d|f4)\b/i.test(cekTeknik);
     if(!adaTeknikLain) return false;
   }
   if(hasTag) return true;
   // Bendera logo DTF / item DTF-only tidak selalu punya tag [Sablon: ...].
   if(/\bdtf\b/i.test(txt)) return true;
   // Jaga-jaga untuk data lama yang menulis teknik sablon tanpa tag.
-  if(/\b(?:plastisol|hologram|reflektif)\b/i.test(txt)) return true;
+  if(/\b(?:plastisol|hologram|reflektif|sablon)\b/i.test(txt)) return true;
   return false;
 }
 function prodHitungPcsSablonOrder(o){
+  // Field eksplisit dari Order Masuk/Edit Order selalu menang atas tebakan teks.
+  var g=o&&o.garapan;
+  if(g){
+    var mode=g.mode||(g.ada===false?'tidak':(g.ada===true?'ada':'auto'));
+    if(mode==='tidak') return 0;
+    if((mode==='ada'||mode==='manual') && +g.pcs>0) return Math.max(0,Math.round(+g.pcs));
+    if(mode==='ada' && +(o&&o.qty)>0) return Math.max(0,Math.round(+(o.qty)));
+  }
   var lines=String((o&&o.produk)||'').split('|');
-  var total=0;
+  var total=0, hasSablonLine=false, nonSablonQty=0, nonSablonLines=0;
   lines.forEach(function(line){
     var s=String(line||'').trim();
-    if(!s || !prodLinePunyaSablon(s)) return;
-    total+=prodLineQty(s);
+    if(!s) return;
+    if(prodLinePunyaSablon(s)){
+      hasSablonLine=true;
+      total+=prodLineQty(s);
+      return;
+    }
+    var q=prodLineQty(s);
+    if(q>0){ nonSablonQty+=q; nonSablonLines++; }
   });
-  return total;
+  if(total>0) return total;
+  // Order manual lama sering menaruh "Sablon DTF" di baris terpisah tanpa qty.
+  // Hanya pakai cadangan jika itemnya tunggal, supaya order campuran tidak overcount.
+  if(hasSablonLine){
+    if(nonSablonLines===1 && nonSablonQty>0) return nonSablonQty;
+    if(nonSablonLines===0 && +(o&&o.qty)>0) return Math.max(0,Math.round(+(o.qty)));
+  }
+  return 0;
 }
 function prodPcsTercatat(o){
   var eligible=prodHitungPcsSablonOrder(o)>0;
@@ -24335,7 +25101,7 @@ function prodAktorNama(){
 }
 function prodNotifGarapanKurang(o){
   var kurang=prodGarapanKurang(o);
-  if(kurang>0) showNotif('Peringatan Garapan','Order '+(o.noOrder||'')+' masih '+kurang+' pcs belum ada upah karyawan. Gunakan Koreksi Produksi (owner, bulan ini).');
+  if(kurang>0) showNotif('Peringatan Garapan','Order '+(o.noOrder||'')+' masih '+kurang+' pcs belum ada upah karyawan. Gunakan Koreksi Produksi (owner, bulan ini) atau Lengkapi Upah Garapan Lama untuk order lama.');
 }
 function prodCariKaryawan(nama){
   var n=String(nama||'').trim().toLowerCase();
@@ -24473,6 +25239,33 @@ function prodUpdateUpahPreview(){
     +'<div style="font-size:11px;color:var(--mt);margin-top:2px">'+pcs+' pcs × '+fmt(tarif)+' ÷ '+n+' karyawan = <b>'+fmt(per[0]||0)+'/orang</b>'+(pcs%n?' · pembulatan rata':'')+'</div>';
 }
 
+function prodBackfillList(){
+  return (typeof orders!=='undefined'?orders:[]).filter(function(o){
+    if(!o || (o.status!=='Selesai'&&o.status!=='Diambil')) return false;
+    if(prodHitungPcsSablonOrder(o)<=0) return false;
+    return prodGarapanKurang(o)>0;
+  }).sort(function(a,b){return String((b&&b.tgl)||'').localeCompare(String((a&&a.tgl)||''));});
+}
+function renderBackfillGarapan(){
+  var el=document.getElementById('gaji-backfill-garapan');
+  if(!el) return;
+  if(!prodIsOwner()){ el.innerHTML=''; return; }
+  var list=prodBackfillList();
+  if(!list.length){ el.innerHTML=''; return; }
+  var rows=list.map(function(o){
+    var kurang=prodGarapanKurang(o);
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--bd)">'
+      +'<div style="min-width:0"><div style="font-weight:800;font-size:12px">'+escHtml(o.noOrder||'-')+' - '+escHtml(o.nama||'-')+'</div>'
+      +'<div style="font-size:11px;color:var(--mt)">'+escHtml(o.tgl||'-')+' - '+escHtml(o.status||'-')+' - '+kurang+' pcs belum ada upah</div></div>'
+      +'<button class="btn btn-sm btn-primary" onclick="prodOpenLog('+o.id+',true,true)">Isi Upah</button>'
+      +'</div>';
+  }).join('');
+  el.innerHTML='<div class="card" style="border-color:#fdba74">'
+    +'<div class="card-header" style="flex-wrap:wrap;gap:8px"><div class="card-title"><span class="ct-dot" style="background:#f59e0b"></span>Lengkapi Upah Garapan Lama</div><span style="font-size:10.5px;font-weight:800;color:#b45309">OWNER</span></div>'
+    +'<div style="font-size:11.5px;color:var(--mt);line-height:1.55;margin-bottom:2px">Order Selesai/Diambil yang masih kurang upah, termasuk bulan lalu. Tindakan dicatat di audit.</div>'
+    +'<div style="max-height:320px;overflow:auto">'+rows+'</div>'
+    +'</div>';
+}
 function renderGarapanWarning(refDate){
   var ids=['prod-garapan-warning','gaji-garapan-warning'];
   var now=refDate||new Date();
@@ -24508,14 +25301,17 @@ function prodWarnGarapanSebelumStatus(o,nextStatus,onProceed){
   prodGarapanWarningOrderId=o.id;
   var isDone=(o.status==='Selesai'||o.status==='Diambil');
   var bisaKoreksi=isDone && prodOrderBulanIni(o);
+  var bisaBackfill=isDone && prodIsOwner();
   var msg=document.getElementById('garapan-warning-msg');
   if(msg) msg.innerHTML='Order <b>'+escHtml(o.noOrder||'-')+'</b> - '+escHtml(o.nama||'-')+' memiliki <b>'+pcs+' pcs sablon/DTF</b>, tetapi <b>'+kurang+' pcs</b> belum punya catatan upah karyawan.'
-    +'<div style="margin-top:8px;font-size:11.5px;color:var(--mt)">'+(isDone?(bisaKoreksi?'Gunakan <b>Koreksi Produksi</b> (khusus owner, bulan ini).':'Order ini bukan order bulan ini, jadi koreksi produksi tidak tersedia.'):'Catat produksi dulu agar upah masuk ke rekap gaji.')+'</div>';
+    +'<div style="margin-top:8px;font-size:11.5px;color:var(--mt)">'+(isDone
+      ?(bisaKoreksi?'Gunakan <b>Koreksi Produksi</b> (khusus owner, bulan ini).':(bisaBackfill?'Gunakan <b>Lengkapi Upah Garapan Lama</b> di Gaji &amp; Barokah (khusus owner, bisa lintas bulan).':'Order ini bukan order bulan ini. Hubungi owner untuk melengkapi upah lama.'))
+      :'Catat produksi dulu agar upah masuk ke rekap gaji.')+'</div>';
   var catat=document.getElementById('garapan-warning-catat');
   if(catat){
-    var canCatat=isDone?(prodIsOwner()&&bisaKoreksi):true;
+    var canCatat=isDone?(prodIsOwner()&&(bisaKoreksi||bisaBackfill)):true;
     catat.style.display=canCatat?'inline-flex':'none';
-    catat.textContent=isDone?'Koreksi Produksi':'Catat Produksi';
+    catat.textContent=isDone?(bisaKoreksi?'Koreksi Produksi':'Isi Upah Lama'):'Catat Produksi';
   }
   var lanjut=document.getElementById('garapan-warning-lanjut');
   if(lanjut) lanjut.textContent=nextStatus==='Diambil'?'Tetap Diambil':'Tetap Selesaikan';
@@ -24537,7 +25333,8 @@ function prodWarningCatat(){
   if(!id) return;
   var o=(typeof orders!=='undefined'?orders:[]).find(function(x){return x.id===id;});
   var mode=!!(o&&(o.status==='Selesai'||o.status==='Diambil'));
-  prodOpenLog(id,mode);
+  var backfill=!!(mode && o && !prodOrderBulanIni(o));
+  prodOpenLog(id,mode,backfill);
 }
 function prodWarningLanjut(){
   var fn=prodGarapanWarningProceed;
@@ -24653,29 +25450,33 @@ function prodRemoveWorkerRow(btn){
 }
 
 let prodLogKoreksi=false;
+let prodLogBackfill=false;
 let prodKoreksiLogIndex=-1;
 
-function prodKoreksiLogsCurrent(o){
+function prodKoreksiLogsFor(o, allMonths){
   var now=new Date(); var y=now.getFullYear(), m=now.getMonth();
   return ((o&&o.produksiLog)||[]).map(function(l,i){return {log:l,index:i};}).filter(function(x){
-    return prodLogBulanCocok(x.log,o,y,m);
+    return allMonths || prodLogBulanCocok(x.log,o,y,m);
   });
 }
-function prodKoreksiLogLabel(l){
+function prodKoreksiLogsCurrent(o){ return prodKoreksiLogsFor(o,false); }
+function prodKoreksiLogLabel(l, withYear){
   var d=null;
   if(l&&l.waktu){ var dt=new Date(l.waktu); if(!isNaN(dt.getTime())) d=dt; }
-  var tgl=d?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'}):'-';
+  var opt={day:'2-digit',month:'short'};
+  if(withYear) opt.year='numeric';
+  var tgl=d?d.toLocaleDateString('id-ID',opt):'-';
   var upah=(l&&l.upah)?('upah '+fmt(l.upah.total)):'belum ada upah';
   return tgl+' - '+(l.nama||'Tanpa nama')+' - '+(+l.pcs||0)+' pcs - '+upah;
 }
-function prodFillKoreksiLogSelect(o){
+function prodFillKoreksiLogSelect(o, allMonths){
   var sel=document.getElementById('prod-koreksi-log-select');
   if(!sel) return;
-  var rows=prodKoreksiLogsCurrent(o);
+  var rows=prodKoreksiLogsFor(o,!!allMonths);
   var sisa=Math.max(0,prodHitungPcsSablonOrder(o)-prodPcsTercatat(o));
   var opts=[];
   rows.forEach(function(x){
-    opts.push('<option value="'+x.index+'">'+escHtml(prodKoreksiLogLabel(x.log))+'</option>');
+    opts.push('<option value="'+x.index+'">'+escHtml(prodKoreksiLogLabel(x.log,!!allMonths))+'</option>');
   });
   if(sisa>0 || !rows.length){
     opts.push('<option value="-1">+ Tambah catatan produksi baru'+(sisa>0?' ('+sisa+' pcs sisa)':'')+'</option>');
@@ -24733,25 +25534,37 @@ function prodKoreksiLogChanged(){
   prodUpdateUpahPreview();
 }
 
-function prodOpenLog(orderId,koreksi){
+function prodOpenLog(orderId,koreksi,backfill){
   prodLogOrderId=orderId;
   const o=orders.find(x=>x.id===orderId);
   if(!o) return;
-  var isKoreksi=!!koreksi;
-  if(isKoreksi){
+  var isBackfill=!!backfill;
+  var isKoreksi=!!koreksi||isBackfill;
+  if(isBackfill){
+    if(!prodIsOwner()){ showNotif('Akses Ditolak','Lengkapi upah garapan lama hanya untuk owner.'); return; }
+    if(o.status!=='Selesai' && o.status!=='Diambil'){ showNotif('Bukan Order Selesai','Hanya untuk order Selesai/Diambil.'); return; }
+    if(prodHitungPcsSablonOrder(o)<=0){ showNotif('Tidak Ada Sablon','Order ini tidak punya item sablon/DTF.'); return; }
+  } else if(isKoreksi){
     if(!prodIsOwner()){ showNotif('Akses Ditolak','Koreksi produksi hanya untuk owner.'); return; }
     if(o.status!=='Selesai' && o.status!=='Diambil'){ showNotif('Bukan Order Selesai','Koreksi hanya untuk order Selesai/Diambil.'); return; }
     if(!prodOrderBulanIni(o)){ showNotif('Koreksi Ditolak','Koreksi hanya untuk order bulan ini.'); return; }
     if(prodHitungPcsSablonOrder(o)<=0){ showNotif('Tidak Ada Sablon','Order ini tidak punya item sablon/DTF.'); return; }
   }
   prodLogKoreksi=isKoreksi;
+  prodLogBackfill=isBackfill;
   prodKoreksiLogIndex=-1;
   var title=document.getElementById('prod-log-title');
-  if(title) title.textContent=isKoreksi?'Koreksi Produksi':'Catat Produksi';
+  if(title) title.textContent=isBackfill?'Lengkapi Upah Garapan Lama':(isKoreksi?'Koreksi Produksi':'Catat Produksi');
   var saveBtn=document.getElementById('prod-log-save-btn');
-  if(saveBtn) saveBtn.textContent=isKoreksi?'Simpan Koreksi':'Simpan Catatan';
+  if(saveBtn) saveBtn.textContent=isBackfill?'Simpan Upah':(isKoreksi?'Simpan Koreksi':'Simpan Catatan');
   var kg=document.getElementById('prod-koreksi-group');
   if(kg) kg.style.display=isKoreksi?'block':'none';
+  var info=document.getElementById('prod-koreksi-info');
+  if(info) info.innerHTML=isBackfill
+    ? 'Khusus <b>owner</b> untuk order lama yang upahnya kosong. Bisa lintas bulan. Perubahan dicatat di audit.'
+    : 'Koreksi hanya untuk <b>order bulan ini</b> dan khusus <b>owner</b>. Perubahan dicatat di audit.';
+  var logLabel=document.getElementById('prod-koreksi-log-label');
+  if(logLabel) logLabel.textContent=isBackfill?'Pilih Catatan Produksi (semua bulan)':'Catatan Produksi yang Dikoreksi';
   var alasan=document.getElementById('prod-koreksi-alasan'); if(alasan) alasan.value='';
   clearFieldError('prod-koreksi-alasan');
   document.getElementById('prod-log-order-info').textContent=o.noOrder+' - '+o.nama;
@@ -24770,7 +25583,7 @@ function prodOpenLog(orderId,koreksi){
   if(group) group.style.display=canUpah?'block':'none';
   if(enabled) enabled.checked=canUpah;
   if(isKoreksi){
-    prodFillKoreksiLogSelect(o);
+    prodFillKoreksiLogSelect(o,isBackfill);
     prodKoreksiLogChanged();
   } else {
     prodAddWorkerRow('',false);
@@ -24806,6 +25619,7 @@ function prodSimpanLog(){
   const pcs=+document.getElementById('prod-pcs').value||0;
   const packing=document.getElementById('prod-packing').checked;
   const isKoreksi=!!prodLogKoreksi;
+  const isBackfill=!!prodLogBackfill;
   let alasan='';
   let hasError=false;
   if(!names.length){showFieldError('prod-nama');hasError=true;}else{clearFieldError('prod-nama');}
@@ -24819,8 +25633,14 @@ function prodSimpanLog(){
   const o=orders.find(x=>x.id===prodLogOrderId);
   if(!o) return;
   if(isKoreksi){
-    if(!prodIsOwner() || (o.status!=='Selesai'&&o.status!=='Diambil') || !prodOrderBulanIni(o)){
-      showNotif('Koreksi Ditolak','Koreksi hanya untuk owner, order Selesai/Diambil, dan bulan ini.');
+    if(!prodIsOwner() || (o.status!=='Selesai'&&o.status!=='Diambil') || (!isBackfill && !prodOrderBulanIni(o))){
+      showNotif(isBackfill?'Backfill Ditolak':'Koreksi Ditolak',isBackfill
+        ? 'Lengkapi upah lama hanya untuk owner dan order Selesai/Diambil.'
+        : 'Koreksi hanya untuk owner, order Selesai/Diambil, dan bulan ini.');
+      return;
+    }
+    if(isBackfill && prodHitungPcsSablonOrder(o)<=0){
+      showNotif('Tidak Ada Sablon','Order ini tidak punya item sablon/DTF.');
       return;
     }
   }
@@ -24861,7 +25681,7 @@ function prodSimpanLog(){
     };
   }
   if(isKoreksi && !upah){
-    showNotif('Upah Belum Diisi','Aktifkan hitung upah dan pilih tarif untuk menyimpan koreksi.');
+    showNotif('Upah Belum Diisi','Aktifkan hitung upah dan pilih tarif untuk menyimpan '+(isBackfill?'upah lama.':'koreksi.'));
     return;
   }
   const entry={nama:namaGabung, workers:names, workerIds:workerIds, pcs:pcs, packing:packing, waktu:new Date().toISOString()};
@@ -24870,7 +25690,9 @@ function prodSimpanLog(){
     const aktor=prodAktorNama();
     const nowIso=new Date().toISOString();
     entry.koreksi=true; entry.koreksiAlasan=alasan; entry.koreksiOleh=aktor; entry.koreksiWaktu=nowIso;
+    if(isBackfill) entry.backfill=true;
     var target=prodKoreksiLogIndex>=0?o.produksiLog[prodKoreksiLogIndex]:null;
+    var aksi=isBackfill?'backfill_garapan':'koreksi_produksi';
     if(target){
       target.nama=entry.nama;
       target.workers=entry.workers;
@@ -24882,10 +25704,11 @@ function prodSimpanLog(){
       target.koreksiAlasan=alasan;
       target.koreksiOleh=aktor;
       target.koreksiWaktu=nowIso;
-      auditLog('koreksi_produksi',{orderId:o.id,noOrder:o.noOrder,logIndex:prodKoreksiLogIndex,pcs:pcs,upah:upah.total,alasan:alasan});
+      if(isBackfill) target.backfill=true;
+      auditLog(aksi,{orderId:o.id,noOrder:o.noOrder,logIndex:prodKoreksiLogIndex,pcs:pcs,upah:upah.total,alasan:alasan,backfill:isBackfill});
     } else {
       o.produksiLog.push(entry);
-      auditLog('koreksi_produksi_baru',{orderId:o.id,noOrder:o.noOrder,pcs:pcs,upah:upah.total,alasan:alasan});
+      auditLog(aksi+'_baru',{orderId:o.id,noOrder:o.noOrder,pcs:pcs,upah:upah.total,alasan:alasan,backfill:isBackfill});
     }
   } else {
     o.produksiLog.push(entry);
@@ -24894,12 +25717,14 @@ function prodSimpanLog(){
   autoSave();
   closeModal('modal-prod-log');
   prodLogKoreksi=false;
+  prodLogBackfill=false;
   prodKoreksiLogIndex=-1;
   renderProduksi();
   if(typeof renderGarapanWarning==='function') renderGarapanWarning();
+  if(typeof renderBackfillGarapan==='function') renderBackfillGarapan();
   var notifMsg=namaGabung+' - '+pcs+' pcs'+(packing?' - sudah packing':'');
   if(upah && !isEmp) notifMsg+=' - upah '+fmt(upah.total);
-  showNotif(isKoreksi?'Koreksi Produksi Disimpan':'Produksi Dicatat', notifMsg);
+  showNotif(isBackfill?'Upah Garapan Lama Disimpan':(isKoreksi?'Koreksi Produksi Disimpan':'Produksi Dicatat'), notifMsg);
 }
 function prodTandaiSelesai(orderId){
   const o=orders.find(x=>x.id===orderId);
@@ -27198,12 +28023,18 @@ function updateCloudUI(state){
 
 function getCloudPayload(includeDbExtras){
   // Foto sekarang disimpan sebagai URL Cloudinary (kecil), bisa ikut sync
+  const dbHash=dbHargaHashNow();
+  if(dbHash!==__lastDbHargaHash){
+    __lastDbHargaHash=dbHash;
+    __dbHargaAt=new Date().toISOString();
+  }
   const payload={orders,invoices,config,nextId,nextInvNum,
     dbBahan:DB_BAHAN_ARR, dbSablon:DB_SABLON_ARR,
     dbUkuran:DB_UKURAN, dbSablonWarna:DB_SABLON_WARNA,
     absensi:absensiData, karyawan:karyawanData, barokahQty:barokahQtyData,
     tarifSablonArr:TARIF_SABLON_ARR, tarifDesainArr:TARIF_DESAIN_ARR,
     stokSku:stokSkuData, stokTx:stokTxData,
+    dbHargaAt:__dbHargaAt||new Date().toISOString(), dbHargaHash:dbHash,
     savedAt:new Date().toISOString()};
   // Submenu Database Harga hanya dikirim otomatis kalau perangkat ini baru mengubahnya.
   // Ini mencegah perangkat lama menimpa keterangan yang lebih baru dari perangkat lain.
@@ -27259,17 +28090,14 @@ function cloudPull(){
       if(data.config) Object.assign(config,data.config);
       nextId=data.nextId||Math.max(...orders.map(o=>o.id),6)+1;
       nextInvNum=data.nextInvNum||invoices.length+1;
-      if(data.dbBahan&&data.dbBahan.length) DB_BAHAN_ARR.splice(0,DB_BAHAN_ARR.length,...data.dbBahan);
-      if(data.dbSablon&&data.dbSablon.length) DB_SABLON_ARR.splice(0,DB_SABLON_ARR.length,...data.dbSablon);
-      if(data.dbUkuran) Object.assign(DB_UKURAN,data.dbUkuran);
-      if(data.dbSablonWarna) Object.assign(DB_SABLON_WARNA,data.dbSablonWarna);
+      applyCloudDbHarga(data);
       if(data.karyawan&&data.karyawan.length) karyawanData.splice(0,karyawanData.length,...data.karyawan);
       if(data.barokahQty) Object.assign(barokahQtyData,data.barokahQty);
-      if(data.tarifSablonArr&&data.tarifSablonArr.length) TARIF_SABLON_ARR.splice(0,TARIF_SABLON_ARR.length,...data.tarifSablonArr);
-      if(data.tarifDesainArr&&data.tarifDesainArr.length) TARIF_DESAIN_ARR.splice(0,TARIF_DESAIN_ARR.length,...data.tarifDesainArr);
       if(data.stokSku&&data.stokSku.length) stokSkuData.splice(0,stokSkuData.length,...data.stokSku);
       if(data.stokTx&&data.stokTx.length) stokTxData.splice(0,stokTxData.length,...data.stokTx);
       applyCloudDbExtras(data,true);
+      __dbHargaAt=data.dbHargaAt||data.savedAt||new Date().toISOString();
+      __lastDbHargaHash=dbHargaHashNow();
       __ateenaCloudSafe=true;
       __ateenaLastCloudOrderCount=orders.length;
       __ateenaLastCloudBahanCount=DB_BAHAN_ARR.length;
@@ -27289,11 +28117,12 @@ function cloudPull(){
 // ===== SINKRON DATABASE HARGA SAJA (MANUAL, BYPASS GUARD) =====
 // Dipakai saat satu perangkat sengaja mengubah/mengurangi Database Harga.
 // Guard otomatis tetap aktif untuk mencegah data lama menimpa data baru.
-function dbHargaPushToCloud(){
+function dbHargaPushToCloud(skipConfirm){
   if(!authIsOwner()){showNotif('⛔ Owner Saja','Hanya Pemilik yang boleh mengirim Database Harga.');return;}
   if(!fbDb||!fbConnected){alert("Tidak terhubung ke Firebase. Pastikan koneksi internet aktif.");return;}
   const extras=getDbHargaExtras();
   const sentAt=new Date().toISOString();
+  const dbHash=dbHargaHashNow();
   const payload={
     dbBahan:DB_BAHAN_ARR,
     dbSablon:DB_SABLON_ARR,
@@ -27301,13 +28130,17 @@ function dbHargaPushToCloud(){
     dbSablonWarna:DB_SABLON_WARNA,
     tarifSablonArr:TARIF_SABLON_ARR,
     tarifDesainArr:TARIF_DESAIN_ARR,
+    dbHargaAt:sentAt,
+    dbHargaHash:dbHash,
     savedAt:sentAt
   };
   if(Object.keys(extras).length){
     payload.dbExtras=extras;
     payload.dbExtrasAt=sentAt;
   }
-  if(!confirm("Kirim Database Harga dari perangkat ini ke cloud?\nBahan: "+DB_BAHAN_ARR.length+", Sablon: "+DB_SABLON_ARR.length+".\nOrder, invoice, config, dan stok TIDAK diubah."))return;
+  if(!skipConfirm && !confirm("Kirim Database Harga dari perangkat ini ke cloud?\nBahan: "+DB_BAHAN_ARR.length+", Sablon: "+DB_SABLON_ARR.length+".\nOrder, invoice, config, dan stok TIDAK diubah."))return;
+  __dbHargaAt=sentAt;
+  __lastDbHargaHash=dbHash;
   __ateenaCloudSafe=true;
   updateCloudUI("syncing");
   fbDb.ref("ateena/data").update(payload)
@@ -27339,12 +28172,7 @@ function dbHargaPullFromCloud(){
       if(!confirm("Ambil Database Harga dari cloud?\nBahan: "+cloudBahanCount+", Sablon: "+cloudSablonCount+(hasExtras?", termasuk keterangan submenu Jersey/Bendera/Banner/Merchandise":"")+".\nOrder, invoice, config, dan stok TIDAK diubah."))return;
       clearTimeout(saveTimer); saveTimer=null;
       clearTimeout(cloudSyncTimer); cloudSyncTimer=null;
-      if(data.dbBahan&&data.dbBahan.length) DB_BAHAN_ARR.splice(0,DB_BAHAN_ARR.length,...data.dbBahan);
-      if(data.dbSablon&&data.dbSablon.length) DB_SABLON_ARR.splice(0,DB_SABLON_ARR.length,...data.dbSablon);
-      if(data.dbUkuran) Object.assign(DB_UKURAN,data.dbUkuran);
-      if(data.dbSablonWarna) Object.assign(DB_SABLON_WARNA,data.dbSablonWarna);
-      if(data.tarifSablonArr&&data.tarifSablonArr.length) TARIF_SABLON_ARR.splice(0,TARIF_SABLON_ARR.length,...data.tarifSablonArr);
-      if(data.tarifDesainArr&&data.tarifDesainArr.length) TARIF_DESAIN_ARR.splice(0,TARIF_DESAIN_ARR.length,...data.tarifDesainArr);
+      applyCloudDbHarga(data);
       const extrasApplied=applyCloudDbExtras(data,true);
       __ateenaCloudSafe=true;
       __ateenaLastCloudBahanCount=DB_BAHAN_ARR.length;
@@ -27385,6 +28213,23 @@ function cloudSyncPush(force){
   if(!force && __ateenaLastCloudSablonCount>=10 && DB_SABLON_ARR.length < Math.max(1,Math.floor(__ateenaLastCloudSablonCount*0.5))){
     console.warn("[Ateena] Cloud push ditahan: jumlah sablon turun drastis.");
     try{ showNotif('Sinkron Cloud Ditahan','Jumlah sablon di Database Harga turun drastis. Data cloud tidak ditimpa. Jika penurunan ini disengaja, buka Pengaturan > Cloud Sync > Kirim Database Harga ke Cloud.',{tag:'cloud-db-shrink-guard'}); }catch(e){}
+    return;
+  }
+  // Jangan pernah mengirim Database Harga bawaan (12 bahan / 7 sablon) ke cloud
+  // kalau cloud terakhir diketahui lebih lengkap. Perangkat ini mungkin baru
+  // memakai data default karena localStorage kosong/offline.
+  const localDbSeed=dbHargaLooksLikeDefault(DB_BAHAN_ARR,DB_SABLON_ARR);
+  const cloudDbBigger=(__ateenaLastCloudBahanCount>DB_BAHAN_ARR.length)||(__ateenaLastCloudSablonCount>DB_SABLON_ARR.length);
+  if(!force && localDbSeed && cloudDbBigger){
+    console.warn("[Ateena] Cloud push ditahan untuk Database Harga: perangkat ini masih memakai daftar bawaan.");
+    const payload=getCloudPayload();
+    delete payload.dbBahan;
+    delete payload.dbSablon;
+    delete payload.dbHargaAt;
+    delete payload.dbHargaHash;
+    fbDb.ref("ateena/data").update(payload)
+      .then(()=>{ __ateenaLastCloudOrderCount=orders.length; afterCloudWrite(payload); updateCloudUI("success"); })
+      .catch(e=>console.warn("Auto cloud sync (tanpa Database Harga) failed:",e));
     return;
   }
   const payload=getCloudPayload();
@@ -27643,6 +28488,18 @@ window.addEventListener("beforeunload",flushPendingCloudSync);
         __ateenaLastCloudSablonCount=cloudSablonCount;
         // Keterangan submenu Database Harga (Jersey/Bendera/Banner/Merchandise) ikut cloud.
         applyCloudDbExtras(cloudData,false);
+        // Database Harga: perangkat dengan daftar bawaan tidak boleh menahan
+        // cloud yang lebih lengkap. Sebaliknya, cloud bawaan tidak menimpa lokal.
+        var localDbSeed=dbHargaLooksLikeDefault(DB_BAHAN_ARR,DB_SABLON_ARR);
+        var cloudDbSeed=dbHargaLooksLikeDefault(cloudData.dbBahan,cloudData.dbSablon);
+        if(localDbSeed && !cloudDbSeed && (cloudBahanCount>DB_BAHAN_ARR.length || cloudSablonCount>DB_SABLON_ARR.length)){
+          applyCloudDbHarga(cloudData);
+          try{ saveData(); }catch(e){}
+          try{ refreshDatabaseHargaUI(); }catch(e){}
+          try{ showNotif('Database Harga Dipulihkan dari Cloud','Daftar bawaan di perangkat ini diganti dengan Database Harga cloud yang lebih lengkap.',{tag:'db-seed-restore'}); }catch(e){}
+        } else if(cloudDbSeed && !localDbSeed && (DB_BAHAN_ARR.length>cloudBahanCount || DB_SABLON_ARR.length>cloudSablonCount)){
+          try{ showNotif('Database Harga Cloud Masih Bawaan','Data lengkap ada di perangkat ini. Buka Pengaturan > Cloud Sync > Kirim Database Harga ke Cloud.',{tag:'db-cloud-seed'}); }catch(e){}
+        }
         // Fingerprint ringan: id + status + dp + jumlah pembayaran + memo — supaya perubahan
         // status/pembayaran pada order yang SAMA (bukan cuma tambah/hapus) ikut terdeteksi.
         var fp=function(arr){ return arr.map(function(o){return o.id+':'+(o.status||'')+':'+(o.dp||0)+':'+((o.payments||[]).length)+':'+(o.memo||'')+':'+(o.label||'');}).join('|'); };
@@ -27741,6 +28598,16 @@ window.addEventListener("beforeunload",flushPendingCloudSync);
           const localSablonCount=DB_SABLON_ARR.length;
           const cloudBahanCount=Array.isArray(cloudData.dbBahan)?cloudData.dbBahan.length:(cloudData.dbBahan?Object.keys(cloudData.dbBahan).length:0);
           const cloudSablonCount=Array.isArray(cloudData.dbSablon)?cloudData.dbSablon.length:(cloudData.dbSablon?Object.keys(cloudData.dbSablon).length:0);
+          // Database Harga dipilih terpisah dari order. Timestamp order (savedAt)
+          // tidak boleh dipakai untuk menimpa Database Harga.
+          const localDbSeed=dbHargaLooksLikeDefault(DB_BAHAN_ARR,DB_SABLON_ARR);
+          const cloudDbSeed=dbHargaLooksLikeDefault(cloudData.dbBahan,cloudData.dbSablon);
+          const localDbAt=__dbHargaAt||localSavedAt||'';
+          const cloudDbAt=cloudData.dbHargaAt||cloudData.savedAt||'';
+          let useCloudDb;
+          if(localDbSeed && !cloudDbSeed) useCloudDb=true;
+          else if(cloudDbSeed && !localDbSeed) useCloudDb=false;
+          else useCloudDb=!!(cloudDbAt && (!localDbAt || cloudDbAt>=localDbAt));
 
           setLoadingMsg("Membandingkan data...",70,
             "Cloud: "+cloudTime.toLocaleDateString("id-ID")+
@@ -27776,8 +28643,12 @@ window.addEventListener("beforeunload",flushPendingCloudSync);
             if(cloudData.config) Object.assign(config,cloudData.config);
             nextId=cloudData.nextId||Math.max(...orders.map(o=>o.id),0)+1;
             nextInvNum=cloudData.nextInvNum||invoices.length+1;
-            if(cloudData.dbBahan&&cloudData.dbBahan.length) DB_BAHAN_ARR.splice(0,DB_BAHAN_ARR.length,...cloudData.dbBahan);
-            if(cloudData.dbSablon&&cloudData.dbSablon.length) DB_SABLON_ARR.splice(0,DB_SABLON_ARR.length,...cloudData.dbSablon);
+            if(useCloudDb){
+              if(cloudData.dbBahan&&cloudData.dbBahan.length) DB_BAHAN_ARR.splice(0,DB_BAHAN_ARR.length,...cloudData.dbBahan);
+              if(cloudData.dbSablon&&cloudData.dbSablon.length) DB_SABLON_ARR.splice(0,DB_SABLON_ARR.length,...cloudData.dbSablon);
+              __dbHargaAt=cloudDbAt||new Date().toISOString();
+              __lastDbHargaHash=dbHargaHashNow();
+            }
             if(cloudData.dbUkuran) Object.assign(DB_UKURAN,cloudData.dbUkuran);
             if(cloudData.dbSablonWarna) Object.assign(DB_SABLON_WARNA,cloudData.dbSablonWarna);
             if(cloudData.absensi) Object.assign(absensiData, cloudData.absensi);
@@ -27798,10 +28669,18 @@ window.addEventListener("beforeunload",flushPendingCloudSync);
               cloudTime.toLocaleString("id-ID",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}));
             updateCloudUI("loaded");
             finishLoad(true, orders.length);
+            // Cloud dipakai untuk order, tetapi Database Harga lokal lebih lengkap.
+            // Kirim Database Harga lokal agar cloud tidak tetap berisi daftar bawaan.
+            if(!useCloudDb && !localDbSeed){
+              setTimeout(function(){ try{ if(fbDb&&fbConnected) cloudSyncPush(); }catch(e){} },0);
+            }
           } else {
             // Lokal lebih baru — pakai lokal & push ke cloud
             setLoadingMsg("Data lokal lebih baru — menyinkronkan...",80);
             __ateenaCloudSafe=true;
+            // Kalau cloud punya Database Harga lebih lengkap, ambil DB cloud
+            // tetapi tetap pertahankan order lokal yang lebih baru.
+            if(useCloudDb) applyCloudDbHarga(cloudData);
             __ateenaLastCloudOrderCount=orders.length;
             __ateenaLastCloudBahanCount=DB_BAHAN_ARR.length;
             __ateenaLastCloudSablonCount=DB_SABLON_ARR.length;
