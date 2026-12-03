@@ -4622,7 +4622,70 @@ body.dark #page-gaji>.topbar.page-header-card{
 </style>
 
   <!-- PWA Icons — Ateena Clothing Store -->
-        </head>
+        <style id="ateena-kasir-balance-v2">
+/* ===== KASIR V2: saldo utama dominan, arus kas ringkas ===== */
+.kasir-summary-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:14px;margin-bottom:16px;align-items:stretch}
+.kasir-balance-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:22px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(circle at 88% 12%,rgba(122,162,255,.32),transparent 32%),radial-gradient(circle at 12% 100%,rgba(56,189,248,.16),transparent 40%),linear-gradient(135deg,#0b1736 0%,#12327a 52%,#2f5be0 100%);color:#fff;box-shadow:0 18px 42px rgba(15,31,74,.24);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.kasir-balance-card:hover{transform:translateY(-2px);box-shadow:0 22px 50px rgba(15,31,74,.3)}
+.kasir-balance-card:active{transform:scale(.995)}
+.kasir-balance-card::after{content:"";position:absolute;width:220px;height:220px;right:-90px;bottom:-120px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 26px rgba(255,255,255,.035),0 0 0 54px rgba(255,255,255,.02);pointer-events:none}
+.kbc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.kbc-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.kbc-eyebrow-ico{width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.kbc-eyebrow-ico svg{width:14px;height:14px}
+.kbc-live{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1)}
+.kbc-live-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.16)}
+.kbc-label{margin-top:18px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.68);position:relative;z-index:1}
+.kbc-value{margin-top:4px;font-size:38px;line-height:1.05;font-weight:900;letter-spacing:-.045em;color:#fff;position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kbc-value.negatif{color:#fecaca}
+.kbc-sub{margin-top:5px;font-size:11px;font-weight:600;color:rgba(255,255,255,.62);position:relative;z-index:1}
+.kbc-accounts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:20px;position:relative;z-index:1}
+.kbc-account{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.075);color:#fff;text-align:left;cursor:pointer;font-family:inherit;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.kbc-account:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);transform:translateY(-1px)}
+.kbc-account:active{transform:scale(.99)}
+.kbc-account:focus-visible{outline:2px solid rgba(255,255,255,.72);outline-offset:2px}
+.kcf-nav-btn:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
+.kbc-acc-ico{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(255,255,255,.12)}
+.kbc-acc-ico svg{width:16px;height:16px}
+.kbc-account.kas .kbc-acc-ico{background:rgba(34,211,238,.16);color:#67e8f9}
+.kbc-account.rekening .kbc-acc-ico{background:rgba(167,139,250,.18);color:#c4b5fd}
+.kbc-acc-body{display:flex;flex-direction:column;min-width:0;gap:2px;flex:1}
+.kbc-acc-label{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kbc-acc-value{font-size:14px;font-weight:900;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kbc-acc-value.negatif{color:#fca5a5}
+.kbc-acc-arrow{display:none}
+.kbc-foot{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:9.5px;font-weight:600;color:rgba(255,255,255,.5);position:relative;z-index:1}
+.kbc-foot-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45);flex-shrink:0}
+.kasir-cashflow-card{min-width:0;display:flex;flex-direction:column;padding:18px 18px 16px;border-radius:22px;border:1px solid var(--bd);background:var(--sf);box-shadow:0 10px 26px rgba(30,79,216,.06)}
+.kcf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.kcf-eyebrow{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mt)}
+.kcf-title{font-size:15px;font-weight:900;letter-spacing:-.02em;color:var(--tx);margin-top:3px}
+.kasir-month-nav-compact{display:flex;align-items:center;gap:2px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.kcf-nav-btn{width:24px;height:24px;padding:0;border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--mt);cursor:pointer;transition:background .14s,color .14s}
+.kcf-nav-btn:hover{color:var(--tx);background:var(--sf)}
+.kcf-nav-btn svg{width:13px;height:13px}
+.kasir-month-nav-compact span{min-width:86px;text-align:center;font-size:10.5px;font-weight:800;color:var(--tx);white-space:nowrap}
+.kcf-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.kcf-net{font-size:25px;line-height:1.1;font-weight:900;letter-spacing:-.035em;color:var(--tx);font-variant-numeric:tabular-nums}
+.kcf-net.negatif{color:var(--r)}
+.kasir-cashflow-card .kasir-hero-status{margin-top:0;font-size:9.5px;font-weight:800;padding:4px 8px;white-space:nowrap}
+.kcf-bar{height:7px;margin:13px 0 11px;border-radius:999px;background:var(--sf2)}
+.kcf-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kcf-stat{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;align-items:center;min-width:0;padding:8px 9px;border-radius:11px;background:var(--sf2);border:1px solid var(--bd)}
+.kcf-stat-dot{width:6px;height:6px;border-radius:50%;grid-row:span 2;align-self:start;margin-top:4px}
+.kcf-stat.masuk .kcf-stat-dot{background:#10b981}
+.kcf-stat.keluar .kcf-stat-dot{background:#ef4444}
+.kcf-stat-label{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mt)}
+.kcf-stat b{font-size:11.5px;font-weight:900;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:2}
+.kcf-stat span:last-child{font-size:9px;font-weight:600;color:var(--mt);grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kcf-note{margin-top:auto;padding-top:11px;font-size:9.5px;line-height:1.4;color:var(--mt)}
+body.dark .kasir-cashflow-card{background:var(--sf);border-color:var(--bd);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
+@media(max-width:900px){.kasir-summary-grid{grid-template-columns:1fr}.kasir-balance-card{min-height:0}}
+@media(max-width:600px){.kasir-summary-grid{gap:10px;margin-bottom:12px}.kasir-balance-card{padding:17px 16px;border-radius:18px}.kbc-value{font-size:30px}.kbc-accounts{gap:7px;padding-top:15px}.kbc-account{padding:9px 10px;border-radius:12px}.kbc-acc-ico{width:28px;height:28px;border-radius:9px}.kbc-acc-value{font-size:12.5px}.kbc-acc-label{font-size:8.5px}.kbc-foot{margin-top:10px;font-size:9px}.kasir-cashflow-card{padding:15px 14px 13px;border-radius:18px}.kcf-net{font-size:22px}.kcf-legend{gap:6px}.kcf-stat{padding:7px 8px}.kcf-note{display:none}}
+@media(max-width:390px){.kbc-accounts{grid-template-columns:1fr}.kbc-acc-arrow{display:none}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
   <defs>
@@ -6412,46 +6475,51 @@ body.dark #page-gaji>.topbar.page-header-card{
     </div>
   </div>
 
-  <!-- TOTAL SALDO — gabungan Kas Toko + Rekening, posisi kas riil bisnis saat ini -->
-  <div class="kasir-total-saldo-card" onclick="kasirSetListFilterAkun('semua')">
-    <div class="kts-ico">🏛️</div>
-    <div class="kts-body">
-      <div class="kts-lbl">Total Saldo (Kas Toko + Rekening)</div>
-      <div class="kts-val" id="kasir-total-saldo">Rp 0</div>
-    </div>
-  </div>
+  <!-- RINGKASAN KAS: saldo utama dominan + arus kas ringkas -->
+  <div class="kasir-summary-grid">
+    <section class="kasir-balance-card" onclick="kasirSetListFilterAkun('semua')" aria-label="Ringkasan saldo utama">
+      <div class="kbc-top">
+        <div class="kbc-eyebrow"><span class="kbc-eyebrow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wallet"></use></svg></span>Posisi Kas Saat Ini</div>
+        <span class="kbc-live"><span class="kbc-live-dot"></span>Realtime</span>
+      </div>
+      <div class="kbc-label">Total Saldo</div>
+      <div class="kbc-value" id="kasir-total-saldo">Rp 0</div>
+      <div class="kbc-sub">Kas Toko + Rekening Modal</div>
+      <div class="kbc-accounts">
+        <button type="button" class="kbc-account kas" onclick="event.stopPropagation();kasirSetListFilterAkun('kas_toko')">
+          <span class="kbc-acc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-store"></use></svg></span>
+          <span class="kbc-acc-body"><span class="kbc-acc-label">Kas Toko</span><span class="kbc-acc-value" id="kasir-saldo-kas">Rp 0</span></span>
+          <svg class="kbc-acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="kbc-account rekening" onclick="event.stopPropagation();kasirSetListFilterAkun('rekening_modal')">
+          <span class="kbc-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9h19"/><path d="M16 14h2"/></svg></span>
+          <span class="kbc-acc-body"><span class="kbc-acc-label">Rekening Modal</span><span class="kbc-acc-value" id="kasir-saldo-rekening">Rp 0</span></span>
+          <svg class="kbc-acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="kbc-foot"><span class="kbc-foot-dot"></span>Saldo awal + seluruh transaksi</div>
+    </section>
 
-  <!-- HERO: Saldo Bersih + proporsi masuk/keluar + navigasi bulan (satu-satunya kontrol bulan di halaman ini) -->
-  <!-- Saldo per Akun — kumulatif sepanjang waktu, ini yang jawab "kenapa minus" -->
-  <div class="kasir-akun-row">
-    <div class="kasir-akun-card kas" onclick="kasirSetListFilterAkun('kas_toko')">
-      <div class="kac-ico">💵</div>
-      <div class="kac-body"><div class="kac-lbl">Saldo Kas Toko</div><div class="kac-val" id="kasir-saldo-kas">Rp 0</div></div>
-    </div>
-    <div class="kasir-akun-card rekening" onclick="kasirSetListFilterAkun('rekening_modal')">
-      <div class="kac-ico">🏦</div>
-      <div class="kac-body"><div class="kac-lbl">Saldo Rekening Modal</div><div class="kac-val" id="kasir-saldo-rekening">Rp 0</div></div>
-    </div>
-  </div>
-
-  <div class="kasir-hero">
-    <div class="kasir-hero-hdr">
-      <div>
-        <div class="kasir-hero-lbl">Saldo Bersih</div>
-        <div class="kasir-hero-val" id="kasir-hero-saldo">Rp 0</div>
+    <section class="kasir-cashflow-card" aria-label="Arus kas bersih bulan ini">
+      <div class="kcf-head">
+        <div><div class="kcf-eyebrow">Arus Kas</div><div class="kcf-title">Bersih Bulan Ini</div></div>
+        <div class="kasir-month-nav-compact">
+          <button type="button" class="kcf-nav-btn" onclick="kasirPrevMonth()" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span id="kasir-month-label"></span>
+          <button type="button" class="kcf-nav-btn" onclick="kasirNextMonth()" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="kcf-main">
+        <div class="kcf-net" id="kasir-hero-saldo">Rp 0</div>
         <div class="kasir-hero-status surplus" id="kasir-hero-status">Surplus bulan ini</div>
       </div>
-      <div class="kasir-month-nav">
-        <button class="btn btn-ghost" onclick="kasirPrevMonth()">‹</button>
-        <span id="kasir-month-label"></span>
-        <button class="btn btn-ghost" onclick="kasirNextMonth()">›</button>
+      <div class="kasir-hero-bar kcf-bar"><div class="khb-fill khb-masuk" id="khb-masuk" style="width:50%"></div><div class="khb-fill khb-keluar" id="khb-keluar" style="width:50%"></div></div>
+      <div class="kcf-legend">
+        <div class="kcf-stat masuk"><span class="kcf-stat-dot"></span><span class="kcf-stat-label">Masuk</span><b id="kasir-hero-masuk">Rp 0</b><span id="kasir-hero-masuk-n">0 transaksi</span></div>
+        <div class="kcf-stat keluar"><span class="kcf-stat-dot"></span><span class="kcf-stat-label">Keluar</span><b id="kasir-hero-keluar">Rp 0</b><span id="kasir-hero-keluar-n">0 transaksi</span></div>
       </div>
-    </div>
-    <div class="kasir-hero-bar"><div class="khb-fill khb-masuk" id="khb-masuk" style="width:50%"></div><div class="khb-fill khb-keluar" id="khb-keluar" style="width:50%"></div></div>
-    <div class="kasir-hero-legend">
-      <div class="khl-item"><span class="khl-dot masuk"></span>Pemasukan <b id="kasir-hero-masuk">Rp 0</b><span class="khl-count" id="kasir-hero-masuk-n">0 transaksi</span></div>
-      <div class="khl-item"><span class="khl-dot keluar"></span>Pengeluaran <b id="kasir-hero-keluar">Rp 0</b><span class="khl-count" id="kasir-hero-keluar-n">0 transaksi</span></div>
-    </div>
+      <div class="kcf-note">Selisih pemasukan - pengeluaran bulan ini. Bukan saldo akhir.</div>
+    </section>
   </div>
 
   <div class="kasir-grid" id="kasir-main-grid">
@@ -8374,7 +8442,7 @@ _Ateena Clothing Store_</textarea>
   <!-- Panduan singkat + ringkasan tarif berjalan -->
   <div class="alert-banner" style="background:linear-gradient(135deg,#e8efff,#fff);border-color:#afc8ff">
     <div class="ab-icon">💡</div>
-    <div class="ab-text"><b>Upah garapan</b> otomatis dari menu <b>Catat Produksi</b> (semua item sablon/DTF, tarif per pcs, dibagi rata; bordir tidak dihitung). <b>Isi Kuantitas</b> untuk barokah manual/desain. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
+    <div class="ab-text"><b>Upah garapan</b> otomatis dari menu <b>Catat Produksi</b> (semua item sablon/DTF, tarif per pcs, dibagi rata; bordir tidak dihitung). Upah order sejak <b>November 2026</b> masuk ke rekap bulan order. <b>Isi Kuantitas</b> untuk barokah manual/desain. Tarif aktif: <span id="gaji-tarif-strip" style="font-weight:800;color:var(--p1)">-</span></div>
   </div>
 
   <div id="gaji-garapan-warning"></div>
@@ -20724,6 +20792,7 @@ function renderKasirHero(){
   const masukN=mnth.filter(function(t){return t.tipe==='pemasukan';}).length;
   const keluarN=mnth.filter(function(t){return t.tipe==='pengeluaran';}).length;
 
+  saldoEl.className='kcf-net'+(saldo<0?' negatif':'');
   saldoEl.textContent=(saldo<0?'-':'')+fmt(Math.abs(saldo));
   const statusEl=document.getElementById('kasir-hero-status');
   statusEl.className='kasir-hero-status '+(saldo>=0?'surplus':'defisit');
@@ -20745,13 +20814,13 @@ function renderKasirHero(){
   const saldoRekening=kasirHitungSaldoAkun('rekening_modal');
   const kasEl=document.getElementById('kasir-saldo-kas');
   const rekEl=document.getElementById('kasir-saldo-rekening');
-  if(kasEl){ kasEl.textContent=(saldoKas<0?'-':'')+fmt(Math.abs(saldoKas)); kasEl.className='kac-val'+(saldoKas<0?' negatif':''); }
-  if(rekEl){ rekEl.textContent=(saldoRekening<0?'-':'')+fmt(Math.abs(saldoRekening)); rekEl.className='kac-val'+(saldoRekening<0?' negatif':''); }
+  if(kasEl){ kasEl.textContent=(saldoKas<0?'-':'')+fmt(Math.abs(saldoKas)); kasEl.className='kbc-acc-value'+(saldoKas<0?' negatif':''); }
+  if(rekEl){ rekEl.textContent=(saldoRekening<0?'-':'')+fmt(Math.abs(saldoRekening)); rekEl.className='kbc-acc-value'+(saldoRekening<0?' negatif':''); }
 
   // Total Saldo — posisi kas riil bisnis sekarang, gabungan Kas Toko + Rekening
   const totalSaldo=saldoKas+saldoRekening;
   const totalEl=document.getElementById('kasir-total-saldo');
-  if(totalEl){ totalEl.textContent=(totalSaldo<0?'-':'')+fmt(Math.abs(totalSaldo)); }
+  if(totalEl){ totalEl.textContent=(totalSaldo<0?'-':'')+fmt(Math.abs(totalSaldo)); totalEl.className='kbc-value'+(totalSaldo<0?' negatif':''); }
 }
 
 function kasirHitungSaldoAkun(akun){
@@ -23150,8 +23219,15 @@ function gajiGarapanCollect(y,m){
   var out=[];
   (typeof orders!=='undefined'?orders:[]).forEach(function(o){
     (o.produksiLog||[]).forEach(function(l){
-      if(!prodLogBulanCocok(l,o,y,m)) return;
+      if(!prodLogUpahBulanCocok(l,o,y,m)) return;
       var d=l.waktu?new Date(l.waktu):null;
+      // Order sejak awal pembukuan: tampilkan tanggal order, bukan tanggal input log.
+      var ob=prodBulanDariTanggal(o.tgl);
+      var pakaiBulanOrder=!!(ob && prodBulanIndex(ob.y,ob.m)>=prodBulanIndex(PROD_BACKFILL_START_Y,PROD_BACKFILL_START_M));
+      if((pakaiBulanOrder || l.upahBulan) && o.tgl){
+        var od=new Date(String(o.tgl)+'T12:00:00');
+        if(!isNaN(od.getTime())) d=od;
+      }
       if(!d || isNaN(d.getTime())) d=new Date(String(o.tgl||'')+'T00:00:00');
       out.push({o:o,log:l,date:d,pcs:+l.pcs||0,upah:prodLogUpahTotal(l),workers:(l.workers||[]),split:(l.upah&&l.upah.split)||[]});
     });
@@ -23237,6 +23313,7 @@ function renderGajiGarapan(){
       +'<span class="garapan-pill">'+cardPcs+' pcs</span>'
       +(selected?'<span class="garapan-pill green">Bagian '+escHtml(filterName)+'</span>':'')
       +(l.packing?'<span class="garapan-pill green">Packing</span>':'')
+      +(l.backfill?'<span class="garapan-pill green">Backfill</span>':'')
       +(l.upah?'<span class="garapan-pill blue">'+escHtml(l.upah.tarifNama||'Sablon')+' · '+fmt(l.upah.tarifPerPcs||0)+'/pcs</span>':'<span class="garapan-pill">Tanpa upah</span>')
       +'</div>';
     return '<div class="garapan-card">'
@@ -25126,6 +25203,77 @@ function prodLogBulanCocok(log,o,y,m){
   var p=t.split('-');
   return p.length>=2 && (+p[0]===+y) && ((+p[1]-1)===+m);
 }
+// Backfill upah lama dimulai dari bulan awal pembukuan (November 2026)
+// dan hanya untuk bulan-bulan yang sudah lewat. Bulan berjalan memakai Koreksi Produksi.
+var PROD_BACKFILL_START_Y=2026;
+var PROD_BACKFILL_START_M=10; // 0=Januari, 10=November
+function prodBulanIndex(y,m){ return (+y||0)*12+(+m||0); }
+function prodBulanDariTanggal(raw){
+  var s=String(raw||'').trim();
+  var p=s.match(/^(\d{4})-(\d{2})/);
+  if(p) return {y:+p[1], m:+p[2]-1};
+  var d=s?new Date(s):null;
+  if(d && !isNaN(d.getTime())) return {y:d.getFullYear(), m:d.getMonth()};
+  return null;
+}
+function prodBulanKey(y,m){ return y+'-'+('0'+(m+1)).slice(-2); }
+function prodBulanLabel(raw){
+  var b=prodBulanDariTanggal(raw);
+  if(!b) return '';
+  var d=new Date(b.y,b.m,1);
+  return d.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+}
+function prodBackfillStartLabel(){
+  return prodBulanLabel(prodBulanKey(PROD_BACKFILL_START_Y,PROD_BACKFILL_START_M));
+}
+function prodBackfillBulanCocok(o,refDate){
+  var now=refDate||new Date();
+  var b=prodBulanDariTanggal(o&&o.tgl);
+  if(!b){
+    var logs=(o&&o.produksiLog)||[];
+    for(var i=0;i<logs.length;i++){
+      b=prodBulanDariTanggal(logs[i]&&logs[i].waktu);
+      if(b) break;
+    }
+  }
+  if(!b) return false;
+  var idx=prodBulanIndex(b.y,b.m);
+  var start=prodBulanIndex(PROD_BACKFILL_START_Y,PROD_BACKFILL_START_M);
+  var current=prodBulanIndex(now.getFullYear(),now.getMonth());
+  return idx>=start && idx<current;
+}
+function prodBackfillUpahBulan(o){
+  var b=prodBulanDariTanggal(o&&o.tgl);
+  if(!b){
+    var logs=(o&&o.produksiLog)||[];
+    for(var i=0;i<logs.length;i++){
+      b=prodBulanDariTanggal(logs[i]&&logs[i].waktu);
+      if(b) break;
+    }
+  }
+  return b?prodBulanKey(b.y,b.m):'';
+}
+function prodBackfillWaktu(o){
+  var p=String((o&&o.tgl)||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(p) return new Date(+p[1],+p[2]-1,+p[3],12,0,0).toISOString();
+  var b=prodBulanDariTanggal(o&&o.tgl);
+  if(b) return new Date(b.y,b.m,15,12,0,0).toISOString();
+  return '';
+}
+function prodLogUpahBulanCocok(log,o,y,m){
+  var raw=log&&log.upahBulan;
+  if(raw){
+    var p=String(raw).split('-');
+    if(p.length>=2) return (+p[0]===+y) && ((+p[1]-1)===+m);
+  }
+  // Sejak awal pembukuan, upah mengikuti bulan order, bukan tanggal input log.
+  // Ini mencegah upah order November yang diinput Desember pindah ke rekap Desember.
+  var b=prodBulanDariTanggal(o&&o.tgl);
+  if(b && prodBulanIndex(b.y,b.m)>=prodBulanIndex(PROD_BACKFILL_START_Y,PROD_BACKFILL_START_M)){
+    return b.y===+y && b.m===+m;
+  }
+  return prodLogBulanCocok(log,o,y,m);
+}
 function prodLogUpahTotal(log){
   return (log&&log.upah&&+log.upah.total>0)?+log.upah.total:0;
 }
@@ -25135,7 +25283,7 @@ function hitungUpahGarapanKaryawan(y,m,kid){
   var total=0;
   (typeof orders!=='undefined'?orders:[]).forEach(function(o){
     (o.produksiLog||[]).forEach(function(l){
-      if(!l.upah || !prodLogBulanCocok(l,o,y,m)) return;
+      if(!l.upah || !prodLogUpahBulanCocok(l,o,y,m)) return;
       (l.upah.split||[]).forEach(function(s){
         if((s.id && s.id===kid) || (!s.id && nama && String(s.nama||'').trim().toLowerCase()===nama)) total+=+s.upah||0;
       });
@@ -25149,7 +25297,7 @@ function gajiGarapanItems(y,m,kid){
   var out=[];
   (typeof orders!=='undefined'?orders:[]).forEach(function(o){
     (o.produksiLog||[]).forEach(function(l){
-      if(!l.upah || !prodLogBulanCocok(l,o,y,m)) return;
+      if(!l.upah || !prodLogUpahBulanCocok(l,o,y,m)) return;
       (l.upah.split||[]).forEach(function(s){
         if((s.id && s.id===kid) || (!s.id && nama && String(s.nama||'').trim().toLowerCase()===nama)){
           out.push({order:o,log:l,share:s});
@@ -25239,10 +25387,12 @@ function prodUpdateUpahPreview(){
     +'<div style="font-size:11px;color:var(--mt);margin-top:2px">'+pcs+' pcs × '+fmt(tarif)+' ÷ '+n+' karyawan = <b>'+fmt(per[0]||0)+'/orang</b>'+(pcs%n?' · pembulatan rata':'')+'</div>';
 }
 
-function prodBackfillList(){
+function prodBackfillList(refDate){
+  var now=refDate||new Date();
   return (typeof orders!=='undefined'?orders:[]).filter(function(o){
     if(!o || (o.status!=='Selesai'&&o.status!=='Diambil')) return false;
     if(prodHitungPcsSablonOrder(o)<=0) return false;
+    if(!prodBackfillBulanCocok(o,now)) return false;
     return prodGarapanKurang(o)>0;
   }).sort(function(a,b){return String((b&&b.tgl)||'').localeCompare(String((a&&a.tgl)||''));});
 }
@@ -25262,7 +25412,7 @@ function renderBackfillGarapan(){
   }).join('');
   el.innerHTML='<div class="card" style="border-color:#fdba74">'
     +'<div class="card-header" style="flex-wrap:wrap;gap:8px"><div class="card-title"><span class="ct-dot" style="background:#f59e0b"></span>Lengkapi Upah Garapan Lama</div><span style="font-size:10.5px;font-weight:800;color:#b45309">OWNER</span></div>'
-    +'<div style="font-size:11.5px;color:var(--mt);line-height:1.55;margin-bottom:2px">Order Selesai/Diambil yang masih kurang upah, termasuk bulan lalu. Tindakan dicatat di audit.</div>'
+    +'<div style="font-size:11.5px;color:var(--mt);line-height:1.55;margin-bottom:2px">Order Selesai/Diambil sejak <b>'+escHtml(prodBackfillStartLabel())+'</b> sampai bulan lalu yang masih kurang upah. Upah masuk ke rekap bulan order. Tindakan dicatat di audit.</div>'
     +'<div style="max-height:320px;overflow:auto">'+rows+'</div>'
     +'</div>';
 }
@@ -25301,11 +25451,12 @@ function prodWarnGarapanSebelumStatus(o,nextStatus,onProceed){
   prodGarapanWarningOrderId=o.id;
   var isDone=(o.status==='Selesai'||o.status==='Diambil');
   var bisaKoreksi=isDone && prodOrderBulanIni(o);
-  var bisaBackfill=isDone && prodIsOwner();
+  var bisaBackfill=isDone && prodIsOwner() && prodBackfillBulanCocok(o);
+  var diLuarBackfill=isDone && prodIsOwner() && !bisaKoreksi && !bisaBackfill;
   var msg=document.getElementById('garapan-warning-msg');
   if(msg) msg.innerHTML='Order <b>'+escHtml(o.noOrder||'-')+'</b> - '+escHtml(o.nama||'-')+' memiliki <b>'+pcs+' pcs sablon/DTF</b>, tetapi <b>'+kurang+' pcs</b> belum punya catatan upah karyawan.'
     +'<div style="margin-top:8px;font-size:11.5px;color:var(--mt)">'+(isDone
-      ?(bisaKoreksi?'Gunakan <b>Koreksi Produksi</b> (khusus owner, bulan ini).':(bisaBackfill?'Gunakan <b>Lengkapi Upah Garapan Lama</b> di Gaji &amp; Barokah (khusus owner, bisa lintas bulan).':'Order ini bukan order bulan ini. Hubungi owner untuk melengkapi upah lama.'))
+      ?(bisaKoreksi?'Gunakan <b>Koreksi Produksi</b> (khusus owner, bulan ini).':(bisaBackfill?'Gunakan <b>Lengkapi Upah Garapan Lama</b> di Gaji &amp; Barokah (khusus owner, sejak '+escHtml(prodBackfillStartLabel())+' sampai bulan lalu).':(diLuarBackfill?'Order ini di luar periode backfill (pembukuan mulai '+escHtml(prodBackfillStartLabel())+').':'Order ini bukan order bulan ini. Hubungi owner untuk melengkapi upah lama.')))
       :'Catat produksi dulu agar upah masuk ke rekap gaji.')+'</div>';
   var catat=document.getElementById('garapan-warning-catat');
   if(catat){
@@ -25460,14 +25611,27 @@ function prodKoreksiLogsFor(o, allMonths){
   });
 }
 function prodKoreksiLogsCurrent(o){ return prodKoreksiLogsFor(o,false); }
-function prodKoreksiLogLabel(l, withYear){
+function prodKoreksiLogLabel(l, withYear, o){
   var d=null;
   if(l&&l.waktu){ var dt=new Date(l.waktu); if(!isNaN(dt.getTime())) d=dt; }
   var opt={day:'2-digit',month:'short'};
   if(withYear) opt.year='numeric';
   var tgl=d?d.toLocaleDateString('id-ID',opt):'-';
   var upah=(l&&l.upah)?('upah '+fmt(l.upah.total)):'belum ada upah';
-  return tgl+' - '+(l.nama||'Tanpa nama')+' - '+(+l.pcs||0)+' pcs - '+upah;
+  var ubRaw=l&&l.upahBulan?l.upahBulan:'';
+  if(!ubRaw && o){
+    var ob=prodBulanDariTanggal(o.tgl);
+    if(ob && prodBulanIndex(ob.y,ob.m)>=prodBulanIndex(PROD_BACKFILL_START_Y,PROD_BACKFILL_START_M)){
+      ubRaw=prodBulanKey(ob.y,ob.m);
+    }
+  }
+  var upahBulan='';
+  if(ubRaw){
+    var logBulan=String(l.waktu||'').slice(0,7);
+    if(String(ubRaw)!==logBulan) upahBulan=' - upah bulan '+prodBulanLabel(ubRaw);
+  }
+  var backfill=(l&&l.backfill)?' - backfill':'';
+  return tgl+' - '+(l.nama||'Tanpa nama')+' - '+(+l.pcs||0)+' pcs - '+upah+upahBulan+backfill;
 }
 function prodFillKoreksiLogSelect(o, allMonths){
   var sel=document.getElementById('prod-koreksi-log-select');
@@ -25476,7 +25640,7 @@ function prodFillKoreksiLogSelect(o, allMonths){
   var sisa=Math.max(0,prodHitungPcsSablonOrder(o)-prodPcsTercatat(o));
   var opts=[];
   rows.forEach(function(x){
-    opts.push('<option value="'+x.index+'">'+escHtml(prodKoreksiLogLabel(x.log,!!allMonths))+'</option>');
+    opts.push('<option value="'+x.index+'">'+escHtml(prodKoreksiLogLabel(x.log,!!allMonths,o))+'</option>');
   });
   if(sisa>0 || !rows.length){
     opts.push('<option value="-1">+ Tambah catatan produksi baru'+(sisa>0?' ('+sisa+' pcs sisa)':'')+'</option>');
@@ -25544,6 +25708,7 @@ function prodOpenLog(orderId,koreksi,backfill){
     if(!prodIsOwner()){ showNotif('Akses Ditolak','Lengkapi upah garapan lama hanya untuk owner.'); return; }
     if(o.status!=='Selesai' && o.status!=='Diambil'){ showNotif('Bukan Order Selesai','Hanya untuk order Selesai/Diambil.'); return; }
     if(prodHitungPcsSablonOrder(o)<=0){ showNotif('Tidak Ada Sablon','Order ini tidak punya item sablon/DTF.'); return; }
+    if(!prodBackfillBulanCocok(o)){ showNotif('Di Luar Periode Backfill','Lengkapi upah lama hanya untuk order sejak '+prodBackfillStartLabel()+' sampai bulan lalu.'); return; }
   } else if(isKoreksi){
     if(!prodIsOwner()){ showNotif('Akses Ditolak','Koreksi produksi hanya untuk owner.'); return; }
     if(o.status!=='Selesai' && o.status!=='Diambil'){ showNotif('Bukan Order Selesai','Koreksi hanya untuk order Selesai/Diambil.'); return; }
@@ -25561,7 +25726,7 @@ function prodOpenLog(orderId,koreksi,backfill){
   if(kg) kg.style.display=isKoreksi?'block':'none';
   var info=document.getElementById('prod-koreksi-info');
   if(info) info.innerHTML=isBackfill
-    ? 'Khusus <b>owner</b> untuk order lama yang upahnya kosong. Bisa lintas bulan. Perubahan dicatat di audit.'
+    ? 'Khusus <b>owner</b> untuk order lama yang upahnya kosong. Hanya order sejak <b>'+escHtml(prodBackfillStartLabel())+'</b> sampai bulan lalu; upah masuk ke rekap bulan order. Perubahan dicatat di audit.'
     : 'Koreksi hanya untuk <b>order bulan ini</b> dan khusus <b>owner</b>. Perubahan dicatat di audit.';
   var logLabel=document.getElementById('prod-koreksi-log-label');
   if(logLabel) logLabel.textContent=isBackfill?'Pilih Catatan Produksi (semua bulan)':'Catatan Produksi yang Dikoreksi';
@@ -25643,6 +25808,10 @@ function prodSimpanLog(){
       showNotif('Tidak Ada Sablon','Order ini tidak punya item sablon/DTF.');
       return;
     }
+    if(isBackfill && !prodBackfillBulanCocok(o)){
+      showNotif('Backfill Ditolak','Lengkapi upah lama hanya untuk order sejak '+prodBackfillStartLabel()+' sampai bulan lalu.');
+      return;
+    }
   }
   if(!o.produksiLog) o.produksiLog=[];
   const pcsSablon=prodHitungPcsSablonOrder(o);
@@ -25684,11 +25853,15 @@ function prodSimpanLog(){
     showNotif('Upah Belum Diisi','Aktifkan hitung upah dan pilih tarif untuk menyimpan '+(isBackfill?'upah lama.':'koreksi.'));
     return;
   }
-  const entry={nama:namaGabung, workers:names, workerIds:workerIds, pcs:pcs, packing:packing, waktu:new Date().toISOString()};
+  const nowIso=new Date().toISOString();
+  const upahBulan=isBackfill?prodBackfillUpahBulan(o):'';
+  const entryWaktu=isBackfill?(prodBackfillWaktu(o)||nowIso):nowIso;
+  const entry={nama:namaGabung, workers:names, workerIds:workerIds, pcs:pcs, packing:packing, waktu:entryWaktu};
   if(upah) entry.upah=upah;
+  if(isBackfill && upahBulan) entry.upahBulan=upahBulan;
+  if(isBackfill) entry.backfillWaktu=nowIso;
   if(isKoreksi){
     const aktor=prodAktorNama();
-    const nowIso=new Date().toISOString();
     entry.koreksi=true; entry.koreksiAlasan=alasan; entry.koreksiOleh=aktor; entry.koreksiWaktu=nowIso;
     if(isBackfill) entry.backfill=true;
     var target=prodKoreksiLogIndex>=0?o.produksiLog[prodKoreksiLogIndex]:null;
@@ -25704,11 +25877,15 @@ function prodSimpanLog(){
       target.koreksiAlasan=alasan;
       target.koreksiOleh=aktor;
       target.koreksiWaktu=nowIso;
-      if(isBackfill) target.backfill=true;
-      auditLog(aksi,{orderId:o.id,noOrder:o.noOrder,logIndex:prodKoreksiLogIndex,pcs:pcs,upah:upah.total,alasan:alasan,backfill:isBackfill});
+      if(isBackfill){
+        target.backfill=true;
+        target.backfillWaktu=nowIso;
+        if(upahBulan) target.upahBulan=upahBulan;
+      }
+      auditLog(aksi,{orderId:o.id,noOrder:o.noOrder,logIndex:prodKoreksiLogIndex,pcs:pcs,upah:upah.total,alasan:alasan,backfill:isBackfill,upahBulan:upahBulan||undefined});
     } else {
       o.produksiLog.push(entry);
-      auditLog(aksi+'_baru',{orderId:o.id,noOrder:o.noOrder,pcs:pcs,upah:upah.total,alasan:alasan,backfill:isBackfill});
+      auditLog(aksi+'_baru',{orderId:o.id,noOrder:o.noOrder,pcs:pcs,upah:upah.total,alasan:alasan,backfill:isBackfill,upahBulan:upahBulan||undefined});
     }
   } else {
     o.produksiLog.push(entry);
@@ -25724,6 +25901,7 @@ function prodSimpanLog(){
   if(typeof renderBackfillGarapan==='function') renderBackfillGarapan();
   var notifMsg=namaGabung+' - '+pcs+' pcs'+(packing?' - sudah packing':'');
   if(upah && !isEmp) notifMsg+=' - upah '+fmt(upah.total);
+  if(isBackfill && upahBulan) notifMsg+=' - masuk rekap '+prodBulanLabel(upahBulan);
   showNotif(isBackfill?'Upah Garapan Lama Disimpan':(isKoreksi?'Koreksi Produksi Disimpan':'Produksi Dicatat'), notifMsg);
 }
 function prodTandaiSelesai(orderId){
