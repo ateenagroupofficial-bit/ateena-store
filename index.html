@@ -6461,23 +6461,39 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
 
 <!-- KASIR & PENGELUARAN HARIAN -->
 <div id="page-kasir" class="page">
-  <div class="topbar kasir-topbar">
+  <div class="topbar kasir-topbar jrn-topbar-v3">
     <div class="kasir-hero-copy">
-      <div class="stok-eyebrow">Pembukuan</div>
+      <div class="jrn-eyebrow"><span class="jrn-eyebrow-dot"></span>Pembukuan</div>
       <div class="page-title">Jurnal Umum</div>
-      <div class="page-sub">Catatan Debit &amp; Kredit — Kasir &amp; Pengeluaran dalam format buku besar</div>
+      <div class="page-sub">Arus kas, transaksi, dan kategori dalam satu tampilan.</div>
     </div>
-    <div class="topbar-right kasir-topbar-actions">
-      <button class="btn kasir-top-btn kasir-top-btn-in" onclick="kasirOpenTambah('pemasukan')">Pemasukan</button>
-      <button class="btn kasir-top-btn kasir-top-btn-out" onclick="kasirOpenTambah('pengeluaran')">Pengeluaran</button>
-      <button class="btn kasir-top-btn kasir-top-btn-transfer" onclick="kasirOpenTransfer()">Transfer</button>
-      <button class="btn kasir-top-btn kasir-top-btn-cocok" onclick="kasirOpenCocokkan()">Cocokkan</button>
+    <div class="topbar-right kasir-topbar-actions jrn-actions">
+      <button class="btn kasir-top-btn kasir-top-btn-in" onclick="kasirOpenTambah('pemasukan')"><svg class="jrn-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-trend-up"></use></svg><span>Pemasukan</span></button>
+      <button class="btn kasir-top-btn kasir-top-btn-out" onclick="kasirOpenTambah('pengeluaran')"><svg class="jrn-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-trend-down"></use></svg><span>Pengeluaran</span></button>
+      <button class="btn kasir-top-btn kasir-top-btn-transfer" onclick="kasirOpenTransfer()"><svg class="jrn-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-refresh"></use></svg><span>Transfer</span></button>
+      <button class="btn kasir-top-btn kasir-top-btn-cocok" onclick="kasirOpenCocokkan()"><svg class="jrn-btn-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-scale"></use></svg><span>Cocokkan</span></button>
     </div>
   </div>
 
-  <!-- RINGKASAN KAS: saldo utama dominan + arus kas ringkas -->
-  <div class="kasir-summary-grid">
-    <section class="kasir-balance-card" onclick="kasirSetListFilterAkun('semua')" aria-label="Ringkasan saldo utama">
+  <!-- RINGKASAN JURNAL: panel horizontal -->
+  <div class="jrn-deck-shell">
+    <div class="jrn-deck-bar">
+      <div class="jrn-deck-copy">
+        <span class="jrn-deck-kicker">Ringkasan</span>
+        <span class="jrn-deck-caption">Geser untuk melihat panel lain</span>
+      </div>
+      <div class="jrn-deck-control">
+        <span class="jrn-deck-index" id="jrn-deck-index" aria-live="polite">1 / 4</span>
+        <button class="jrn-deck-nav" id="jrn-deck-prev" type="button" onclick="jrnDeckScroll(-1)" aria-label="Panel sebelumnya" aria-controls="jrn-deck" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="jrn-deck-nav" id="jrn-deck-next" type="button" onclick="jrnDeckScroll(1)" aria-label="Panel berikutnya" aria-controls="jrn-deck">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="jrn-deck" id="jrn-deck" tabindex="0" aria-label="Ringkasan jurnal, geser ke samping">
+    <section class="kasir-balance-card jrn-deck-card jrn-card-balance" onclick="kasirSetListFilterAkun('semua')" aria-label="Ringkasan saldo utama">
       <div class="kbc-top">
         <div class="kbc-eyebrow"><span class="kbc-eyebrow-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wallet"></use></svg></span>Posisi Kas Saat Ini</div>
         <span class="kbc-live"><span class="kbc-live-dot"></span>Realtime</span>
@@ -6486,12 +6502,12 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
       <div class="kbc-value" id="kasir-total-saldo">Rp 0</div>
       <div class="kbc-sub">Kas Toko + Rekening Modal</div>
       <div class="kbc-accounts">
-        <button type="button" class="kbc-account kas" onclick="event.stopPropagation();kasirSetListFilterAkun('kas_toko')">
+        <button type="button" class="kbc-account kas" data-akun="kas_toko" aria-pressed="false" onclick="event.stopPropagation();kasirSetListFilterAkun('kas_toko')">
           <span class="kbc-acc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-store"></use></svg></span>
           <span class="kbc-acc-body"><span class="kbc-acc-label">Kas Toko</span><span class="kbc-acc-value" id="kasir-saldo-kas">Rp 0</span></span>
           <svg class="kbc-acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
         </button>
-        <button type="button" class="kbc-account rekening" onclick="event.stopPropagation();kasirSetListFilterAkun('rekening_modal')">
+        <button type="button" class="kbc-account rekening" data-akun="rekening_modal" aria-pressed="false" onclick="event.stopPropagation();kasirSetListFilterAkun('rekening_modal')">
           <span class="kbc-acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9h19"/><path d="M16 14h2"/></svg></span>
           <span class="kbc-acc-body"><span class="kbc-acc-label">Rekening Modal</span><span class="kbc-acc-value" id="kasir-saldo-rekening">Rp 0</span></span>
           <svg class="kbc-acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -6499,8 +6515,7 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
       </div>
       <div class="kbc-foot"><span class="kbc-foot-dot"></span>Saldo awal + seluruh transaksi</div>
     </section>
-
-    <section class="kasir-cashflow-card" aria-label="Arus kas bersih bulan ini">
+    <section class="kasir-cashflow-card jrn-deck-card jrn-card-cashflow" aria-label="Arus kas bersih bulan ini">
       <div class="kcf-head">
         <div><div class="kcf-eyebrow">Arus Kas</div><div class="kcf-title">Bersih Bulan Ini</div></div>
         <div class="kasir-month-nav-compact">
@@ -6520,56 +6535,96 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
       </div>
       <div class="kcf-note">Selisih pemasukan - pengeluaran bulan ini. Bukan saldo akhir.</div>
     </section>
-  </div>
-
-  <div class="kasir-grid" id="kasir-main-grid">
-    <!-- KOLOM UTAMA: Grafik Harian + Riwayat Transaksi -->
-    <div class="kasir-col-main">
-      <div class="card kasir-daily-card" style="margin-bottom:16px">
-        <div class="kasir-daily-head">
-          <div class="kasir-daily-head-main">
-            <div class="kasir-daily-ico">📈</div>
+      <section class="jrn-card jrn-chart-card jrn-deck-card jrn-card-chart" aria-labelledby="jrn-chart-title">
+        <div class="jrn-card-head">
+          <div class="jrn-card-head-main">
+            <span class="jrn-card-ico chart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg></span>
             <div>
-              <div class="kasir-daily-title">Grafik Harian</div>
-              <div class="kasir-daily-sub">Arus kas masuk &amp; keluar per hari</div>
+              <h2 class="jrn-card-title" id="jrn-chart-title">Grafik Harian</h2>
+              <p class="jrn-card-sub">Masuk vs keluar per hari</p>
             </div>
           </div>
-          <div class="kasir-daily-period" id="kasir-daily-period">—</div>
+          <div class="jrn-chart-period" id="kasir-daily-period">—</div>
         </div>
-        <div class="kasir-daily-stats">
-          <div class="kds-item masuk"><span class="kds-top"><i class="kds-dot"></i>Masuk</span><b class="kds-val" id="kasir-daily-masuk">Rp 0</b></div>
-          <div class="kds-item keluar"><span class="kds-top"><i class="kds-dot"></i>Keluar</span><b class="kds-val" id="kasir-daily-keluar">Rp 0</b></div>
-          <div class="kds-item net"><span class="kds-top"><i class="kds-dot"></i>Selisih</span><b class="kds-val" id="kasir-daily-net">Rp 0</b></div>
+        <div class="jrn-chart-kpis">
+          <div class="jrn-kpi in"><span class="jrn-kpi-lbl"><i></i>Masuk</span><b class="jrn-kpi-val" id="kasir-daily-masuk">Rp 0</b></div>
+          <div class="jrn-kpi out"><span class="jrn-kpi-lbl"><i></i>Keluar</span><b class="jrn-kpi-val" id="kasir-daily-keluar">Rp 0</b></div>
+          <div class="jrn-kpi net"><span class="jrn-kpi-lbl"><i></i>Selisih</span><b class="jrn-kpi-val" id="kasir-daily-net">Rp 0</b></div>
         </div>
-        <div class="kasir-daily-chart-wrap">
+        <div class="jrn-chart-wrap">
           <canvas id="chart-kasir-daily"></canvas>
-          <div class="kasir-daily-empty" id="kasir-daily-empty" style="display:none">Belum ada arus kas bulan ini</div>
+          <div class="jrn-chart-empty" id="kasir-daily-empty" style="display:none">
+            <svg class="jrn-empty-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg>
+            <span>Belum ada arus kas bulan ini</span>
+          </div>
         </div>
-        <div class="kasir-daily-foot">
-          <span class="kdf-item"><i class="kdf-dot masuk"></i>Puncak masuk <b id="kasir-daily-peak-in">—</b></span>
-          <span class="kdf-item"><i class="kdf-dot keluar"></i>Puncak keluar <b id="kasir-daily-peak-out">—</b></span>
+        <div class="jrn-chart-foot">
+          <span class="jrn-foot-item"><i class="dot in"></i>Puncak masuk <b id="kasir-daily-peak-in">—</b></span>
+          <span class="jrn-foot-item"><i class="dot out"></i>Puncak keluar <b id="kasir-daily-peak-out">—</b></span>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title"><span class="ct-dot" style="background:#2563eb"></span>Jurnal Umum <span class="kasir-scope-badge" id="kasir-list-scope"></span></div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="nbadge" id="kasir-list-count">0</span>
-            <button class="fin-icon-btn" onclick="exportBukuKasExcel()" title="Export Excel sesuai filter" aria-label="Export Excel sesuai filter" style="width:30px;height:30px;font-size:13px;border-radius:9px">📊</button>
+      </section>
+      <section class="jrn-card jrn-cat-card jrn-deck-card jrn-card-cat" id="kasir-kat-chart-card" aria-labelledby="jrn-cat-title">
+        <div class="jrn-card-head">
+          <div class="jrn-card-head-main">
+            <span class="jrn-card-ico cat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg></span>
+            <div>
+              <h2 class="jrn-card-title" id="jrn-cat-title">Analisis Kategori</h2>
+              <p class="jrn-card-sub">Komposisi arus kas bulan ini</p>
+            </div>
+          </div>
+          <span class="jrn-cat-total-badge" id="kasir-kat-total-badge">Rp 0</span>
+        </div>
+        <div class="jrn-kat-tabs" role="tablist" aria-label="Jenis analisis kategori">
+          <button class="jrn-kat-tab active" id="kat-chart-tab-keluar" type="button" role="tab" aria-selected="true" onclick="setKatChartTab('pengeluaran')"><span class="jrn-tab-dot out"></span>Pengeluaran</button>
+          <button class="jrn-kat-tab" id="kat-chart-tab-masuk" type="button" role="tab" aria-selected="false" onclick="setKatChartTab('pemasukan')"><span class="jrn-tab-dot in"></span>Pemasukan</button>
+        </div>
+        <div class="jrn-kat-donut-row" id="kasir-kat-donut-row">
+          <div class="jrn-kat-donut-wrap">
+            <canvas id="chart-kasir-kat-donut"></canvas>
+            <div id="kasir-kat-donut-center" class="jrn-kat-donut-center">
+              <div class="jrn-kat-donut-lbl">Total</div>
+              <div id="kasir-kat-donut-total" class="jrn-kat-donut-total"></div>
+            </div>
+          </div>
+          <div id="kasir-kat-legend" class="jrn-kat-legend"></div>
+        </div>
+        <div class="jrn-kat-divider" id="kasir-kat-divider"><span>Rincian</span></div>
+        <div id="kasir-kat-bars" class="jrn-kat-bars"></div>
+        <div id="kasir-kat-empty" class="jrn-kat-empty" style="display:none">
+          <svg class="jrn-empty-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg>
+          <span>Belum ada data bulan ini</span>
+        </div>
+      </section>
+    </div>
+  </div>
+      <section class="jrn-card jrn-ledger-card jrn-ledger-full" aria-labelledby="jrn-ledger-title">
+        <div class="jrn-card-head jrn-ledger-head">
+          <div class="jrn-card-head-main">
+            <span class="jrn-card-ico ledger"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-book"></use></svg></span>
+            <div>
+              <h2 class="jrn-card-title" id="jrn-ledger-title">Riwayat Jurnal <span class="jrn-scope-badge" id="kasir-list-scope"></span></h2>
+              <p class="jrn-card-sub">Catatan debit, kredit, dan saldo berjalan</p>
+            </div>
+          </div>
+          <div class="jrn-ledger-actions">
+            <span class="jrn-count-badge" id="kasir-list-count">0</span>
+            <button class="jrn-icon-btn" onclick="exportBukuKasExcel()" title="Export Excel sesuai filter" aria-label="Export Excel sesuai filter">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-download"></use></svg>
+            </button>
           </div>
         </div>
 
         <!-- Pencarian & filter -->
-        <div class="kasir-search-bar">
-          <div class="kasir-search-wrap" id="kasir-search-wrap">
-            <span class="kasir-search-ico">🔎</span>
-            <input id="kasir-search" type="text" inputmode="search" placeholder="Cari tanggal, nominal, ket..." oninput="kasirOnSearchInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();kasirApplyFilter();}" autocomplete="off" aria-label="Cari transaksi">
-            <button class="kasir-search-clear" type="button" onclick="kasirClearSearch()" title="Hapus pencarian" aria-label="Hapus pencarian">✕</button>
+        <div class="jrn-search-row">
+          <div class="jrn-search" id="kasir-search-wrap">
+            <svg class="jrn-search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="kasir-search" type="text" inputmode="search" placeholder="Cari transaksi..." oninput="kasirOnSearchInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();kasirApplyFilter();}" autocomplete="off" aria-label="Cari transaksi">
+            <button class="jrn-search-clear" type="button" data-no-a11y onclick="kasirClearSearch()" title="Hapus pencarian" aria-label="Hapus pencarian"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
-          <button class="kasir-filter-toggle" id="kasir-filter-toggle" type="button" onclick="kasirToggleFilterPanel()" aria-label="Buka filter jurnal" aria-expanded="false" aria-controls="kasir-filter-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16l-6.2 7.4V19l-3.6 2v-8.6L4 5z"/></svg>
-            <span class="kasir-filter-badge" id="kasir-filter-badge">0</span>
+          <button class="jrn-filter-btn" id="kasir-filter-toggle" type="button" onclick="kasirToggleFilterPanel()" aria-label="Buka filter jurnal" aria-expanded="false" aria-controls="kasir-filter-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-filter"></use></svg>
+            <span class="jrn-filter-label">Filter</span>
+            <span class="jrn-filter-badge" id="kasir-filter-badge">0</span>
           </button>
         </div>
 
@@ -6579,7 +6634,7 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
               <strong>Filter Jurnal</strong>
               <span>Atur rentang, nominal, dan kategori</span>
             </div>
-            <button class="kasir-filter-pop-close" type="button" onclick="kasirToggleFilterPanel()" aria-label="Tutup filter">✕</button>
+            <button class="kasir-filter-pop-close" type="button" onclick="kasirToggleFilterPanel()" aria-label="Tutup filter"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
 
           <div class="kasir-filter-field kasir-filter-date-field">
@@ -6588,9 +6643,9 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
             <input type="hidden" id="kasir-filter-sampai" aria-label="Filter sampai tanggal">
             <div class="kasir-cal" id="kasir-cal" aria-label="Pilih rentang tanggal">
               <div class="kasir-cal-head">
-                <button class="kasir-cal-nav" type="button" data-no-a11y onclick="kasirCalShiftMonth(-1)" aria-label="Bulan sebelumnya">‹</button>
+                <button class="kasir-cal-nav" type="button" data-no-a11y onclick="kasirCalShiftMonth(-1)" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
                 <div class="kasir-cal-month" id="kasir-cal-month"></div>
-                <button class="kasir-cal-nav" type="button" data-no-a11y onclick="kasirCalShiftMonth(1)" aria-label="Bulan berikutnya">›</button>
+                <button class="kasir-cal-nav" type="button" data-no-a11y onclick="kasirCalShiftMonth(1)" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
               </div>
               <div class="kasir-cal-dow" aria-hidden="true">
                 <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
@@ -6648,7 +6703,7 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
               <input type="checkbox" id="kasir-filter-all" checked onchange="kasirApplyFilter()">
               <span>Semua bulan</span>
             </label>
-            <button class="kasir-filter-reset" type="button" onclick="kasirResetFilter()" title="Reset pencarian & filter">↺ Reset</button>
+            <button class="kasir-filter-reset" type="button" onclick="kasirResetFilter()" title="Reset pencarian & filter"><svg class="jrn-inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-refresh"></use></svg> Reset</button>
           </div>
           <div class="kasir-filter-chips-row">
             <div class="kasir-filter-chips">
@@ -6664,52 +6719,26 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
           </div>
         </div>
 
-        <div class="kasir-filter-summary" id="kasir-filter-summary" aria-live="polite"></div>
-        <div id="kasir-jurnal-akun-label" style="font-size:11px;color:var(--mt);margin-bottom:4px"></div>
-        <div style="font-size:10px;color:var(--mt);margin-bottom:8px">💵 Semua nominal dalam Rupiah (Rp)</div>
-        <div class="tbl-wrap jrn-tbl-wrap" style="max-height:520px;overflow-y:auto;overflow-x:auto">
+        <div class="jrn-summary" id="kasir-filter-summary" aria-live="polite"></div>
+        <div class="jrn-ledger-meta">
+          <div id="kasir-jurnal-akun-label" class="jrn-account-label"></div>
+          <div class="jrn-currency-note"><span class="jrn-currency-mark">Rp</span> Semua nominal dalam Rupiah</div>
+        </div>
+        <div class="jrn-tbl-wrap">
           <table id="tbl-jurnal">
             <thead><tr>
-              <th class="jrn-c-tgl">Tgl</th>
+              <th class="jrn-c-tgl">Tanggal</th>
               <th class="jrn-c-nama">Keterangan</th>
+              <th class="jrn-c-num jrn-c-nominal">Nominal</th>
               <th class="jrn-c-num jrn-c-debit">Debit</th>
               <th class="jrn-c-num jrn-c-kredit">Kredit</th>
               <th class="jrn-c-num jrn-c-saldo" title="Saldo berjalan setelah transaksi ini, dihitung dari seluruh transaksi">Saldo</th>
-              <th class="jrn-c-aksi"></th>
+              <th class="jrn-c-aksi"><span class="jrn-sr-only">Aksi</span></th>
             </tr></thead>
             <tbody id="kasir-list"></tbody>
           </table>
         </div>
-      </div>
-    </div>
-
-    <!-- KOLOM SAMPING: Analisis Per Kategori (sticky, tetap terlihat saat scroll) -->
-    <div class="kasir-col-side">
-      <div class="card" style="margin-bottom:0" id="kasir-kat-chart-card">
-        <div class="card-header">
-          <div class="card-title"><span class="ct-dot" style="background:#2f5be0"></span>Analisis Kategori</div>
-        </div>
-        <div style="display:flex;gap:6px;margin-bottom:12px">
-          <button class="btn btn-sm btn-ghost" id="kat-chart-tab-keluar" onclick="setKatChartTab('pengeluaran')" style="font-size:11px;padding:4px 10px;background:var(--r2);color:var(--r);border-color:var(--r);flex:1;justify-content:center">💸 Pengeluaran</button>
-          <button class="btn btn-sm btn-ghost" id="kat-chart-tab-masuk" onclick="setKatChartTab('pemasukan')" style="font-size:11px;padding:4px 10px;flex:1;justify-content:center">💰 Pemasukan</button>
-        </div>
-        <!-- Donut + Legend -->
-        <div style="display:flex;align-items:center;gap:16px;padding:4px 0 8px">
-          <div style="position:relative;width:120px;height:120px;flex-shrink:0">
-            <canvas id="chart-kasir-kat-donut"></canvas>
-            <div id="kasir-kat-donut-center" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center">
-              <div style="font-size:10px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.04em">Total</div>
-              <div id="kasir-kat-donut-total" style="font-size:12px;font-weight:900;color:var(--tx);line-height:1.2"></div>
-            </div>
-          </div>
-          <div id="kasir-kat-legend" style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0"></div>
-        </div>
-        <!-- Bar horizontal per kategori -->
-        <div id="kasir-kat-bars" style="margin-top:4px;display:flex;flex-direction:column;gap:7px;padding-bottom:4px"></div>
-        <div id="kasir-kat-empty" style="display:none;text-align:center;padding:24px;font-size:13px;color:var(--mt);opacity:.7">Belum ada data bulan ini</div>
-      </div>
-    </div>
-  </div>
+      </section>
 
   <!-- Modal Tambah Transaksi — Professional UI -->
 </div>
@@ -20590,14 +20619,8 @@ function setKatChartTab(tipe){
   kasirKatChartTab = tipe;
   var btnK=document.getElementById('kat-chart-tab-keluar');
   var btnM=document.getElementById('kat-chart-tab-masuk');
-  var base='font-size:11px;padding:4px 10px;flex:1;justify-content:center';
-  if(tipe==='pengeluaran'){
-    if(btnK){ btnK.style.cssText=base+';background:var(--r2);color:var(--r);border-color:var(--r)'; }
-    if(btnM){ btnM.style.cssText=base; }
-  } else {
-    if(btnM){ btnM.style.cssText=base+';background:var(--g2);color:var(--g);border-color:var(--g)'; }
-    if(btnK){ btnK.style.cssText=base; }
-  }
+  if(btnK){ btnK.classList.toggle('active',tipe==='pengeluaran'); btnK.setAttribute('aria-selected',tipe==='pengeluaran'?'true':'false'); }
+  if(btnM){ btnM.classList.toggle('active',tipe==='pemasukan'); btnM.setAttribute('aria-selected',tipe==='pemasukan'?'true':'false'); }
   renderKasirKategoriChart();
 }
 
@@ -20607,6 +20630,9 @@ function renderKasirKategoriChart(){
   var barsEl=document.getElementById('kasir-kat-bars');
   var emptyEl=document.getElementById('kasir-kat-empty');
   var totalEl=document.getElementById('kasir-kat-donut-total');
+  var totalBadge=document.getElementById('kasir-kat-total-badge');
+  var donutRow=document.getElementById('kasir-kat-donut-row');
+  var divider=document.getElementById('kasir-kat-divider');
   if(!canvas||!legendEl||!barsEl) return;
 
   // Filter data bulan ini, tipe aktif
@@ -20626,21 +20652,29 @@ function renderKasirKategoriChart(){
 
   // Empty state
   if(!entries.length){
-    if(emptyEl) emptyEl.style.display='block';
+    if(emptyEl) emptyEl.style.display='flex';
+    if(donutRow) donutRow.style.display='none';
+    if(divider) divider.style.display='none';
     legendEl.innerHTML='';
     barsEl.innerHTML='';
-    if(totalEl) totalEl.textContent='Rp0';
+    if(totalEl) totalEl.textContent='Rp 0';
+    if(totalBadge) totalBadge.textContent='Rp 0';
     if(kasirKatChartObj){ kasirKatChartObj.destroy(); kasirKatChartObj=null; }
     return;
   }
   if(emptyEl) emptyEl.style.display='none';
-  if(totalEl) totalEl.textContent=total>=1000000?'Rp'+(total/1000000).toFixed(1)+'jt':'Rp'+(total/1000).toFixed(0)+'rb';
+  if(donutRow) donutRow.style.display='flex';
+  if(divider) divider.style.display='flex';
+  var totalCompact=total>=1000000?('Rp '+(total/1000000).toFixed(1).replace('.',',')+' jt'):(total>=1000?('Rp '+(total/1000).toFixed(0)+' rb'):('Rp '+total));
+  if(totalEl) totalEl.textContent=totalCompact;
+  if(totalBadge) totalBadge.textContent=fmt(total);
 
-  // Palet warna
-  var PALETTE_KELUAR=['#dc2626','#ea580c','#d97706','#ca8a04','#65a30d','#0891b2','#2f5be0','#db2777','#475569','#64748b','#374151'];
-  var PALETTE_MASUK=['#059669','#0891b2','#2f5be0','#2563eb','#d97706','#db2777','#65a30d','#0e7490','#2f5be0','#be185d','#374151'];
+  // Palet warna modern
+  var PALETTE_KELUAR=['#b91c1c','#c2410c','#b45309','#a16207','#4d7c0f','#0f766e','#0369a1','#1d4ed8','#6d28d9','#64748b','#475569'];
+  var PALETTE_MASUK=['#047857','#0f766e','#0e7490','#0369a1','#1d4ed8','#4f46e5','#7e22ce','#a16207','#4d7c0f','#64748b','#475569'];
   var palette=kasirKatChartTab==='pengeluaran'?PALETTE_KELUAR:PALETTE_MASUK;
   var colors=entries.map(function(_,i){return palette[i%palette.length];});
+  var dark=document.body.classList.contains('dark');
 
   // Donut chart
   if(kasirKatChartObj) kasirKatChartObj.destroy();
@@ -20648,47 +20682,78 @@ function renderKasirKategoriChart(){
     type:'doughnut',
     data:{
       labels:entries.map(function(e){return e[0];}),
-      datasets:[{data:entries.map(function(e){return e[1];}),backgroundColor:colors,borderWidth:2,borderColor:'var(--sf)',hoverOffset:6}]
+      datasets:[{
+        data:entries.map(function(e){return e[1];}),
+        backgroundColor:colors,
+        borderWidth:0,
+        borderRadius:5,
+        spacing:2,
+        hoverOffset:5
+      }]
     },
     options:{
-      responsive:true,maintainAspectRatio:false,cutout:'68%',
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var v=ctx.raw;var pct=total>0?Math.round(v/total*100):0;return ' '+fmt(v)+' ('+pct+'%)';}}}},
-      animation:{animateRotate:true,duration:600}
+      responsive:true,
+      maintainAspectRatio:false,
+      cutout:'74%',
+      layout:{padding:2},
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:dark?'rgba(15,14,26,.97)':'rgba(15,23,42,.97)',
+          titleColor:'#ffffff',
+          bodyColor:'#e6edf8',
+          borderColor:dark?'rgba(122,162,255,.32)':'rgba(59,108,246,.24)',
+          borderWidth:1,
+          padding:11,
+          cornerRadius:11,
+          displayColors:true,
+          usePointStyle:true,
+          boxWidth:7,
+          boxHeight:7,
+          boxPadding:4,
+          titleFont:{size:10,weight:'800'},
+          bodyFont:{size:10,weight:'600'},
+          callbacks:{
+            label:function(ctx){
+              var v=ctx.raw;
+              var pct=total>0?Math.round(v/total*100):0;
+              return ' '+ctx.label+': '+fmt(v)+' ('+pct+'%)';
+            }
+          }
+        }
+      },
+      animation:{animateRotate:true,animateScale:true,duration:850,easing:'easeOutQuart'}
     }
   });
 
-  // Legend — bisa diklik utk lihat rincian transaksi kategori itu (sama spt di Laba Rugi)
+  // Legend — klik untuk rincian transaksi kategori
   legendEl.innerHTML=entries.slice(0,6).map(function(e,i){
     var pct=total>0?Math.round(e[1]/total*100):0;
-    var katSafe=e[0].replace(/'/g,"\\'");
-    return '<div style="display:flex;align-items:center;gap:6px;font-size:11px;min-width:0;cursor:pointer" onclick="kasirOpenKategori(\''+katSafe+'\')">'
-      +'<span style="width:10px;height:10px;border-radius:3px;background:'+colors[i]+';flex-shrink:0;display:inline-block"></span>'
-      +'<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);font-weight:700">'+e[0]+'</span>'
-      +'<span style="color:var(--mt);flex-shrink:0">'+pct+'%</span>'
-      +'</div>';
+    var arg=encodeURIComponent(e[0]).replace(/'/g,'%27');
+    return '<button type="button" class="jrn-kat-legend-item" onclick="kasirOpenKategori(decodeURIComponent(&#39;'+arg+'&#39;))">'
+      +'<span class="jrn-kat-swatch" style="background:'+colors[i]+'"></span>'
+      +'<span class="jrn-kat-name">'+escHtml(e[0])+'</span>'
+      +'<span class="jrn-kat-pct">'+pct+'%</span>'
+      +'</button>';
   }).join('');
-  if(entries.length>6) legendEl.innerHTML+='<div style="font-size:10px;color:var(--mt);margin-top:2px">+'+( entries.length-6)+' lainnya</div>';
+  if(entries.length>6) legendEl.innerHTML+='<div class="jrn-kat-more">+'+(entries.length-6)+' kategori lainnya</div>';
 
-  // Bar horizontal — juga bisa diklik utk rincian
+  // Bar horizontal — klik untuk rincian
   var maxVal=entries[0][1];
   barsEl.innerHTML=entries.map(function(e,i){
     var pct=maxVal>0?Math.round(e[1]/maxVal*100):0;
     var totalPct=total>0?Math.round(e[1]/total*100):0;
-    var isTop=i===0;
-    var katSafe=e[0].replace(/'/g,"\\'");
-    return '<div style="cursor:pointer" onclick="kasirOpenKategori(\''+katSafe+'\')">'
-      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">'
-        +'<span style="font-size:11px;font-weight:'+(isTop?'800':'600')+';color:'+(isTop?colors[i]:'var(--tx)')+';display:flex;align-items:center;gap:5px">'
-          +(isTop?'🔥 ':'')+e[0]
+    var arg=encodeURIComponent(e[0]).replace(/'/g,'%27');
+    return '<button type="button" class="jrn-kat-row'+(i===0?' is-top':'')+'" onclick="kasirOpenKategori(decodeURIComponent(&#39;'+arg+'&#39;))">'
+      +'<span class="jrn-kat-rank">'+(i+1)+'</span>'
+      +'<span class="jrn-kat-row-main">'
+        +'<span class="jrn-kat-row-top">'
+          +'<span class="jrn-kat-row-name">'+escHtml(e[0])+'</span>'
+          +'<span class="jrn-kat-row-val">'+fmt(e[1])+' <em>'+totalPct+'%</em></span>'
         +'</span>'
-        +'<span style="font-size:11px;font-weight:800;color:'+colors[i]+'">'+fmt(e[1])
-          +' <span style="font-size:10px;font-weight:600;color:var(--mt)">('+totalPct+'%)</span>'
-        +'</span>'
-      +'</div>'
-      +'<div style="height:7px;background:var(--bd);border-radius:4px;overflow:hidden">'
-        +'<div style="height:100%;width:'+pct+'%;background:'+colors[i]+';border-radius:4px;transition:width .5s ease"></div>'
-      +'</div>'
-    +'</div>';
+        +'<span class="jrn-kat-track"><span class="jrn-kat-fill" style="width:'+pct+'%;background:'+colors[i]+'"></span></span>'
+      +'</span>'
+      +'</button>';
   }).join('');
 }
 
@@ -20715,7 +20780,7 @@ function kasirOpenKategori(kategori){
 
   if(bodyEl){
     if(!filtered.length){
-      bodyEl.innerHTML='<div class="empty"><div class="ei">📋</div><p>Belum ada transaksi di kategori ini</p></div>';
+      bodyEl.innerHTML='<div class="empty"><div class="ei"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><use href="#ico-receipt"></use></svg></div><p>Belum ada transaksi di kategori ini</p></div>';
     } else {
       bodyEl.innerHTML='<div class="mini-stat-row"><div class="mini-stat"><div class="ml">Total '+kategori+'</div><div class="mv" style="color:'+(isMasuk?'var(--g)':'var(--r)')+'">'+fmt(total)+'</div></div></div>'
         +filtered.map(function(t){
@@ -20764,6 +20829,56 @@ function bersihkanKasirTutupBuku(){
   return false;
 }
 
+var jrnDeckState=null;
+function jrnDeckMetrics(){
+  var s=jrnDeckState;
+  if(!s||!s.deck||!s.cards.length) return null;
+  var cardW=s.cards[0].getBoundingClientRect().width;
+  var step=s.cards.length>1?(s.cards[1].offsetLeft-s.cards[0].offsetLeft):(cardW+16);
+  if(!step||step<1) step=cardW+16;
+  var max=Math.max(0,s.deck.scrollWidth-s.deck.clientWidth);
+  return {step:step,max:max};
+}
+function jrnDeckSync(){
+  var s=jrnDeckState;
+  if(!s||!s.deck) return;
+  var m=jrnDeckMetrics();
+  if(!m) return;
+  var idx=Math.min(s.cards.length,Math.max(1,Math.round(s.deck.scrollLeft/m.step)+1));
+  if(s.index) s.index.textContent=idx+' / '+s.cards.length;
+  if(s.prev) s.prev.disabled=s.deck.scrollLeft<=4;
+  if(s.next) s.next.disabled=s.deck.scrollLeft>=m.max-4;
+}
+function jrnDeckScroll(dir){
+  var s=jrnDeckState;
+  if(!s||!s.deck) return;
+  var m=jrnDeckMetrics();
+  if(!m) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  s.deck.scrollBy({left:dir*m.step,behavior:reduce?'auto':'smooth'});
+}
+function jrnDeckInit(){
+  var deck=document.getElementById('jrn-deck');
+  if(!deck) return;
+  if(jrnDeckState&&jrnDeckState.deck===deck){ jrnDeckSync(); return; }
+  var cards=Array.prototype.slice.call(deck.querySelectorAll('.jrn-deck-card'));
+  if(!cards.length) return;
+  jrnDeckState={
+    deck:deck,
+    cards:cards,
+    prev:document.getElementById('jrn-deck-prev'),
+    next:document.getElementById('jrn-deck-next'),
+    index:document.getElementById('jrn-deck-index')
+  };
+  deck.addEventListener('scroll',jrnDeckSync,{passive:true});
+  deck.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();jrnDeckScroll(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();jrnDeckScroll(-1);}
+  });
+  window.addEventListener('resize',function(){requestAnimationFrame(jrnDeckSync);});
+  jrnDeckSync();
+}
+
 function renderKasir(){
   // loadKasir() tidak dipanggil di sini — data dikelola oleh Firebase listener
   if(finIsClosed() && !finCekTutupBulan(kasirViewYear,kasirViewMonth)){
@@ -20774,6 +20889,7 @@ function renderKasir(){
   renderKasirChart();
   renderKasirKategoriChart();
   updateKasirMonthLabel();
+  jrnDeckInit();
 }
 
 function updateKasirMonthLabel(){
@@ -20843,8 +20959,16 @@ function kasirSetListFilter(f){
   document.querySelectorAll('.kasir-filter-chip').forEach(function(c){c.classList.toggle('active',c.dataset.t===f);});
   renderKasirList();
 }
+function kasirSyncAkunAktif(){
+  document.querySelectorAll('.kbc-account[data-akun]').forEach(function(btn){
+    const aktif = kasirListFilterAkun === btn.dataset.akun;
+    btn.classList.toggle('is-active', aktif);
+    btn.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+  });
+}
 function kasirSetListFilterAkun(akun){
   kasirListFilterAkun = kasirListFilterAkun===akun ? 'semua' : akun;
+  kasirSyncAkunAktif();
   renderKasirList();
 }
 
@@ -21315,19 +21439,28 @@ function kasirHighlight(text,q){
 
 // Bangun teks "Keterangan" (kolom Nama) utk 1 baris jurnal
 function kasirBuildKet(t,akunFilter,q){
-  const akunLabel={'kas_toko':'💵 Kas Toko','rekening_modal':'🏦 Rekening Modal'};
-  let main, sub;
+  const akunLabel={'kas_toko':'Kas Toko','rekening_modal':'Rekening Modal'};
+  let main, sub, chip, chipCls;
   if(t.tipe==='transfer'){
     main=t.ket||'Transfer Antar Akun';
-    sub='🔁 '+(akunLabel[t.dariAkun]||t.dariAkun)+' → '+(akunLabel[t.keAkun]||t.keAkun);
+    sub=(akunLabel[t.dariAkun]||t.dariAkun||'-')+' → '+(akunLabel[t.keAkun]||t.keAkun||'-');
+    chip='Transfer'; chipCls='neutral';
   } else if(t.tipe==='koreksi'){
     main=t.ket||'Penyesuaian Saldo';
-    sub='Penyesuaian'+((akunFilter==='semua'&&t.akun)?' · '+akunLabel[t.akun]:'');
+    sub=(akunFilter==='semua'&&t.akun==='rekening_modal')?(akunLabel[t.akun]||t.akun):'';
+    chip='Penyesuaian'; chipCls='neutral';
   } else {
-    main=t.ket||t.kategori||'-';
-    sub=(akunFilter==='semua'&&t.akun)?(t.kategori?t.kategori+' · '+akunLabel[t.akun]:akunLabel[t.akun]):(t.kategori||'');
+    main=t.ket||'';
+    chip=t.kategori||'Lainnya';
+    chipCls=t.tipe==='pemasukan'?'in':(t.tipe==='pengeluaran'?'out':'neutral');
+    sub=(akunFilter==='semua'&&t.akun==='rekening_modal')?(akunLabel[t.akun]||t.akun):'';
+    if(main && main.trim().toLowerCase()===chip.trim().toLowerCase()) main='';
   }
-  return '<div class="jrn-ket-main">'+kasirHighlight(main,q)+'</div>'+(sub?'<div class="jrn-ket-sub">'+kasirHighlight(sub,q)+'</div>':'');
+  return '<div class="jrn-ket-line">'
+    +(chip?'<span class="jrn-ket-chip '+chipCls+'">'+kasirHighlight(chip,q)+'</span>':'')
+    +(main?'<span class="jrn-ket-main">'+kasirHighlight(main,q)+'</span>':'')
+    +(sub?'<span class="jrn-ket-sub">'+kasirHighlight(sub,q)+'</span>':'')
+  +'</div>';
 }
 
 function renderKasirList(){
@@ -21339,16 +21472,17 @@ function renderKasirList(){
   kasirUpdateFilterBadge();
   const f=kasirFilterTransactions();
   const akun=f.akun, filtered=f.list, global=f.global, state=f.state;
-  const akunLabelTxt={'semua':'Semua Akun (Kas Toko + Rekening)','kas_toko':'💵 Kas Toko saja','rekening_modal':'🏦 Rekening Modal saja'};
+  kasirSyncAkunAktif();
+  const akunLabelTxt={'semua':'Semua Akun (Kas Toko + Rekening)','kas_toko':'Kas Toko saja','rekening_modal':'Rekening Modal saja'};
   const lblEl=document.getElementById('kasir-jurnal-akun-label');
-  if(lblEl) lblEl.innerHTML='📖 Menampilkan: <b>'+akunLabelTxt[akun]+'</b>'+(akun!=='semua'?' <span style="color:var(--p1);cursor:pointer" onclick="kasirSetListFilterAkun(\''+akun+'\')">· tampilkan semua</span>':'');
+  if(lblEl) lblEl.innerHTML='<svg class="jrn-inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg>Menampilkan: <b>'+akunLabelTxt[akun]+'</b>'+(akun!=='semua'?' <span style="color:var(--p1);cursor:pointer;font-weight:800" onclick="kasirSetListFilterAkun(&#39;semua&#39;)">· tampilkan semua</span>':'');
 
   const countEl=document.getElementById('kasir-list-count');
   if(countEl) countEl.textContent=filtered.length;
 
   const scopeEl=document.getElementById('kasir-list-scope');
   if(scopeEl){
-    if(global){ scopeEl.textContent='🌐 Semua bulan'; scopeEl.classList.add('show'); }
+    if(global){ scopeEl.textContent='Semua bulan'; scopeEl.classList.add('show'); }
     else { scopeEl.textContent=''; scopeEl.classList.remove('show'); }
   }
 
@@ -21359,11 +21493,11 @@ function renderKasirList(){
 
   const summaryEl=document.getElementById('kasir-filter-summary');
   if(summaryEl){
-    const scopeTxt=global?'🌐 Semua bulan':'📅 '+BULAN[kasirViewMonth]+' '+kasirViewYear;
+    const scopeTxt=global?'Semua bulan':BULAN[kasirViewMonth]+' '+kasirViewYear;
     let sum='<span class="kasir-sum-scope'+(global?' all':'')+'">'+scopeTxt+'</span>';
-    if(state.invalidRange) sum+='<span class="kasir-sum-warn">⚠️ Tanggal terbalik</span>';
+    if(state.invalidRange) sum+='<span class="kasir-sum-warn">Tanggal terbalik</span>';
     if(!filtered.length){
-      sum+=state.hasCriteria?'<span class="kasir-sum-empty">🔎 Tidak ada transaksi cocok</span>':'<span class="kasir-sum-count">0 transaksi</span>';
+      sum+=state.hasCriteria?'<span class="kasir-sum-empty">Tidak ada transaksi cocok</span>':'<span class="kasir-sum-count">0 transaksi</span>';
     } else {
       let masukTotal=0,keluarTotal=0,nTransfer=0,nKoreksi=0,nLain=0;
       filtered.forEach(function(t){
@@ -21374,11 +21508,11 @@ function renderKasirList(){
         else nLain++;
       });
       sum+='<span class="kasir-sum-count">'+(state.hasCriteria?filtered.length+' ditemukan':filtered.length+' transaksi')+'</span>';
-      sum+='<span class="kasir-sum-pill masuk">💰 Masuk '+fmt(masukTotal)+'</span>';
-      sum+='<span class="kasir-sum-pill keluar">💸 Keluar '+fmt(keluarTotal)+'</span>';
-      if(nTransfer) sum+='<span class="kasir-sum-pill lain">🔁 '+nTransfer+' transfer</span>';
-      if(nKoreksi) sum+='<span class="kasir-sum-pill lain">⚖️ '+nKoreksi+' penyesuaian</span>';
-      if(nLain) sum+='<span class="kasir-sum-pill lain">• '+nLain+' lainnya</span>';
+      sum+='<span class="kasir-sum-pill masuk">Masuk '+fmt(masukTotal)+'</span>';
+      sum+='<span class="kasir-sum-pill keluar">Keluar '+fmt(keluarTotal)+'</span>';
+      if(nTransfer) sum+='<span class="kasir-sum-pill lain">'+nTransfer+' transfer</span>';
+      if(nKoreksi) sum+='<span class="kasir-sum-pill lain">'+nKoreksi+' penyesuaian</span>';
+      if(nLain) sum+='<span class="kasir-sum-pill lain">'+nLain+' lainnya</span>';
     }
     summaryEl.innerHTML=sum;
   }
@@ -21393,40 +21527,50 @@ function renderKasirList(){
     saldoAkhir=kasirHitungSaldoSebelum(akun,nextMonthStart);
   }
   const cutoff=config.tanggalMulaiPembukuan;
+  const emptySearchIco='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  const emptyCashIco='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg>';
+  const saldoLabelCells=function(label){
+    return '<td class="jrn-saldo-label-cell" colspan="4"><span class="jrn-saldo-label">'+label+'</span></td>'
+      +'<td class="jrn-saldo-label-cell-mobile" colspan="3"><span class="jrn-saldo-label">'+label+'</span></td>';
+  };
 
   if(!filtered.length){
     if(global){
-      tblEl.innerHTML='<tr><td colspan="6"><div class="kasir-empty"><div class="ke-ico">🔎</div><div class="ke-title">Tidak ada transaksi yang cocok</div><div class="ke-sub">Coba kata kunci lain, rentang tanggal, nominal, atau kategori. Filter saat ini mencakup semua bulan.</div><button type="button" onclick="kasirResetFilter()">Reset Filter</button></div></td></tr>';
+      tblEl.innerHTML='<tr><td colspan="7"><div class="kasir-empty"><div class="ke-ico">'+emptySearchIco+'</div><div class="ke-title">Tidak ada transaksi yang cocok</div><div class="ke-sub">Coba kata kunci lain, rentang tanggal, nominal, atau kategori. Filter saat ini mencakup semua bulan.</div><button type="button" onclick="kasirResetFilter()">Reset Filter</button></div></td></tr>';
     } else {
       const msg=state.hasCriteria?'Tidak ada transaksi yang cocok dengan filter ini.':(kasirListFilter==='masuk'?'Belum ada pemasukan bulan ini':kasirListFilter==='keluar'?'Belum ada pengeluaran bulan ini':'Belum ada transaksi bulan ini');
-      tblEl.innerHTML='<tr class="jrn-saldo-row awal"><td colspan="4">🏁 Saldo Awal</td><td class="jrn-c-num jrn-saldo'+(saldoAwal<0?' negatif':'')+'">'+fmtNum(saldoAwal)+'</td><td></td></tr>'
-        +'<tr><td colspan="6"><div class="kasir-empty"><div class="ke-ico">'+(state.hasCriteria?'🔎':'💸')+'</div><div class="ke-title">'+msg+'</div>'+(state.hasCriteria?'<div class="ke-sub">Coba longgarkan filter/tanggal, centang <b>Semua bulan</b>, atau reset.</div><button type="button" onclick="kasirResetFilter()">Reset Filter</button>':'')+'</div></td></tr>';
+      tblEl.innerHTML='<tr class="jrn-saldo-row awal">'+saldoLabelCells('Saldo Awal')+'<td class="jrn-c-num jrn-saldo'+(saldoAwal<0?' negatif':'')+'" data-label="Saldo">'+fmtNum(saldoAwal)+'</td><td class="jrn-aksi"></td></tr>'
+        +'<tr><td colspan="7"><div class="kasir-empty"><div class="ke-ico">'+(state.hasCriteria?emptySearchIco:emptyCashIco)+'</div><div class="ke-title">'+msg+'</div>'+(state.hasCriteria?'<div class="ke-sub">Coba longgarkan filter/tanggal, centang <b>Semua bulan</b>, atau reset.</div><button type="button" onclick="kasirResetFilter()">Reset Filter</button>':'')+'</div></td></tr>';
     }
     return;
   }
 
   let html='';
-  if(!global) html+='<tr class="jrn-saldo-row awal"><td colspan="4">🏁 Saldo Awal</td><td class="jrn-c-num jrn-saldo'+(saldoAwal<0?' negatif':'')+'">'+fmtNum(saldoAwal)+'</td><td></td></tr>';
+  if(!global) html+='<tr class="jrn-saldo-row awal">'+saldoLabelCells('Saldo Awal')+'<td class="jrn-c-num jrn-saldo'+(saldoAwal<0?' negatif':'')+'" data-label="Saldo">'+fmtNum(saldoAwal)+'</td><td class="jrn-aksi"></td></tr>';
   filtered.forEach(function(t){
     const dk=kasirDebitKredit(t,akun);
     const debit=dk.debit,kredit=dk.kredit;
     const d=kasirDate(t.tgl);
     const weirdDate=isNaN(d.getTime())||d.getFullYear()<1000;
-    const dateHtml=weirdDate?escHtml(t.tgl):(d.getDate()+' '+BULAN2[d.getMonth()]+(global?'<div class="jrn-tgl-year">'+d.getFullYear()+'</div>':''));
+    const dateHtml=weirdDate?('<span class="jrn-date-day">'+escHtml(t.tgl)+'</span>'):('<span class="jrn-date-day">'+d.getDate()+'</span><span class="jrn-date-mon">'+BULAN2[d.getMonth()]+'</span>'+(global?'<span class="jrn-date-year">'+d.getFullYear()+'</span>':''));
     const preCutoff=!!(cutoff&&t.tgl<cutoff);
     const saldoVal=saldoMap[t.id];
     const saldoNum=(saldoVal===undefined||preCutoff)?null:saldoVal;
     const saldoHtml=saldoNum===null?'<span class="jrn-saldo-na" title="'+(preCutoff?'Transaksi sebelum pembukuan aktif':'Saldo tidak tersedia')+'">—</span>':fmtNum(saldoNum);
-    html+='<tr class="'+(t.tipe==='transfer'?'kasir-transfer-row':'')+'">'
+    const nominalCls=debit>0?' jrn-nominal-in':(kredit>0?' jrn-nominal-out':'');
+    const nominalHtml=debit>0?('+'+fmtNum(debit)):(kredit>0?('-'+fmtNum(kredit)):'<span class="jrn-na">—</span>');
+    const rowClass='jrn-row jrn-row-'+t.tipe+(t.tipe==='transfer'?' kasir-transfer-row':'');
+    html+='<tr class="'+rowClass+'">'
       +'<td class="jrn-tgl">'+dateHtml+'</td>'
-      +'<td>'+kasirBuildKet(t,akun,state.q)+'</td>'
-      +'<td class="jrn-c-num'+(debit>0?' jrn-debit':'')+'">'+(debit>0?fmtNum(debit):'—')+'</td>'
-      +'<td class="jrn-c-num'+(kredit>0?' jrn-kredit':'')+'">'+(kredit>0?fmtNum(kredit):'—')+'</td>'
-      +'<td class="jrn-c-num jrn-saldo'+(saldoNum!==null&&saldoNum<0?' negatif':'')+'">'+saldoHtml+'</td>'
-      +'<td><button class="kasir-del" onclick="kasirHapus(\''+t.id+'\')" title="Hapus">✕</button></td>'
+      +'<td class="jrn-ket">'+kasirBuildKet(t,akun,state.q)+'</td>'
+      +'<td class="jrn-c-num jrn-c-nominal'+nominalCls+'" data-label="Nominal">'+nominalHtml+'</td>'
+      +'<td class="jrn-c-num jrn-c-debit'+(debit>0?' jrn-debit':'')+'" data-label="Debit">'+(debit>0?fmtNum(debit):'<span class="jrn-na">—</span>')+'</td>'
+      +'<td class="jrn-c-num jrn-c-kredit'+(kredit>0?' jrn-kredit':'')+'" data-label="Kredit">'+(kredit>0?fmtNum(kredit):'<span class="jrn-na">—</span>')+'</td>'
+      +'<td class="jrn-c-num jrn-saldo'+(saldoNum!==null&&saldoNum<0?' negatif':'')+'" data-label="Saldo">'+saldoHtml+'</td>'
+      +'<td class="jrn-aksi"><button class="kasir-del" data-no-a11y onclick="kasirHapus(&#39;'+t.id+'&#39;)" title="Hapus" aria-label="Hapus transaksi"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-trash"></use></svg></button></td>'
       +'</tr>';
   });
-  if(!global) html+='<tr class="jrn-saldo-row"><td colspan="4">🏆 Saldo Akhir Bulan</td><td class="jrn-c-num jrn-saldo'+(saldoAkhir<0?' negatif':'')+'">'+fmtNum(saldoAkhir)+'</td><td></td></tr>';
+  if(!global) html+='<tr class="jrn-saldo-row">'+saldoLabelCells('Saldo Akhir Bulan')+'<td class="jrn-c-num jrn-saldo'+(saldoAkhir<0?' negatif':'')+'" data-label="Saldo">'+fmtNum(saldoAkhir)+'</td><td class="jrn-aksi"></td></tr>';
   tblEl.innerHTML=html;
 }
 
@@ -21466,7 +21610,7 @@ function renderKasirChart(){
   const netEl=document.getElementById('kasir-daily-net');
   if(netEl){
     netEl.textContent=fmt(net);
-    const netItem=netEl.closest('.kds-item');
+    const netItem=netEl.closest('.jrn-kpi');
     if(netItem) netItem.classList.toggle('negative',net<0);
   }
   const peakInEl=document.getElementById('kasir-daily-peak-in');
@@ -21479,62 +21623,37 @@ function renderKasirChart(){
   const labels=Array.from({length:daysInMonth},function(_,i){return i+1;});
   const dark=document.body.classList.contains('dark');
   const tickColor=dark?'#94a3b8':'#64748b';
-  const gridColor=dark?'rgba(255,255,255,.075)':'rgba(15,23,42,.07)';
-  const greenGradient=function(context){
-    const chart=context.chart;
-    const area=chart.chartArea;
-    if(!area) return 'rgba(16,185,129,.85)';
-    const g=chart.ctx.createLinearGradient(0,area.bottom,0,area.top);
-    g.addColorStop(0,'rgba(16,185,129,.45)');
-    g.addColorStop(1,'rgba(5,150,105,.96)');
-    return g;
-  };
-  const redGradient=function(context){
-    const chart=context.chart;
-    const area=chart.chartArea;
-    if(!area) return 'rgba(239,68,68,.8)';
-    const g=chart.ctx.createLinearGradient(0,area.bottom,0,area.top);
-    g.addColorStop(0,'rgba(239,68,68,.38)');
-    g.addColorStop(1,'rgba(220,38,38,.94)');
-    return g;
-  };
-  const firstDow=new Date(kasirViewYear,kasirViewMonth,1).getDay();
-  const weekendBands={
-    id:'kasirWeekendBands',
-    beforeDatasetsDraw:function(chart){
-      const area=chart.chartArea;
-      if(!area) return;
-      const c=chart.ctx;
-      const step=area.width/daysInMonth;
-      c.save();
-      c.beginPath();
-      c.rect(area.left,area.top,area.width,area.height);
-      c.clip();
-      c.fillStyle=dark?'rgba(122,162,255,.04)':'rgba(59,108,246,.03)';
-      for(let i=0;i<daysInMonth;i++){
-        const dow=(firstDow+i)%7;
-        if(dow===0||dow===6) c.fillRect(area.left+i*step,area.top,step,area.height);
-      }
-      c.restore();
-    }
-  };
+  const gridColor=dark?'rgba(255,255,255,.065)':'rgba(15,23,42,.06)';
+  const barIn=dark?'rgba(52,211,153,.82)':'rgba(16,185,129,.82)';
+  const barInHover=dark?'#6ee7b7':'#059669';
+  const barOut=dark?'rgba(248,113,113,.8)':'rgba(239,68,68,.8)';
+  const barOutHover=dark?'#fca5a5':'#dc2626';
   if(kasirChartObj) kasirChartObj.destroy();
   kasirChartObj=new Chart(ctx,{
     type:'bar',
     data:{
       labels:labels,
       datasets:[
-        {label:'Masuk',data:masuk,backgroundColor:greenGradient,hoverBackgroundColor:'#10b981',borderRadius:5,borderSkipped:false,maxBarThickness:9,categoryPercentage:.82,barPercentage:.82},
-        {label:'Keluar',data:keluar,backgroundColor:redGradient,hoverBackgroundColor:'#ef4444',borderRadius:5,borderSkipped:false,maxBarThickness:9,categoryPercentage:.82,barPercentage:.82}
+        {
+          label:'Masuk',data:masuk,
+          backgroundColor:barIn,hoverBackgroundColor:barInHover,
+          borderRadius:2,borderSkipped:false,maxBarThickness:6,
+          categoryPercentage:.92,barPercentage:1
+        },
+        {
+          label:'Keluar',data:keluar,
+          backgroundColor:barOut,hoverBackgroundColor:barOutHover,
+          borderRadius:2,borderSkipped:false,maxBarThickness:6,
+          categoryPercentage:.92,barPercentage:1
+        }
       ]
     },
-    plugins:[weekendBands],
     options:{
       responsive:true,
       maintainAspectRatio:false,
-      animation:{duration:650,easing:'easeOutQuart'},
+      animation:{duration:850,easing:'easeOutQuart'},
       interaction:{mode:'index',intersect:false},
-      layout:{padding:{top:2,right:2,left:0,bottom:0}},
+      layout:{padding:{top:4,right:4,left:0,bottom:0}},
       plugins:{
         legend:{display:false},
         tooltip:{
@@ -21544,9 +21663,10 @@ function renderKasirChart(){
           footerColor:'#afc8ff',
           borderColor:dark?'rgba(122,162,255,.35)':'rgba(59,108,246,.25)',
           borderWidth:1,
-          padding:10,
-          cornerRadius:10,
+          padding:11,
+          cornerRadius:11,
           displayColors:true,
+          usePointStyle:false,
           boxWidth:7,
           boxHeight:7,
           boxPadding:4,
@@ -21554,7 +21674,12 @@ function renderKasirChart(){
           bodyFont:{size:10,weight:'600'},
           footerFont:{size:9,weight:'600'},
           callbacks:{
-            title:function(items){return items.length?('Hari '+items[0].label+' '+BULAN_SINGKAT[kasirViewMonth]+' '+kasirViewYear):'';},
+            title:function(items){
+              if(!items.length) return '';
+              const day=Number(items[0].label);
+              const dt=new Date(kasirViewYear,kasirViewMonth,day);
+              return dt.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+            },
             label:function(c){
               const counts=c.datasetIndex===0?masukCount:keluarCount;
               const n=counts[c.dataIndex]||0;
@@ -21564,7 +21689,7 @@ function renderKasirChart(){
               if(!items.length) return '';
               const i=items[0].dataIndex;
               const sel=masuk[i]-keluar[i];
-              return 'Selisih: '+(sel>0?'+':'')+fmt(sel);
+              return 'Arus kas bersih: '+(sel>0?'+':'')+fmt(sel);
             }
           }
         }
@@ -21578,18 +21703,21 @@ function renderKasirChart(){
             color:tickColor,
             font:{size:9},
             padding:6,
-            maxTicksLimit:5,
+            maxTicksLimit:4,
             callback:function(v){
-              if(!v) return 'Rp 0';
-              if(v>=1000000) return 'Rp '+(v/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' juta';
-              if(v>=1000) return 'Rp '+(v/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+' rb';
-              return 'Rp '+Number(v).toLocaleString('id-ID');
+              if(v===0) return 'Rp 0';
+              const abs=Math.abs(v);
+              const sign=v<0?'-':'';
+              if(abs>=1000000) return sign+'Rp '+(abs/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';
+              if(abs>=1000) return sign+'Rp '+(abs/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+' rb';
+              return sign+'Rp '+Number(abs).toLocaleString('id-ID');
             }
           }
         },
         x:{
           border:{display:false},
           grid:{display:false},
+          offset:true,
           ticks:{
             color:tickColor,
             font:{size:9},
@@ -21600,7 +21728,7 @@ function renderKasirChart(){
             callback:function(value){
               const d=Number(value);
               if(d===0) return '';
-              return (d===1||d%5===0)?String(value):'';
+              return (d===1||d%5===0||d===daysInMonth)?String(d):'';
             }
           }
         }
@@ -27142,9 +27270,45 @@ function simpanApprovalLimits(){
 
 // -- Mobile "Menu" karyawan --
 var empMoreReturnNav=null;
-function empMoreOpen(){var p=document.getElementById('emp-more-panel'),o=document.getElementById('emp-more-overlay');if(p)p.style.display='block';if(o)o.style.display='block';var active=document.querySelector('#emp-mob-nav .mob-nav-btn.active');empMoreReturnNav=active?active.id:null;document.querySelectorAll('#emp-mob-nav .mob-nav-btn').forEach(function(b){b.classList.remove('active');});var mb=document.getElementById('emn-more');if(mb){mb.classList.add('active');playMobNavTap(mb);}}
+function empMoreOpen(){
+  var p=document.getElementById('emp-more-panel'),o=document.getElementById('emp-more-overlay');
+  if(o){
+    o.style.display='block';
+    o.style.opacity='0';
+    o.style.transition='opacity .28s ease';
+    requestAnimationFrame(function(){o.style.opacity='1';});
+  }
+  if(p){
+    p.style.display='block';
+    p.style.transform='translateY(26px) scale(.975)';
+    p.style.opacity='0';
+    p.style.transition='transform .46s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        p.style.transform='translateY(0) scale(1)';
+        p.style.opacity='1';
+      });
+    });
+  }
+  var active=document.querySelector('#emp-mob-nav .mob-nav-btn.active');
+  empMoreReturnNav=active?active.id:null;
+  document.querySelectorAll('#emp-mob-nav .mob-nav-btn').forEach(function(b){b.classList.remove('active');});
+  var mb=document.getElementById('emn-more');
+  if(mb){mb.classList.add('active');playMobNavTap(mb);}
+}
 function empMoreClose(){var p=document.getElementById('emp-more-panel'),o=document.getElementById('emp-more-overlay');if(p)p.style.display='none';if(o)o.style.display='none';document.querySelectorAll('#emp-mob-nav .mob-nav-btn').forEach(function(b){b.classList.remove('active');});if(empMoreReturnNav){var back=document.getElementById(empMoreReturnNav);if(back)back.classList.add('active');}empMoreReturnNav=null;}
-function empMoreNav(page){empMoreClose();navToPage(page);}
+function empMoreNav(page){
+  empMoreClose();
+  navToPage(page);
+  var nav=document.getElementById('emp-mob-nav');
+  if(!nav) return;
+  nav.querySelectorAll('.mob-nav-btn').forEach(function(b){b.classList.remove('active');});
+  var target=page==='empdash'?'emn-empdash':(page==='order'?'emn-order':'');
+  if(target){
+    var b=document.getElementById(target);
+    if(b) b.classList.add('active');
+  }
+}
 
 
 function ubahStatusAntrian(id,v){
@@ -29319,14 +29483,27 @@ function pwaStyleDashCards(){
 
 // === MORE MENU ===
 function pwaOpenMore(){
-  document.getElementById('pwa-more-overlay').style.display='block';
+  var o=document.getElementById('pwa-more-overlay');
+  if(o){
+    o.style.display='block';
+    o.style.opacity='0';
+    o.style.transition='opacity .28s ease';
+    requestAnimationFrame(function(){o.style.opacity='1';});
+  }
   var p=document.getElementById('pwa-more-panel');
   p.style.display='block';
-  p.style.transform='translateY(20px)';
+  p.style.transform='translateY(26px) scale(.975)';
   p.style.opacity='0';
-  p.style.transition='transform .25s ease, opacity .25s ease';
-  requestAnimationFrame(function(){p.style.transform='translateY(0)';p.style.opacity='1';});
+  p.style.transition='transform .46s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      p.style.transform='translateY(0) scale(1)';
+      p.style.opacity='1';
+    });
+  });
   document.querySelectorAll('.mob-nav-btn').forEach(function(b){b.classList.remove('active');});
+  var fabBtn=document.getElementById('mbn-kalkulator');
+  if(fabBtn) fabBtn.classList.remove('active-fab');
   var mb=document.getElementById('mbn-moremenu');
   if(mb){mb.classList.add('active');playMobNavTap(mb);}
   // Sembunyikan AI fab saat menu terbuka
@@ -29361,8 +29538,14 @@ function pwaNavMore(page){
   if(found){
     nav(found,page);
     document.querySelectorAll('.mob-nav-btn').forEach(function(b){b.classList.remove('active');});
-    var mb=document.getElementById('mbn-'+page);
-    if(mb)mb.classList.add('active');
+    var fabBtn=document.getElementById('mbn-kalkulator');
+    if(fabBtn) fabBtn.classList.remove('active-fab');
+    if(page==='kalkulator'){
+      if(fabBtn) fabBtn.classList.add('active-fab');
+    }else{
+      var mb=document.getElementById('mbn-'+page);
+      if(mb)mb.classList.add('active');
+    }
   }
   syncAIFabVisibility(page);
 }
@@ -31892,6 +32075,1559 @@ body:not(.dark) #ai-fab-label{color:#2f5ae0;transition:none!important}
 }
 </style>
 
+<style id="ateena-jurnal-v3">
+/* ============================================================
+   JURNAL UMUM V3 — header bersih, grafik modern, ledger rapi,
+   analisis kategori minimalis. Semua warna memakai token tema.
+   ============================================================ */
+#page-kasir>.kasir-topbar.jrn-topbar-v3{
+  background:var(--sf);border:1px solid var(--bd);border-radius:20px;
+  padding:18px 20px;margin-bottom:14px;color:var(--tx);
+  box-shadow:0 10px 30px rgba(15,23,42,.055)
+}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3{
+  background:var(--sf);border-color:var(--bd);
+  box-shadow:0 14px 34px rgba(0,0,0,.22)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-hero-copy{min-width:0}
+#page-kasir .jrn-eyebrow{display:inline-flex;align-items:center;gap:7px;margin-bottom:5px;color:var(--p1);font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+#page-kasir .jrn-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--p1);box-shadow:0 0 0 4px rgba(59,108,246,.11);flex-shrink:0}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .page-title{color:var(--tx);font-size:20px;line-height:1.2;letter-spacing:-.025em}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .page-sub{color:var(--mt);font-size:11px;margin-top:3px;line-height:1.45}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .jrn-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-content:flex-end;gap:7px;width:min(320px,100%)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn{
+  min-height:34px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 10px;border-radius:12px;border:1px solid var(--bd);
+  background:var(--sf2);color:var(--tx);font-size:11px;font-weight:800;
+  letter-spacing:.01em;box-shadow:none;transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease,color .16s ease
+}
+#page-kasir .jrn-btn-ico{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in{background:rgba(16,185,129,.085);border-color:rgba(16,185,129,.22);color:#059669}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out{background:rgba(239,68,68,.075);border-color:rgba(239,68,68,.2);color:#dc2626}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer{background:rgba(59,108,246,.075);border-color:rgba(59,108,246,.2);color:var(--p1)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok{background:rgba(139,92,246,.075);border-color:rgba(139,92,246,.2);color:#7c3aed}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.075);filter:none}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn:active{transform:scale(.975)}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn{color:var(--tx);border-color:var(--bd);background:var(--sf2)}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in{background:rgba(16,185,129,.13);border-color:rgba(16,185,129,.3);color:#6ee7b7}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.28);color:#fca5a5}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer{background:rgba(122,162,255,.12);border-color:rgba(122,162,255,.28);color:#9dbcff}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.28);color:#c4b5fd}
+
+/* Kartu utama */
+#page-kasir .jrn-card{
+  position:relative;min-width:0;background:var(--sf);border:1px solid var(--bd);
+  border-radius:20px;box-shadow:0 10px 28px rgba(15,23,42,.045);overflow:hidden
+}
+body.dark #page-kasir .jrn-card{background:var(--sf);border-color:var(--bd);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+#page-kasir .jrn-chart-card{background:linear-gradient(180deg,rgba(59,108,246,.035),var(--sf) 34%)}
+body.dark #page-kasir .jrn-chart-card{background:linear-gradient(180deg,rgba(122,162,255,.055),var(--sf) 34%)}
+#page-kasir .jrn-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 20px 0}
+#page-kasir .jrn-card-head-main{display:flex;align-items:center;gap:11px;min-width:0}
+#page-kasir .jrn-card-ico{width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid transparent}
+#page-kasir .jrn-card-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-kasir .jrn-card-ico.chart{background:linear-gradient(135deg,rgba(59,108,246,.14),rgba(59,108,246,.045));border-color:rgba(59,108,246,.14);color:var(--p1)}
+#page-kasir .jrn-card-ico.ledger{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(16,185,129,.04));border-color:rgba(16,185,129,.16);color:#059669}
+#page-kasir .jrn-card-ico.cat{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(139,92,246,.04));border-color:rgba(139,92,246,.16);color:#7c3aed}
+body.dark #page-kasir .jrn-card-ico.chart{background:rgba(122,162,255,.11);border-color:rgba(122,162,255,.2);color:#9dbcff}
+body.dark #page-kasir .jrn-card-ico.ledger{background:rgba(16,185,129,.11);border-color:rgba(16,185,129,.22);color:#6ee7b7}
+body.dark #page-kasir .jrn-card-ico.cat{background:rgba(167,139,250,.11);border-color:rgba(167,139,250,.22);color:#c4b5fd}
+#page-kasir .jrn-card-title{margin:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--tx);font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+#page-kasir .jrn-card-sub{margin:3px 0 0;color:var(--mt);font-size:10.5px;font-weight:600;line-height:1.4}
+#page-kasir .kasir-col-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+#page-kasir .jrn-chart-period{flex-shrink:0;padding:5px 10px;border-radius:999px;border:1px solid rgba(59,108,246,.16);background:var(--p4);color:var(--p1);font-size:9.5px;font-weight:900;white-space:nowrap}
+body.dark #page-kasir .jrn-chart-period{border-color:rgba(122,162,255,.22);background:rgba(122,162,255,.1);color:#9dbcff}
+
+/* Grafik harian */
+#page-kasir .jrn-chart-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 20px 0}
+#page-kasir .jrn-kpi{min-width:0;padding:10px 12px;border-radius:12px;background:var(--sf2);border:1px solid var(--bd)}
+#page-kasir .jrn-kpi-lbl{display:flex;align-items:center;gap:6px;color:var(--mt);font-size:8.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+#page-kasir .jrn-kpi-lbl i{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--p1)}
+#page-kasir .jrn-kpi.in .jrn-kpi-lbl i{background:#10b981}
+#page-kasir .jrn-kpi.out .jrn-kpi-lbl i{background:#ef4444}
+#page-kasir .jrn-kpi-val{display:block;margin-top:3px;color:var(--tx);font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#page-kasir .jrn-kpi.in .jrn-kpi-val{color:var(--g)}
+#page-kasir .jrn-kpi.out .jrn-kpi-val{color:var(--r)}
+#page-kasir .jrn-kpi.net .jrn-kpi-val{color:var(--p1)}
+#page-kasir .jrn-kpi.net.negative .jrn-kpi-val{color:var(--r)}
+#page-kasir .jrn-chart-wrap{position:relative;height:252px;margin:14px 14px 0}
+#page-kasir .jrn-chart-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--mt);font-size:10.5px;font-weight:700;background:linear-gradient(180deg,transparent,var(--sf) 72%);pointer-events:none}
+#page-kasir .jrn-empty-svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--mt2)}
+#page-kasir .jrn-chart-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding:10px 20px 16px;margin-top:2px;border-top:1px dashed var(--bd);font-size:9px;font-weight:600;color:var(--mt)}
+#page-kasir .jrn-foot-item{display:inline-flex;align-items:center;gap:5px;min-width:0}
+#page-kasir .jrn-foot-item b{color:var(--tx);font-weight:800}
+#page-kasir .jrn-chart-foot .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+#page-kasir .jrn-chart-foot .dot.in{background:#10b981}
+#page-kasir .jrn-chart-foot .dot.out{background:#ef4444}
+
+/* Ledger / riwayat jurnal */
+#page-kasir .jrn-ledger-head{padding:14px 16px 0}
+#page-kasir .jrn-ledger-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+#page-kasir .jrn-count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:var(--p4);border:1px solid rgba(59,108,246,.16);color:var(--p1);font-size:10px;font-weight:900;font-variant-numeric:tabular-nums}
+#page-kasir .jrn-icon-btn{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:10px;background:var(--sf2);color:var(--mt);cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .16s ease}
+#page-kasir .jrn-icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-kasir .jrn-icon-btn:hover{background:var(--p4);border-color:rgba(59,108,246,.28);color:var(--p1);transform:translateY(-1px)}
+#page-kasir .jrn-scope-badge{display:none;align-items:center;padding:2px 7px;border-radius:999px;background:var(--p4);border:1px solid rgba(59,108,246,.15);color:var(--p1);font-size:8px;font-weight:900;letter-spacing:.03em;white-space:nowrap}
+#page-kasir .jrn-scope-badge.show{display:inline-flex}
+#page-kasir .jrn-search-row{display:flex;align-items:center;gap:7px;padding:10px 16px 0}
+#page-kasir .jrn-search{position:relative;flex:1 1 auto;min-width:0}
+#page-kasir .jrn-search input{width:100%;height:36px;padding:0 36px 0 36px;border:1px solid var(--bd);border-radius:10px;background:var(--sf2);color:var(--tx);font-family:inherit;font-size:11.5px;font-weight:600;outline:none;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+#page-kasir .jrn-search input::placeholder{color:var(--mt2);font-weight:500}
+#page-kasir .jrn-search input:focus{border-color:var(--p1);background:var(--sf);box-shadow:0 0 0 3px var(--p4)}
+#page-kasir .jrn-search-ico{position:absolute;left:13px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--mt);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#page-kasir .jrn-search-clear{position:absolute;right:7px;top:50%;width:26px;height:26px;padding:0;display:none;align-items:center;justify-content:center;transform:translateY(-50%);border:0;border-radius:8px;background:transparent;color:var(--mt);cursor:pointer;transition:background .14s ease,color .14s ease}
+#page-kasir .jrn-search-clear svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#page-kasir .jrn-search-clear:hover{background:var(--r2);color:var(--r)}
+#page-kasir .jrn-search.has-value .jrn-search-clear{display:flex}
+#page-kasir .jrn-filter-btn{position:relative;flex:0 0 auto;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 11px;border:1px solid var(--bd);border-radius:10px;background:var(--sf2);color:var(--tx);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+#page-kasir .jrn-filter-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-kasir .jrn-filter-btn:hover{border-color:var(--p1);background:var(--p4);color:var(--p1)}
+#page-kasir .jrn-filter-btn.active{border-color:transparent;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;box-shadow:0 7px 16px rgba(59,108,246,.22)}
+#page-kasir .jrn-filter-badge{position:absolute;right:-5px;top:-5px;display:none;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--r);color:#fff;font-size:9px;font-weight:900;line-height:1;box-shadow:0 2px 6px rgba(239,68,68,.28)}
+#page-kasir .jrn-filter-label{white-space:nowrap}
+#page-kasir .jrn-summary{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:20px;padding:8px 16px 0}
+#page-kasir .jrn-summary .kasir-sum-scope{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--bd);border-radius:999px;background:var(--sf2);color:var(--mt);font-size:9.5px;font-weight:800;white-space:nowrap}
+#page-kasir .jrn-summary .kasir-sum-scope::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65;flex-shrink:0}
+#page-kasir .jrn-summary .kasir-sum-scope.all{border-color:rgba(59,108,246,.18);background:var(--p4);color:var(--p1)}
+#page-kasir .jrn-summary .kasir-sum-count{color:var(--mt);font-size:10.5px;font-weight:700;white-space:nowrap}
+#page-kasir .jrn-summary .kasir-sum-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+#page-kasir .jrn-summary .kasir-sum-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75;flex-shrink:0}
+#page-kasir .jrn-summary .kasir-sum-pill.masuk{background:var(--g2);color:var(--g)}
+#page-kasir .jrn-summary .kasir-sum-pill.keluar{background:var(--r2);color:var(--r)}
+#page-kasir .jrn-summary .kasir-sum-pill.lain{background:var(--p4);color:var(--p1)}
+#page-kasir .jrn-summary .kasir-sum-empty{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:var(--y2);color:var(--y);font-size:10px;font-weight:800}
+#page-kasir .jrn-summary .kasir-sum-warn{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:var(--r2);color:var(--r);font-size:10px;font-weight:800}
+#page-kasir .jrn-ledger-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding:6px 16px 0;color:var(--mt);font-size:9.5px;font-weight:600}
+#page-kasir .jrn-account-label{display:inline-flex;align-items:center;gap:4px;min-width:0;line-height:1.4}
+#page-kasir .jrn-account-label b{color:var(--tx);font-weight:800}
+#page-kasir .jrn-inline-ico{width:12px;height:12px;display:inline-block;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--p1)}
+#page-kasir .jrn-currency-note{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--mt2);font-size:9.5px;font-weight:700}
+#page-kasir .jrn-currency-mark{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:15px;padding:0 4px;border-radius:5px;background:var(--sf2);border:1px solid var(--bd);color:var(--mt);font-size:8px;font-weight:900}
+#page-kasir .jrn-tbl-wrap{margin:8px 16px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);overflow:auto;max-height:560px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#page-kasir #tbl-jurnal{width:100%;border-collapse:separate;border-spacing:0}
+#page-kasir #tbl-jurnal thead th{position:sticky;top:0;z-index:2;padding:8px 10px;background:var(--sf2);border-bottom:1px solid var(--bd);color:var(--mt);font-size:8px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;text-align:left;white-space:nowrap}
+#page-kasir #tbl-jurnal thead th.jrn-c-num{text-align:right}
+#page-kasir #tbl-jurnal thead th.jrn-c-aksi{width:36px}
+#page-kasir #tbl-jurnal tbody td{padding:8px 10px;border-bottom:1px solid var(--bd);color:var(--tx);font-size:11px;vertical-align:middle}
+#page-kasir #tbl-jurnal tbody tr:last-child td{border-bottom:0}
+#page-kasir #tbl-jurnal tbody tr.jrn-row{transition:background .14s ease}
+#page-kasir #tbl-jurnal tbody tr.jrn-row:hover td{background:var(--p4)}
+#page-kasir #tbl-jurnal .jrn-tgl{width:78px;white-space:nowrap}
+#page-kasir .jrn-date-day{display:inline;color:var(--tx);font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+#page-kasir .jrn-date-mon{display:inline-block;margin-left:3px;color:var(--mt);font-size:8.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+#page-kasir .jrn-date-year{display:inline-block;margin-left:2px;color:var(--mt2);font-size:8.5px;font-weight:700;line-height:1.2}
+#page-kasir #tbl-jurnal .jrn-ket-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;line-height:1.35}
+#page-kasir #tbl-jurnal .jrn-ket-main{color:var(--tx);font-size:11.5px;font-weight:700;line-height:1.35;word-break:break-word}
+#page-kasir #tbl-jurnal .jrn-ket-chip{display:inline-flex;align-items:center;flex-shrink:0;padding:1px 6px;border-radius:999px;border:1px solid var(--bd);background:var(--sf2);color:var(--mt);font-size:7.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#page-kasir #tbl-jurnal .jrn-ket-chip.in{background:var(--g2);border-color:transparent;color:var(--g)}
+#page-kasir #tbl-jurnal .jrn-ket-chip.out{background:var(--r2);border-color:transparent;color:var(--r)}
+#page-kasir #tbl-jurnal .jrn-ket-chip.neutral{background:var(--p4);border-color:transparent;color:var(--p1)}
+#page-kasir #tbl-jurnal .jrn-ket-sub{color:var(--mt);font-size:9px;font-weight:600;line-height:1.35;word-break:break-word}
+#page-kasir #tbl-jurnal .jrn-ket-sub::before{content:"·";margin-right:4px;color:var(--mt2);font-weight:900}
+#page-kasir #tbl-jurnal td.jrn-c-num{width:96px;text-align:right;white-space:nowrap;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#page-kasir #tbl-jurnal td.jrn-debit{color:var(--g)}
+#page-kasir #tbl-jurnal td.jrn-kredit{color:var(--r)}
+#page-kasir #tbl-jurnal td.jrn-saldo{color:var(--tx);font-weight:900}
+#page-kasir #tbl-jurnal td.jrn-saldo.negatif{color:var(--r)}
+#page-kasir #tbl-jurnal .jrn-na{color:var(--mt2);font-weight:600}
+#page-kasir #tbl-jurnal .jrn-c-nominal{display:none}
+#page-kasir #tbl-jurnal td.jrn-c-nominal{display:none}
+#page-kasir #tbl-jurnal .jrn-nominal-in{color:var(--g)}
+#page-kasir #tbl-jurnal .jrn-nominal-out{color:var(--r)}
+#page-kasir #tbl-jurnal .jrn-saldo-label-cell-mobile{display:none}
+#page-kasir #tbl-jurnal .jrn-aksi{width:36px;text-align:center}
+#page-kasir #tbl-jurnal .kasir-del{width:26px;height:26px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--mt2);cursor:pointer;opacity:0;transition:opacity .14s ease,background .14s ease,color .14s ease,border-color .14s ease}
+#page-kasir #tbl-jurnal .kasir-del svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#page-kasir #tbl-jurnal tr:hover .kasir-del,#page-kasir #tbl-jurnal .kasir-del:focus-visible{opacity:1}
+#page-kasir #tbl-jurnal .kasir-del:hover,#page-kasir #tbl-jurnal .kasir-del:focus-visible{background:var(--r2);border-color:rgba(239,68,68,.18);color:var(--r);outline:none}
+@media(hover:none){#page-kasir #tbl-jurnal .kasir-del{opacity:1}}
+#page-kasir #tbl-jurnal tr.jrn-saldo-row td{padding:8px 10px;background:var(--sf2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);font-weight:900}
+#page-kasir #tbl-jurnal tr.jrn-saldo-row.awal td{border-top:0}
+#page-kasir #tbl-jurnal tr.jrn-saldo-row:last-child td{border-bottom:0}
+#page-kasir .jrn-saldo-label{color:var(--mt);font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#page-kasir #tbl-jurnal .jrn-saldo-row td.jrn-c-num{font-size:11px;font-weight:900}
+#page-kasir .jrn-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#page-kasir .kasir-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:34px 14px;text-align:center;color:var(--mt)}
+#page-kasir .kasir-empty .ke-ico{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:var(--sf2);border:1px solid var(--bd);color:var(--mt2)}
+#page-kasir .kasir-empty .ke-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#page-kasir .kasir-empty .ke-title{color:var(--tx);font-size:12.5px;font-weight:800}
+#page-kasir .kasir-empty .ke-sub{max-width:320px;color:var(--mt);font-size:10.5px;line-height:1.5}
+#page-kasir .kasir-empty button{margin-top:5px;padding:7px 13px;border:1px solid rgba(59,108,246,.22);border-radius:9px;background:var(--p4);color:var(--p1);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;transition:background .15s ease,color .15s ease}
+#page-kasir .kasir-empty button:hover{background:var(--p1);color:#fff}
+
+/* Filter popover — penyesuaian kecil agar ikon SVG rapi */
+#page-kasir .kasir-filter-pop-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#page-kasir .kasir-filter-reset .jrn-inline-ico{margin-right:1px}
+#page-kasir .kasir-cal-nav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Analisis kategori */
+#page-kasir .jrn-cat-total-badge{display:inline-flex;align-items:center;max-width:112px;padding:4px 8px;border-radius:999px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:9.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#page-kasir .jrn-kat-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 18px 0;padding:3px;border:1px solid var(--bd);border-radius:12px;background:var(--sf2)}
+#page-kasir .jrn-kat-tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:7px 8px;border:0;border-radius:9px;background:transparent;color:var(--mt);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+#page-kasir .jrn-kat-tab:hover{color:var(--tx)}
+#page-kasir .jrn-kat-tab.active{background:var(--sf);color:var(--tx);box-shadow:0 2px 8px rgba(15,23,42,.08)}
+body.dark #page-kasir .jrn-kat-tab.active{box-shadow:0 2px 8px rgba(0,0,0,.28)}
+#page-kasir .jrn-tab-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+#page-kasir .jrn-tab-dot.out{background:#ef4444}
+#page-kasir .jrn-tab-dot.in{background:#10b981}
+#page-kasir .jrn-kat-donut-row{display:flex;align-items:center;gap:14px;padding:16px 18px 8px}
+#page-kasir .jrn-kat-donut-wrap{position:relative;width:132px;height:132px;flex-shrink:0}
+#page-kasir .jrn-kat-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+#page-kasir .jrn-kat-donut-lbl{color:var(--mt);font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#page-kasir .jrn-kat-donut-total{margin-top:2px;color:var(--tx);font-size:12.5px;font-weight:900;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#page-kasir .jrn-kat-legend{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+#page-kasir .jrn-kat-legend-item{display:flex;align-items:center;gap:7px;width:100%;padding:5px 4px;border:0;border-radius:7px;background:transparent;color:var(--tx);font-family:inherit;text-align:left;cursor:pointer;transition:background .14s ease}
+#page-kasir .jrn-kat-legend-item:hover{background:var(--p4)}
+#page-kasir .jrn-kat-swatch{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+#page-kasir .jrn-kat-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);font-size:10.5px;font-weight:700}
+#page-kasir .jrn-kat-pct{flex-shrink:0;color:var(--mt);font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums}
+#page-kasir .jrn-kat-more{padding:4px;color:var(--mt2);font-size:9px;font-weight:700}
+#page-kasir .jrn-kat-divider{display:flex;align-items:center;gap:8px;margin:4px 18px 10px;color:var(--mt2);font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+#page-kasir .jrn-kat-divider::before,#page-kasir .jrn-kat-divider::after{content:"";height:1px;flex:1;background:var(--bd)}
+#page-kasir .jrn-kat-bars{display:flex;flex-direction:column;gap:2px;max-height:336px;overflow-y:auto;padding:0 12px 18px;scrollbar-width:thin}
+#page-kasir .jrn-kat-row{display:flex;align-items:flex-start;gap:8px;width:100%;padding:6px;border:0;border-radius:9px;background:transparent;font-family:inherit;text-align:left;cursor:pointer;transition:background .14s ease}
+#page-kasir .jrn-kat-row:hover{background:var(--p4)}
+#page-kasir .jrn-kat-rank{display:flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0;border-radius:6px;background:var(--sf2);border:1px solid var(--bd);color:var(--mt);font-size:8px;font-weight:900}
+#page-kasir .jrn-kat-row.is-top .jrn-kat-rank{background:var(--p4);border-color:transparent;color:var(--p1)}
+#page-kasir .jrn-kat-row-main{flex:1;min-width:0}
+#page-kasir .jrn-kat-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-kasir .jrn-kat-row-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);font-size:10.5px;font-weight:800}
+#page-kasir .jrn-kat-row.is-top .jrn-kat-row-name{color:var(--tx);font-weight:900}
+#page-kasir .jrn-kat-row-val{flex-shrink:0;color:var(--tx);font-size:10px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+#page-kasir .jrn-kat-row-val em{margin-left:2px;color:var(--mt);font-style:normal;font-size:8.5px;font-weight:700}
+#page-kasir .jrn-kat-track{display:block;height:6px;margin-top:5px;border-radius:999px;background:var(--bd);overflow:hidden}
+#page-kasir .jrn-kat-fill{display:block;height:100%;border-radius:999px;transform-origin:left center;animation:jrnBarGrow .7s cubic-bezier(.22,1,.36,1) both}
+#page-kasir .jrn-kat-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px 18px;color:var(--mt);font-size:10.5px;font-weight:700}
+#page-kasir .jrn-kat-empty .jrn-empty-svg{width:24px;height:24px}
+
+/* Animasi masuk */
+#page-kasir.page-premium-enter .jrn-card{animation:jrnCardIn .55s cubic-bezier(.22,1,.36,1) both}
+#page-kasir.page-premium-enter .jrn-chart-card{animation-delay:.05s}
+#page-kasir.page-premium-enter .jrn-ledger-card{animation-delay:.11s}
+#page-kasir.page-premium-enter .jrn-cat-card{animation-delay:.17s}
+@keyframes jrnCardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes jrnBarGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Tablet & mobile */
+@media(max-width:1100px){
+  #page-kasir .kasir-grid{gap:16px}
+}
+@media(max-width:768px){
+  #page-kasir>.kasir-topbar.jrn-topbar-v3{padding:16px;align-items:stretch;flex-direction:column;gap:12px}
+  #page-kasir>.kasir-topbar.jrn-topbar-v3 .page-title{font-size:19px}
+  #page-kasir>.kasir-topbar.jrn-topbar-v3 .jrn-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn{width:100%;min-height:44px;padding:8px 10px;font-size:10.5px}
+  #page-kasir .jrn-card-head{padding:15px 15px 0}
+  #page-kasir .jrn-card-head-main{gap:9px}
+  #page-kasir .jrn-card-ico{width:32px;height:32px;border-radius:10px}
+  #page-kasir .jrn-card-ico svg{width:16px;height:16px}
+  #page-kasir .jrn-card-title{font-size:13px}
+  #page-kasir .jrn-card-sub{font-size:9.5px}
+  #page-kasir .jrn-chart-kpis{padding:12px 15px 0;gap:6px}
+  #page-kasir .jrn-kpi{padding:8px 9px;border-radius:10px}
+  #page-kasir .jrn-kpi-lbl{font-size:7.5px;gap:5px}
+  #page-kasir .jrn-kpi-val{font-size:12px}
+  #page-kasir .jrn-chart-wrap{height:216px;margin:10px 6px 0}
+  #page-kasir .jrn-chart-foot{padding:9px 15px 14px;gap:6px 12px;font-size:8.5px}
+  #page-kasir .jrn-ledger-head{padding:12px 15px 0}
+  #page-kasir .jrn-search-row{padding:9px 15px 0}
+  #page-kasir .jrn-search input{height:38px;font-size:11px}
+  #page-kasir .jrn-filter-btn{height:38px;padding:0 9px}
+  #page-kasir .jrn-filter-label{display:none}
+  #page-kasir .jrn-summary{padding:7px 15px 0}
+  #page-kasir .jrn-ledger-meta{padding:5px 15px 0;flex-direction:row;align-items:center;gap:3px 10px}
+  #page-kasir .jrn-tbl-wrap{margin:7px 12px 12px;border:1px solid var(--bd);border-radius:10px;overflow:auto!important;max-height:none;background:var(--sf)}
+  #page-kasir #tbl-jurnal{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0}
+  #page-kasir #tbl-jurnal thead{display:table-header-group}
+  #page-kasir #tbl-jurnal tbody{display:table-row-group}
+  #page-kasir #tbl-jurnal tr{display:table-row}
+  #page-kasir #tbl-jurnal th,#tbl-jurnal td{display:table-cell;padding:6px 4px!important;font-size:9.5px!important;white-space:normal!important;border-bottom:1px solid var(--bd);vertical-align:middle}
+  #page-kasir #tbl-jurnal thead th{padding:7px 4px!important;font-size:6.5px!important;letter-spacing:.02em;white-space:nowrap!important;background:var(--sf2)}
+  #page-kasir #tbl-jurnal .jrn-c-tgl{width:12%}
+  #page-kasir #tbl-jurnal .jrn-c-nama{width:35%}
+  #page-kasir #tbl-jurnal .jrn-c-nominal{width:22%}
+  #page-kasir #tbl-jurnal .jrn-c-saldo{width:22%}
+  #page-kasir #tbl-jurnal .jrn-c-aksi{width:9%}
+  #page-kasir #tbl-jurnal th.jrn-c-aksi{width:28px!important}
+  #page-kasir #tbl-jurnal th.jrn-c-debit,
+  #page-kasir #tbl-jurnal th.jrn-c-kredit,
+  #page-kasir #tbl-jurnal td.jrn-c-debit,
+  #page-kasir #tbl-jurnal td.jrn-c-kredit{display:none!important}
+  #page-kasir #tbl-jurnal th.jrn-c-nominal,
+  #page-kasir #tbl-jurnal td.jrn-c-nominal{display:table-cell!important}
+  #page-kasir #tbl-jurnal .jrn-saldo-label-cell{display:none!important}
+  #page-kasir #tbl-jurnal .jrn-saldo-label-cell-mobile{display:table-cell!important}
+  #page-kasir #tbl-jurnal .jrn-tgl{width:auto;white-space:nowrap}
+  #page-kasir #tbl-jurnal td.jrn-c-num{width:auto;padding:6px 3px!important;font-size:9.5px!important;white-space:nowrap!important}
+  #page-kasir #tbl-jurnal .jrn-aksi{width:auto;text-align:center;padding:6px 1px!important}
+  #page-kasir #tbl-jurnal .kasir-del{opacity:1;width:25px;height:25px}
+  #page-kasir #tbl-jurnal .kasir-del svg{width:12px;height:12px}
+  #page-kasir #tbl-jurnal .jrn-date-day{font-size:10.5px}
+  #page-kasir #tbl-jurnal .jrn-date-mon{font-size:7.5px;margin-left:2px}
+  #page-kasir #tbl-jurnal .jrn-date-year{font-size:7.5px;margin-left:1px}
+  #page-kasir #tbl-jurnal .jrn-ket-line{gap:3px;line-height:1.25}
+  #page-kasir #tbl-jurnal .jrn-ket-main{font-size:10.5px;font-weight:700}
+  #page-kasir #tbl-jurnal .jrn-ket-chip{font-size:7px;padding:1px 4px;max-width:100%}
+  #page-kasir #tbl-jurnal .jrn-ket-sub{font-size:7.5px}
+  #page-kasir #tbl-jurnal tr.jrn-saldo-row td{padding:7px 4px!important;font-size:8.5px!important}
+  #page-kasir #tbl-jurnal tr.jrn-saldo-row td.jrn-c-num{font-size:9.5px!important;padding:7px 3px!important}
+  #page-kasir #tbl-jurnal .jrn-saldo-label{font-size:7.5px}
+  #page-kasir .jrn-kat-tabs{margin:12px 15px 0}
+  #page-kasir .jrn-kat-donut-row{padding:14px 15px 8px;gap:11px;align-items:center}
+  #page-kasir .jrn-kat-donut-wrap{width:120px;height:120px}
+  #page-kasir .jrn-kat-donut-total{font-size:11.5px}
+  #page-kasir .jrn-kat-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;align-content:start}
+  #page-kasir .jrn-kat-legend-item{padding:4px 3px}
+  #page-kasir .jrn-kat-pct{display:none}
+  #page-kasir .jrn-kat-name{font-size:9.5px}
+  #page-kasir .jrn-kat-more{grid-column:1/-1;text-align:center}
+  #page-kasir .jrn-kat-divider{margin:4px 15px 9px}
+  #page-kasir .jrn-kat-bars{padding:0 9px 15px;max-height:none}
+  #page-kasir .jrn-kat-empty{padding:26px 15px}
+}
+@media(max-width:420px){
+  #page-kasir .jrn-chart-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #page-kasir .jrn-kpi{padding:7px 7px}
+  #page-kasir .jrn-kpi-lbl{font-size:7px;letter-spacing:.03em}
+  #page-kasir .jrn-kpi-val{font-size:11px}
+  #page-kasir .jrn-kat-donut-wrap{width:108px;height:108px}
+  #page-kasir .jrn-kat-donut-row{gap:8px;padding:12px 12px 6px}
+  #page-kasir .jrn-kat-name{font-size:9.5px}
+  #page-kasir .jrn-kat-pct{font-size:8.5px}
+  #page-kasir .jrn-kat-row-name{font-size:9.5px}
+  #page-kasir .jrn-kat-row-val{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-kasir .jrn-card,#page-kasir .jrn-kat-fill{animation:none!important}
+  #page-kasir .jrn-topbar-v3 .kasir-top-btn,#page-kasir .jrn-icon-btn,#page-kasir .jrn-kat-row,#page-kasir .jrn-kat-legend-item{transition:none!important}
+}
+</style>
+
+<style id="ateena-jurnal-deck-v4">
+/* ============================================================
+   JURNAL UMUM V4 — panel ringkasan horizontal, chrome tenang,
+   ledger satu kolom penuh. Fokus: keterbacaan & ritme 4px.
+   ============================================================ */
+
+/* Header halaman */
+#page-kasir>.kasir-topbar.jrn-topbar-v3{
+  padding:18px 20px;border-radius:18px;margin-bottom:16px;
+  box-shadow:0 8px 24px rgba(15,23,42,.045)
+}
+#page-kasir .jrn-eyebrow{
+  gap:6px;margin-bottom:4px;color:var(--mt);font-size:10px;
+  font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .jrn-eyebrow-dot{width:5px;height:5px;background:var(--p1);box-shadow:none}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .page-title{
+  font-size:21px;font-weight:700;letter-spacing:-.03em
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .page-sub{font-size:11px}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .jrn-actions{gap:8px}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn{
+  min-height:36px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;
+  background:var(--sf2);color:var(--tx);font-size:11px;font-weight:600;
+  letter-spacing:0;box-shadow:none;transform:none
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in,
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out,
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer,
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok{
+  background:var(--sf2);border-color:var(--bd);color:var(--tx)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in .jrn-btn-ico{color:#059669}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out .jrn-btn-ico{color:#dc2626}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer .jrn-btn-ico{color:var(--p1)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok .jrn-btn-ico{color:#b45309}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in .jrn-btn-ico{color:#6ee7b7}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out .jrn-btn-ico{color:#fca5a5}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer .jrn-btn-ico{color:#9dbcff}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok .jrn-btn-ico{color:#fbbf24}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn:hover{
+  background:var(--sf);border-color:rgba(59,108,246,.22);
+  box-shadow:0 2px 8px rgba(15,23,42,.05);transform:none
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn:active{transform:scale(.985)}
+
+/* Bar kontrol panel */
+#page-kasir .jrn-deck-shell{margin-bottom:16px;min-width:0}
+#page-kasir .jrn-deck-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 2px 8px
+}
+#page-kasir .jrn-deck-copy{display:flex;align-items:baseline;gap:8px;min-width:0}
+#page-kasir .jrn-deck-kicker{
+  color:var(--tx);font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap
+}
+#page-kasir .jrn-deck-caption{
+  color:var(--mt);font-size:10px;font-weight:500;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis
+}
+#page-kasir .jrn-deck-control{display:flex;align-items:center;gap:4px;flex-shrink:0}
+#page-kasir .jrn-deck-index{
+  min-width:36px;text-align:right;color:var(--mt);font-size:9.5px;
+  font-weight:700;font-variant-numeric:tabular-nums
+}
+#page-kasir .jrn-deck-nav{
+  width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--mt);
+  cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease
+}
+#page-kasir .jrn-deck-nav svg{
+  width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round
+}
+#page-kasir .jrn-deck-nav:hover:not(:disabled){
+  background:var(--p4);border-color:rgba(59,108,246,.24);color:var(--p1)
+}
+#page-kasir .jrn-deck-nav:disabled{opacity:.35;cursor:default}
+
+/* Rail horizontal */
+#page-kasir .jrn-deck{
+  display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  overscroll-behavior-x:contain;
+  padding:2px 2px 12px;scrollbar-width:thin;
+  scrollbar-color:rgba(100,116,139,.32) transparent
+}
+#page-kasir .jrn-deck::-webkit-scrollbar{height:6px}
+#page-kasir .jrn-deck::-webkit-scrollbar-thumb{background:rgba(100,116,139,.3);border-radius:999px}
+#page-kasir .jrn-deck::-webkit-scrollbar-track{background:transparent}
+#page-kasir .jrn-deck:focus-visible{outline:2px solid var(--p1);outline-offset:2px;border-radius:18px}
+
+/* Semua panel: lebar dan tinggi sama */
+#page-kasir .jrn-deck-card{
+  flex:0 0 clamp(300px,28vw,360px);height:400px;min-width:0;
+  display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always;
+  border-radius:18px;overflow:hidden;box-sizing:border-box
+}
+@media(min-width:769px) and (max-width:1120px){
+  #page-kasir .jrn-deck-card .kbc-accounts{grid-template-columns:1fr}
+  #page-kasir .jrn-deck-card .kbc-acc-body{
+    flex-direction:row;align-items:center;justify-content:space-between;gap:8px
+  }
+}
+
+/* Panel 1 — Total Saldo */
+#page-kasir .jrn-deck-card.kasir-balance-card{
+  padding:20px;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(155deg,#13223f 0%,#0a1426 100%);
+  box-shadow:0 14px 30px rgba(15,31,74,.18);
+  transition:border-color .16s ease,box-shadow .16s ease
+}
+#page-kasir .jrn-deck-card.kasir-balance-card::after{display:none}
+#page-kasir .jrn-deck-card.kasir-balance-card:hover{
+  transform:none;border-color:rgba(255,255,255,.15);
+  box-shadow:0 16px 34px rgba(15,31,74,.22)
+}
+#page-kasir .jrn-deck-card.kasir-balance-card:active{transform:none}
+#page-kasir .kbc-eyebrow{
+  gap:8px;color:rgba(255,255,255,.68);font-size:9.5px;font-weight:600;
+  letter-spacing:0;text-transform:none
+}
+#page-kasir .kbc-eyebrow-ico{
+  width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.08)
+}
+#page-kasir .kbc-live{
+  padding:4px 8px;border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.64);
+  font-size:9px;font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .kbc-live-dot{width:5px;height:5px;background:#34d399;box-shadow:none}
+#page-kasir .kbc-label{
+  margin-top:24px;color:rgba(255,255,255,.6);font-size:11px;
+  font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .kbc-value{
+  margin-top:6px;color:#fff;font-size:clamp(27px,2.8vw,38px);
+  font-weight:700;letter-spacing:-.04em;line-height:1.08
+}
+#page-kasir .kbc-sub{
+  margin-top:6px;color:rgba(255,255,255,.52);font-size:10.5px;font-weight:500
+}
+#page-kasir .kbc-accounts{
+  grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;
+  padding-top:18px;border-top:1px solid rgba(255,255,255,.08)
+}
+#page-kasir .kbc-account{
+  gap:8px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.055);transition:background .16s ease,border-color .16s ease
+}
+#page-kasir .kbc-account:hover{background:rgba(255,255,255,.09);transform:none;border-color:rgba(255,255,255,.16)}
+#page-kasir .kbc-account:active{transform:none}
+#page-kasir .kbc-acc-ico{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.08)}
+#page-kasir .kbc-acc-label{
+  color:rgba(255,255,255,.56);font-size:9px;font-weight:600;
+  letter-spacing:0;text-transform:none
+}
+#page-kasir .kbc-acc-value{font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+#page-kasir .kbc-foot{
+  margin-top:12px;color:rgba(255,255,255,.46);font-size:9px;font-weight:500
+}
+#page-kasir .kbc-foot-dot{width:4px;height:4px;background:rgba(255,255,255,.4)}
+
+/* Panel 2 — Arus Kas */
+#page-kasir .jrn-deck-card.kasir-cashflow-card{
+  padding:20px;border:1px solid var(--bd);border-radius:18px;
+  background:var(--sf);box-shadow:0 8px 22px rgba(15,23,42,.045)
+}
+body.dark #page-kasir .jrn-deck-card.kasir-cashflow-card{
+  background:var(--sf);border-color:var(--bd);box-shadow:0 10px 24px rgba(0,0,0,.2)
+}
+#page-kasir .kcf-eyebrow{
+  color:var(--mt);font-size:9.5px;font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .kcf-title{
+  margin-top:2px;color:var(--tx);font-size:14px;font-weight:700;letter-spacing:-.02em
+}
+#page-kasir .kasir-month-nav-compact{padding:2px;border-radius:999px}
+#page-kasir .kcf-nav-btn{width:24px;height:24px}
+#page-kasir .kasir-month-nav-compact span{
+  min-width:72px;font-size:9.5px;font-weight:600;letter-spacing:0
+}
+#page-kasir .kcf-main{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  margin-top:28px;flex-wrap:nowrap
+}
+#page-kasir .kcf-net{
+  font-size:clamp(24px,2.6vw,31px);font-weight:700;letter-spacing:-.04em;line-height:1.1
+}
+#page-kasir .kasir-cashflow-card .kasir-hero-status{
+  margin-top:0;padding:3px 8px;font-size:9px;font-weight:600;letter-spacing:0
+}
+#page-kasir .kcf-bar{
+  height:8px;margin:20px 0 16px;border-radius:999px;background:var(--sf2)
+}
+#page-kasir .khb-masuk{background:#059669}
+#page-kasir .khb-keluar{background:#dc2626}
+#page-kasir .kcf-legend{gap:8px}
+#page-kasir .kcf-stat{
+  gap:1px 6px;padding:9px 10px;border-radius:10px;
+  background:var(--sf2);border:1px solid var(--bd)
+}
+#page-kasir .kcf-stat-label{
+  color:var(--mt);font-size:9px;font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .kcf-stat b{font-size:11.5px;font-weight:700}
+#page-kasir .kcf-stat span:last-child{font-size:9px;font-weight:500}
+#page-kasir .kcf-note{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--bd);
+  color:var(--mt);font-size:9.5px;line-height:1.5
+}
+
+/* Panel 3 & 4 — kartu grafik dan kategori */
+#page-kasir .jrn-deck-card.jrn-card-chart{
+  background:var(--sf);box-shadow:0 8px 22px rgba(15,23,42,.045)
+}
+body.dark #page-kasir .jrn-deck-card.jrn-card-chart{
+  background:var(--sf);box-shadow:0 10px 24px rgba(0,0,0,.2)
+}
+#page-kasir .jrn-deck-card .jrn-card-head{padding:20px 20px 0;flex-shrink:0}
+#page-kasir .jrn-deck-card .jrn-card-head-main{gap:10px}
+#page-kasir .jrn-card-ico{
+  width:32px;height:32px;border-radius:9px;border:1px solid var(--bd);
+  background:var(--sf2);color:var(--mt)
+}
+#page-kasir .jrn-card-ico.chart{
+  background:rgba(59,108,246,.08);border-color:rgba(59,108,246,.16);color:var(--p1)
+}
+#page-kasir .jrn-card-ico.ledger{
+  background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.16);color:#047857
+}
+#page-kasir .jrn-card-ico.cat{
+  background:rgba(180,83,9,.08);border-color:rgba(180,83,9,.16);color:#b45309
+}
+body.dark #page-kasir .jrn-card-ico.chart{
+  background:rgba(122,162,255,.1);border-color:rgba(122,162,255,.2);color:#9dbcff
+}
+body.dark #page-kasir .jrn-card-ico.ledger{
+  background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.2);color:#6ee7b7
+}
+body.dark #page-kasir .jrn-card-ico.cat{
+  background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.2);color:#fbbf24
+}
+#page-kasir .jrn-card-title{
+  color:var(--tx);font-size:14.5px;font-weight:700;letter-spacing:-.02em
+}
+#page-kasir .jrn-card-sub{color:var(--mt);font-size:10.5px;font-weight:500}
+#page-kasir .jrn-chart-period{
+  padding:4px 8px;border:1px solid var(--bd);background:var(--sf2);
+  color:var(--mt);font-size:9.5px;font-weight:600;letter-spacing:0
+}
+#page-kasir .jrn-chart-kpis{
+  grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 20px 0;gap:8px;flex-shrink:0
+}
+#page-kasir .jrn-kpi{padding:9px 10px;border-radius:10px;background:var(--sf2);border:1px solid var(--bd)}
+#page-kasir .jrn-kpi.net{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+#page-kasir .jrn-kpi.net .jrn-kpi-val{margin-top:0;text-align:right}
+#page-kasir .jrn-kpi-lbl{
+  gap:5px;color:var(--mt);font-size:8.5px;font-weight:600;
+  letter-spacing:0;text-transform:none
+}
+#page-kasir .jrn-kpi-val{
+  margin-top:3px;font-size:13.5px;font-weight:700;letter-spacing:-.02em
+}
+#page-kasir .jrn-card-chart .jrn-chart-wrap{
+  flex:1 1 auto;height:auto;min-height:146px;margin:12px 14px 0
+}
+#page-kasir .jrn-card-chart .jrn-chart-foot{
+  flex-shrink:0;margin-top:0;padding:10px 20px 16px;
+  font-size:9px;font-weight:500;gap:6px 12px
+}
+#page-kasir .jrn-foot-item b{font-weight:700}
+
+/* Analisis kategori */
+#page-kasir .jrn-deck-card.jrn-card-cat{
+  background:var(--sf);box-shadow:0 8px 22px rgba(15,23,42,.045)
+}
+body.dark #page-kasir .jrn-deck-card.jrn-card-cat{
+  background:var(--sf);box-shadow:0 10px 24px rgba(0,0,0,.2)
+}
+#page-kasir .jrn-cat-total-badge{
+  max-width:96px;padding:4px 8px;border:1px solid var(--bd);background:var(--sf2);
+  color:var(--tx);font-size:9px;font-weight:700
+}
+#page-kasir .jrn-kat-tabs{margin:14px 20px 0;border-radius:10px}
+#page-kasir .jrn-kat-tab{
+  min-height:30px;padding:6px 8px;border-radius:8px;
+  font-size:10px;font-weight:600
+}
+#page-kasir .jrn-kat-tab.active{box-shadow:none;border:1px solid var(--bd)}
+#page-kasir .jrn-kat-donut-row{
+  flex-shrink:0;padding:16px 20px 8px;gap:12px;align-items:center
+}
+#page-kasir .jrn-kat-donut-wrap{width:120px;height:120px}
+#page-kasir .jrn-kat-donut-lbl{
+  color:var(--mt);font-size:8px;font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .jrn-kat-donut-total{font-size:12px;font-weight:700}
+#page-kasir .jrn-kat-legend{
+  display:flex;flex-direction:column;gap:0;min-width:0;align-self:stretch;
+  justify-content:center;overflow:hidden
+}
+#page-kasir .jrn-kat-legend-item{gap:6px;padding:3px 2px;border-radius:6px}
+#page-kasir .jrn-kat-swatch{width:7px;height:7px;border-radius:2px}
+#page-kasir .jrn-kat-name{font-size:9.5px;font-weight:600}
+#page-kasir .jrn-kat-pct{font-size:8.5px;font-weight:600}
+#page-kasir .jrn-kat-more{font-size:8.5px;font-weight:500;padding:3px 2px}
+#page-kasir .jrn-kat-divider{
+  flex-shrink:0;margin:2px 20px 6px;color:var(--mt2);
+  font-size:9px;font-weight:600;letter-spacing:0;text-transform:none
+}
+#page-kasir .jrn-kat-bars{
+  flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;
+  overscroll-behavior:contain;padding:0 14px 16px
+}
+#page-kasir .jrn-kat-row{gap:7px;padding:5px 4px;border-radius:8px}
+#page-kasir .jrn-kat-rank{width:16px;height:16px;border-radius:5px;font-size:7.5px;font-weight:600}
+#page-kasir .jrn-kat-row-name{font-size:10px;font-weight:600}
+#page-kasir .jrn-kat-row.is-top .jrn-kat-row-name{font-weight:700}
+#page-kasir .jrn-kat-row-val{font-size:9.5px;font-weight:700}
+#page-kasir .jrn-kat-row-val em{font-size:8px;font-weight:500}
+#page-kasir .jrn-kat-track{height:5px;margin-top:4px}
+#page-kasir .jrn-card-cat .jrn-kat-empty{flex:1 1 auto;justify-content:center}
+
+/* Ledger — satu kolom penuh */
+#page-kasir .jrn-ledger-full{
+  margin-top:0;border-radius:18px;box-shadow:0 8px 22px rgba(15,23,42,.045)
+}
+body.dark #page-kasir .jrn-ledger-full{box-shadow:0 10px 24px rgba(0,0,0,.2)}
+#page-kasir .jrn-ledger-full .jrn-ledger-head{padding:20px 20px 0}
+#page-kasir .jrn-ledger-full .jrn-search-row{padding:14px 20px 0}
+#page-kasir .jrn-ledger-full .jrn-summary{padding:8px 20px 0}
+#page-kasir .jrn-ledger-full .jrn-ledger-meta{padding:6px 20px 0}
+#page-kasir .jrn-ledger-full .jrn-tbl-wrap{
+  margin:10px 20px 18px;border-radius:12px;max-height:640px
+}
+#page-kasir .jrn-count-badge{font-weight:700;letter-spacing:0}
+#page-kasir .jrn-icon-btn{transform:none}
+#page-kasir .jrn-icon-btn:hover{transform:none}
+#page-kasir .jrn-filter-btn.active{
+  border-color:var(--p1);background:var(--p1);color:#fff;box-shadow:none
+}
+#page-kasir .jrn-scope-badge{letter-spacing:0;font-weight:600}
+#page-kasir #tbl-jurnal thead th{
+  padding:10px 12px;background:var(--sf2);border-bottom:1px solid var(--bd);
+  color:var(--mt);font-size:9px;font-weight:600;letter-spacing:0;
+  text-transform:none;text-align:left;white-space:nowrap
+}
+#page-kasir #tbl-jurnal tbody td{
+  padding:10px 12px;border-bottom:1px solid var(--bd);font-size:11.5px
+}
+#page-kasir .jrn-tgl{width:82px}
+#page-kasir .jrn-date-day{font-size:11.5px;font-weight:700}
+#page-kasir .jrn-date-mon{
+  margin-left:3px;color:var(--mt);font-size:8.5px;font-weight:600;
+  letter-spacing:0;text-transform:none
+}
+#page-kasir .jrn-date-year{font-size:8.5px;font-weight:500}
+#page-kasir .jrn-ket-main{font-size:11.5px;font-weight:600}
+#page-kasir .jrn-ket-sub{font-size:9px;font-weight:500}
+#page-kasir .jrn-ket-chip{font-size:7.5px;font-weight:600;letter-spacing:0}
+#page-kasir #tbl-jurnal td.jrn-c-num{font-size:11px;font-weight:600;letter-spacing:0}
+#page-kasir .jrn-saldo-label{
+  color:var(--mt);font-size:9px;font-weight:600;letter-spacing:0;text-transform:none
+}
+
+/* Mobile: satu panel + intip panel berikutnya */
+@media(max-width:768px){
+  #page-kasir>.kasir-topbar.jrn-topbar-v3{padding:16px;border-radius:16px;margin-bottom:12px}
+  #page-kasir>.kasir-topbar.jrn-topbar-v3 .page-title{font-size:19px}
+  #page-kasir .jrn-deck-shell{margin-bottom:12px}
+  #page-kasir .jrn-deck-bar{padding:0 0 6px;gap:8px}
+  #page-kasir .jrn-deck-caption{display:none}
+  #page-kasir .jrn-deck{gap:12px;padding:1px 1px 10px}
+  #page-kasir .jrn-deck-card{
+    flex-basis:min(86vw,360px);height:376px;border-radius:16px
+  }
+  #page-kasir .jrn-deck-card .jrn-card-head{padding:14px 16px 0}
+  #page-kasir .jrn-card-title{font-size:13.5px}
+  #page-kasir .jrn-card-sub{font-size:9.5px}
+  #page-kasir .jrn-card-ico{width:30px;height:30px;border-radius:8px}
+  #page-kasir .jrn-chart-kpis{padding:12px 16px 0;gap:6px}
+  #page-kasir .jrn-kpi{padding:7px 8px}
+  #page-kasir .jrn-kpi-lbl{font-size:7.5px}
+  #page-kasir .jrn-kpi-val{font-size:11.5px}
+  #page-kasir .jrn-card-chart .jrn-chart-wrap{margin:10px 8px 0;min-height:140px}
+  #page-kasir .jrn-card-chart .jrn-chart-foot{padding:9px 16px 14px;font-size:8px}
+  #page-kasir .jrn-kat-tabs{margin:10px 16px 0}
+  #page-kasir .jrn-kat-tab{min-height:28px}
+  #page-kasir .jrn-kat-donut-row{padding:10px 16px 4px;gap:10px}
+  #page-kasir .jrn-kat-donut-wrap{width:96px;height:96px}
+  #page-kasir .jrn-kat-legend{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:2px 6px;align-content:start;justify-content:initial
+  }
+  #page-kasir .jrn-kat-legend-item{padding:3px 2px}
+  #page-kasir .jrn-kat-name{font-size:8.5px}
+  #page-kasir .jrn-kat-pct{display:none}
+  #page-kasir .jrn-kat-more{grid-column:1/-1;text-align:center}
+  #page-kasir .jrn-kat-divider{margin:0 16px 4px}
+  #page-kasir .jrn-kat-bars{padding:0 10px 14px}
+  #page-kasir .jrn-ledger-full .jrn-ledger-head{padding:16px 16px 0}
+  #page-kasir .jrn-ledger-full .jrn-search-row{padding:12px 16px 0}
+  #page-kasir .jrn-ledger-full .jrn-summary{padding:7px 16px 0}
+  #page-kasir .jrn-ledger-full .jrn-ledger-meta{padding:5px 16px 0}
+  #page-kasir .jrn-ledger-full .jrn-tbl-wrap{margin:8px 12px 12px;max-height:none}
+  #page-kasir #tbl-jurnal th,#page-kasir #tbl-jurnal td{padding:7px 4px!important;font-size:10px!important}
+  #page-kasir #tbl-jurnal thead th{
+    padding:8px 4px!important;font-size:8px!important;font-weight:600;
+    letter-spacing:0;text-transform:none;white-space:nowrap!important
+  }
+  #page-kasir #tbl-jurnal .jrn-ket-main{font-size:10.5px}
+  #page-kasir #tbl-jurnal .jrn-ket-sub{font-size:7.5px}
+  #page-kasir #tbl-jurnal .jrn-ket-chip{font-size:7px}
+  #page-kasir #tbl-jurnal td.jrn-c-num{font-size:10px!important;padding:7px 3px!important}
+  #page-kasir #tbl-jurnal .jrn-date-day{font-size:10.5px}
+  #page-kasir #tbl-jurnal .jrn-date-mon,#page-kasir #tbl-jurnal .jrn-date-year{font-size:7.5px}
+  #page-kasir #tbl-jurnal tr.jrn-saldo-row td{font-size:8.5px!important}
+  #page-kasir #tbl-jurnal .jrn-saldo-label{font-size:7.5px}
+}
+@media(max-width:420px){
+  #page-kasir .jrn-deck-card{height:368px}
+  #page-kasir .jrn-deck-card.kasir-balance-card,
+  #page-kasir .jrn-deck-card.kasir-cashflow-card{padding:16px}
+  #page-kasir .kbc-value{font-size:27px}
+  #page-kasir .kbc-label{margin-top:20px}
+  #page-kasir .kcf-main{margin-top:22px}
+  #page-kasir .kcf-net{font-size:24px}
+  #page-kasir .jrn-deck-card .jrn-card-head{padding:14px 14px 0}
+  #page-kasir .jrn-chart-kpis{padding:10px 14px 0}
+  #page-kasir .jrn-chart-kpis{gap:5px}
+  #page-kasir .jrn-kpi{padding:7px}
+  #page-kasir .jrn-kpi-lbl{font-size:7px}
+  #page-kasir .jrn-kpi-val{font-size:10.5px}
+  #page-kasir .jrn-card-chart .jrn-chart-foot{padding:8px 14px 12px;gap:4px 8px}
+  #page-kasir .jrn-kat-tabs{margin:10px 14px 0}
+  #page-kasir .jrn-kat-donut-row{padding:8px 14px 4px;gap:8px}
+  #page-kasir .jrn-kat-donut-wrap{width:96px;height:96px}
+  #page-kasir .jrn-kat-name{font-size:8.5px}
+  #page-kasir .jrn-kat-bars{padding:0 8px 12px}
+  #page-kasir .jrn-ledger-full .jrn-ledger-head{padding:14px 14px 0}
+  #page-kasir .jrn-ledger-full .jrn-search-row{padding:10px 14px 0}
+  #page-kasir .jrn-ledger-full .jrn-tbl-wrap{margin:7px 10px 10px}
+}
+@media(max-width:360px){
+  #page-kasir .jrn-deck-card .kbc-accounts{grid-template-columns:1fr}
+  #page-kasir .jrn-deck-card .kbc-acc-body{
+    flex-direction:row;align-items:center;justify-content:space-between;gap:8px
+  }
+  #page-kasir .jrn-ledger-full .jrn-tbl-wrap{overflow-x:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-kasir .jrn-deck{scroll-behavior:auto}
+  #page-kasir .jrn-deck-card{animation:none!important}
+}
+</style>
+
+<style id="ateena-jurnal-glass-v5">
+/* ============================================================
+   JURNAL UMUM V5 — panel ringkasan glassmorphism.
+   Total Saldo tetap menjadi momen utama: kaca gelap, gradasi
+   tenang, dan motif anyaman garis yang halus.
+   ============================================================ */
+
+#page-kasir .jrn-deck-shell{position:relative;isolation:isolate}
+#page-kasir .jrn-deck-shell::before{
+  content:"";position:absolute;left:0;right:0;top:30px;bottom:-2px;z-index:0;
+  border-radius:24px;pointer-events:none;
+  background:
+    radial-gradient(48% 110% at 8% 38%,rgba(59,108,246,.14),transparent 68%),
+    radial-gradient(42% 100% at 96% 34%,rgba(16,185,129,.1),transparent 68%),
+    radial-gradient(44% 100% at 52% 100%,rgba(180,83,9,.06),transparent 70%),
+    linear-gradient(105deg,rgba(59,108,246,.035),transparent 48%);
+  filter:blur(18px);opacity:.9
+}
+#page-kasir .jrn-deck-bar,#page-kasir .jrn-deck{position:relative;z-index:1}
+#page-kasir .jrn-deck{padding-right:12px}
+@media(max-width:768px){
+  #page-kasir .jrn-deck{padding-right:12px}
+}
+
+/* Kaca dasar untuk seluruh panel ringkasan */
+#page-kasir .jrn-deck-card{
+  position:relative;isolation:isolate;
+  border:1px solid rgba(255,255,255,.62);
+  background:linear-gradient(145deg,rgba(255,255,255,.63) 0%,rgba(255,255,255,.39) 48%,rgba(255,255,255,.27) 100%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:
+    0 18px 36px rgba(15,23,42,.085),
+    0 2px 6px rgba(15,23,42,.035),
+    inset 0 1px 0 rgba(255,255,255,.88),
+    inset 0 -1px 0 rgba(255,255,255,.24);
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease
+}
+#page-kasir .jrn-deck-card::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(120% 75% at 10% 0%,rgba(255,255,255,.43),transparent 46%),
+    linear-gradient(180deg,rgba(255,255,255,.14),transparent 36%);
+  opacity:.88
+}
+#page-kasir .jrn-deck-card>*{position:relative;z-index:1}
+
+/* Arus Kas — kaca netral dengan petunjuk hijau/merah yang tipis */
+#page-kasir .jrn-deck-card.kasir-cashflow-card{
+  border-color:rgba(255,255,255,.6);
+  background:
+    radial-gradient(100% 105% at 0% 0%,rgba(16,185,129,.095),transparent 46%),
+    radial-gradient(85% 85% at 100% 100%,rgba(239,68,68,.055),transparent 52%),
+    linear-gradient(145deg,rgba(255,255,255,.61) 0%,rgba(255,255,255,.34) 100%)
+}
+#page-kasir .jrn-deck-card.kasir-cashflow-card::before{
+  background:
+    radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.5),transparent 44%),
+    linear-gradient(160deg,rgba(255,255,255,.13),transparent 42%)
+}
+
+/* Grafik Harian — kaca dengan bias biru data */
+#page-kasir .jrn-deck-card.jrn-card-chart{
+  border-color:rgba(255,255,255,.62);
+  background:
+    radial-gradient(100% 100% at 0% 0%,rgba(59,108,246,.085),transparent 46%),
+    linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.34) 100%)
+}
+#page-kasir .jrn-deck-card.jrn-card-chart::before{
+  background:
+    radial-gradient(120% 80% at 6% 0%,rgba(255,255,255,.5),transparent 44%),
+    linear-gradient(160deg,rgba(255,255,255,.13),transparent 44%)
+}
+
+/* Analisis Kategori — kaca dengan bias amber yang tenang */
+#page-kasir .jrn-deck-card.jrn-card-cat{
+  border-color:rgba(255,255,255,.6);
+  background:
+    radial-gradient(100% 100% at 100% 0%,rgba(180,83,9,.08),transparent 48%),
+    linear-gradient(145deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.34) 100%)
+}
+#page-kasir .jrn-deck-card.jrn-card-cat::before{
+  background:
+    radial-gradient(120% 80% at 94% 0%,rgba(255,255,255,.5),transparent 44%),
+    linear-gradient(160deg,rgba(255,255,255,.13),transparent 44%)
+}
+
+/* Total Saldo — kaca gelap, gradasi, dan motif anyaman minimalis */
+#page-kasir .jrn-deck-card.kasir-balance-card{
+  border-color:rgba(255,255,255,.15);
+  background:
+    radial-gradient(100% 110% at 100% 0%,rgba(122,162,255,.22),transparent 46%),
+    linear-gradient(150deg,rgba(17,36,68,.97) 0%,rgba(9,20,38,.94) 58%,rgba(14,32,58,.92) 100%);
+  -webkit-backdrop-filter:blur(24px) saturate(132%);
+  backdrop-filter:blur(24px) saturate(132%);
+  box-shadow:
+    0 20px 44px rgba(8,22,48,.25),
+    0 2px 8px rgba(8,22,48,.14),
+    inset 0 1px 0 rgba(255,255,255,.15),
+    inset 0 -1px 0 rgba(255,255,255,.05)
+}
+#page-kasir .jrn-deck-card.kasir-balance-card::before{
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.025) 32%,transparent 56%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12px);
+  opacity:.9;
+  -webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.72) 42%,transparent 80%);
+  mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.72) 42%,transparent 80%)
+}
+#page-kasir .jrn-deck-card.kasir-balance-card::after{
+  display:block;content:"";position:absolute;z-index:0;pointer-events:none;
+  width:250px;height:250px;right:-96px;top:-112px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 50px rgba(255,255,255,.018);
+  background:radial-gradient(circle at 50% 50%,rgba(122,162,255,.12),transparent 64%)
+}
+#page-kasir .jrn-deck-card.kasir-balance-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.22);
+  box-shadow:
+    0 22px 48px rgba(8,22,48,.28),
+    0 2px 8px rgba(8,22,48,.16),
+    inset 0 1px 0 rgba(255,255,255,.18)
+}
+#page-kasir .jrn-deck-card.kasir-balance-card:active{transform:translateY(0)}
+
+/* Lapisan kaca kecil di dalam kartu */
+#page-kasir .jrn-deck-card .jrn-kpi,
+#page-kasir .jrn-deck-card .kcf-stat,
+#page-kasir .jrn-deck-card .jrn-chart-period,
+#page-kasir .jrn-deck-card .jrn-cat-total-badge,
+#page-kasir .jrn-deck-card .jrn-kat-tabs{
+  background:rgba(255,255,255,.38);
+  border-color:rgba(255,255,255,.52)
+}
+#page-kasir .jrn-deck-card .kcf-bar{background:rgba(255,255,255,.42)}
+#page-kasir .jrn-deck-card .jrn-kat-track{background:rgba(15,23,42,.1)}
+#page-kasir .jrn-deck-card .jrn-kat-tab.active{
+  background:rgba(255,255,255,.68);
+  border-color:rgba(255,255,255,.58)
+}
+
+/* Mode gelap: kaca tetap terbaca, bukan sekadar transparan */
+body.dark #page-kasir .jrn-deck-shell::before{
+  background:
+    radial-gradient(48% 110% at 8% 38%,rgba(122,162,255,.12),transparent 68%),
+    radial-gradient(42% 100% at 96% 34%,rgba(52,211,153,.07),transparent 68%),
+    radial-gradient(44% 100% at 52% 100%,rgba(251,191,36,.045),transparent 70%),
+    linear-gradient(105deg,rgba(122,162,255,.035),transparent 48%);
+  opacity:.8
+}
+body.dark #page-kasir .jrn-deck-card{
+  border-color:rgba(255,255,255,.12);
+  background:linear-gradient(145deg,rgba(32,42,60,.76) 0%,rgba(17,25,40,.6) 100%);
+  box-shadow:
+    0 18px 38px rgba(0,0,0,.28),
+    0 2px 8px rgba(0,0,0,.16),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -1px 0 rgba(255,255,255,.025)
+}
+body.dark #page-kasir .jrn-deck-card::before{
+  background:
+    radial-gradient(120% 75% at 10% 0%,rgba(255,255,255,.09),transparent 46%),
+    linear-gradient(180deg,rgba(255,255,255,.035),transparent 38%)
+}
+body.dark #page-kasir .jrn-deck-card.kasir-cashflow-card{
+  background:
+    radial-gradient(100% 105% at 0% 0%,rgba(16,185,129,.09),transparent 46%),
+    radial-gradient(85% 85% at 100% 100%,rgba(239,68,68,.055),transparent 52%),
+    linear-gradient(145deg,rgba(32,42,60,.78) 0%,rgba(16,24,39,.62) 100%)
+}
+body.dark #page-kasir .jrn-deck-card.jrn-card-chart{
+  background:
+    radial-gradient(100% 100% at 0% 0%,rgba(122,162,255,.085),transparent 46%),
+    linear-gradient(145deg,rgba(32,42,60,.78) 0%,rgba(16,24,39,.62) 100%)
+}
+body.dark #page-kasir .jrn-deck-card.jrn-card-cat{
+  background:
+    radial-gradient(100% 100% at 100% 0%,rgba(251,191,36,.07),transparent 48%),
+    linear-gradient(145deg,rgba(32,42,60,.78) 0%,rgba(16,24,39,.62) 100%)
+}
+body.dark #page-kasir .jrn-deck-card.kasir-balance-card{
+  border-color:rgba(122,162,255,.24);
+  background:
+    radial-gradient(100% 110% at 100% 0%,rgba(122,162,255,.2),transparent 46%),
+    linear-gradient(150deg,rgba(23,43,77,.97) 0%,rgba(8,17,32,.95) 58%,rgba(12,27,50,.93) 100%);
+  box-shadow:
+    0 20px 44px rgba(0,0,0,.32),
+    0 2px 8px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -1px 0 rgba(255,255,255,.04)
+}
+body.dark #page-kasir .jrn-deck-card .jrn-kpi,
+body.dark #page-kasir .jrn-deck-card .kcf-stat,
+body.dark #page-kasir .jrn-deck-card .jrn-chart-period,
+body.dark #page-kasir .jrn-deck-card .jrn-cat-total-badge,
+body.dark #page-kasir .jrn-deck-card .jrn-kat-tabs{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.1)
+}
+body.dark #page-kasir .jrn-deck-card .kcf-bar{background:rgba(255,255,255,.1)}
+body.dark #page-kasir .jrn-deck-card .jrn-kat-track{background:rgba(255,255,255,.12)}
+body.dark #page-kasir .jrn-deck-card .jrn-kat-tab.active{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.13)
+}
+
+/* Fallback bila browser tidak mendukung backdrop-filter */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #page-kasir .jrn-deck-card.kasir-cashflow-card,
+  #page-kasir .jrn-deck-card.jrn-card-chart,
+  #page-kasir .jrn-deck-card.jrn-card-cat{background:rgba(255,255,255,.92)}
+  #page-kasir .jrn-deck-card.kasir-balance-card{background:#0d1b33}
+  body.dark #page-kasir .jrn-deck-card.kasir-cashflow-card,
+  body.dark #page-kasir .jrn-deck-card.jrn-card-chart,
+  body.dark #page-kasir .jrn-deck-card.jrn-card-cat{background:#182134}
+  body.dark #page-kasir .jrn-deck-card.kasir-balance-card{background:#0a172c}
+}
+</style>
+
+<style id="ateena-jurnal-header-akun-v6">
+/* ============================================================
+   Header Jurnal Umum — gradient biru yang sama dengan Order Masuk.
+   Modul Kas Toko / Rekening Modal menyala saat dipilih sebagai
+   filter akun jurnal.
+   ============================================================ */
+
+#page-kasir>.kasir-topbar.jrn-topbar-v3{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#3b6cf6 0%,#1e4fd8 58%,#123586 100%);
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff;
+  box-shadow:0 10px 26px rgba(30,79,216,.24)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(80% 120% at 100% 0%,rgba(255,255,255,.12),transparent 46%),
+    linear-gradient(180deg,rgba(255,255,255,.055),transparent 34%)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3>*{position:relative;z-index:1}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .jrn-eyebrow{color:rgba(255,255,255,.76)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .jrn-eyebrow-dot{
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(255,255,255,.14)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .page-title{
+  color:#fff;
+  text-shadow:0 1px 2px rgba(8,22,48,.12)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .page-sub{color:rgba(255,255,255,.74)}
+
+/* Tombol aksi di atas gradient biru */
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.22);
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in{
+  background:rgba(16,185,129,.17);
+  border-color:rgba(167,243,208,.32)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in .jrn-btn-ico{color:#a7f3d0}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out{
+  background:rgba(239,68,68,.16);
+  border-color:rgba(254,202,202,.28)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out .jrn-btn-ico{color:#fecaca}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer{
+  background:rgba(255,255,255,.13);
+  border-color:rgba(191,219,254,.3)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer .jrn-btn-ico{color:#bfdbfe}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok{
+  background:rgba(139,92,246,.17);
+  border-color:rgba(221,214,254,.28)
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok .jrn-btn-ico{color:#ddd6fe}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn:hover{
+  background:rgba(255,255,255,.2);
+  border-color:rgba(255,255,255,.38);
+  box-shadow:0 8px 18px rgba(5,15,50,.18),inset 0 1px 0 rgba(255,255,255,.2);
+  filter:none
+}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in:hover{background:rgba(16,185,129,.26)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out:hover{background:rgba(239,68,68,.24)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer:hover{background:rgba(255,255,255,.2)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok:hover{background:rgba(139,92,246,.26)}
+#page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn:focus-visible{
+  outline:2px solid rgba(255,255,255,.86);
+  outline-offset:2px
+}
+
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3{
+  background:linear-gradient(135deg,#1e4fd8 0%,#123586 58%,#0b1220 100%);
+  border-color:rgba(255,255,255,.1);
+  box-shadow:0 14px 34px rgba(0,0,0,.3)
+}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.14)
+}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in{background:rgba(16,185,129,.15);border-color:rgba(110,231,183,.25)}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out{background:rgba(239,68,68,.14);border-color:rgba(252,165,165,.24)}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer{background:rgba(122,162,255,.12);border-color:rgba(157,188,255,.24)}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok{background:rgba(167,139,250,.14);border-color:rgba(196,181,253,.24)}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-in .jrn-btn-ico{color:#a7f3d0}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-out .jrn-btn-ico{color:#fecaca}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-transfer .jrn-btn-ico{color:#bfdbfe}
+body.dark #page-kasir>.kasir-topbar.jrn-topbar-v3 .kasir-top-btn-cocok .jrn-btn-ico{color:#ddd6fe}
+
+/* Modul akun di kartu Total Saldo — tanda aktif */
+#page-kasir .kbc-account{
+  position:relative;overflow:hidden;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .16s ease
+}
+#page-kasir .kbc-account .kbc-acc-ico{position:relative;isolation:isolate}
+#page-kasir .kbc-account .kbc-acc-ico::after{
+  content:"";position:absolute;right:-3px;top:-3px;
+  width:8px;height:8px;border-radius:50%;
+  background:#67e8f9;border:2px solid #0b1730;
+  opacity:0;transform:scale(.5);
+  transition:opacity .18s ease,transform .18s ease;
+  box-shadow:0 0 0 0 rgba(103,232,249,.42)
+}
+#page-kasir .kbc-account.rekening .kbc-acc-ico::after{
+  background:#c4b5fd;
+  box-shadow:0 0 0 0 rgba(196,181,253,.4)
+}
+#page-kasir .kbc-account.is-active{
+  background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(255,255,255,.08));
+  border-color:rgba(103,232,249,.58);
+  box-shadow:
+    0 0 0 1px rgba(103,232,249,.16),
+    0 0 22px rgba(34,211,238,.14),
+    inset 0 1px 0 rgba(255,255,255,.18)
+}
+#page-kasir .kbc-account.rekening.is-active{
+  background:linear-gradient(135deg,rgba(167,139,250,.16),rgba(255,255,255,.08));
+  border-color:rgba(196,181,253,.58);
+  box-shadow:
+    0 0 0 1px rgba(196,181,253,.15),
+    0 0 22px rgba(167,139,250,.14),
+    inset 0 1px 0 rgba(255,255,255,.18)
+}
+#page-kasir .kbc-account.is-active::before{
+  content:"";position:absolute;left:12px;right:12px;top:0;height:2px;z-index:2;
+  border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,transparent,rgba(103,232,249,.92),transparent);
+  pointer-events:none
+}
+#page-kasir .kbc-account.rekening.is-active::before{
+  background:linear-gradient(90deg,transparent,rgba(196,181,253,.92),transparent)
+}
+#page-kasir .kbc-account.is-active .kbc-acc-ico{
+  background:rgba(103,232,249,.18);
+  color:#e0fbff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 14px rgba(34,211,238,.18)
+}
+#page-kasir .kbc-account.rekening.is-active .kbc-acc-ico{
+  background:rgba(167,139,250,.2);
+  color:#f5f3ff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 14px rgba(167,139,250,.18)
+}
+#page-kasir .kbc-account.is-active .kbc-acc-ico::after{
+  opacity:1;transform:scale(1);
+  animation:kbcAkunPulse 2.2s ease-out infinite
+}
+#page-kasir .kbc-account.is-active .kbc-acc-label{color:rgba(255,255,255,.86)}
+#page-kasir .kbc-account.is-active .kbc-acc-value{color:#fff}
+
+@keyframes kbcAkunPulse{
+  0%{box-shadow:0 0 0 0 rgba(103,232,249,.44)}
+  70%{box-shadow:0 0 0 7px rgba(103,232,249,0)}
+  100%{box-shadow:0 0 0 0 rgba(103,232,249,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-kasir .kbc-account.is-active .kbc-acc-ico::after{animation:none!important}
+}
+</style>
+
+<style id="ateena-mob-nav-liquid-v1">
+/* ============================================================
+   Mobile bottom nav — floating glass + liquid active capsule.
+   Hanya berlaku di mobile; struktur tombol/ID lama dipertahankan.
+   ============================================================ */
+@media(max-width:768px){
+  .mob-bottom-nav{
+    left:max(10px,calc(50% - 280px));
+    right:max(10px,calc(50% - 280px));
+    bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    padding:0;
+    border:1px solid rgba(255,255,255,.62);
+    border-radius:24px;
+    background:linear-gradient(135deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.52) 46%,rgba(244,248,255,.42) 100%);
+    box-shadow:
+      0 18px 46px rgba(15,23,42,.16),
+      0 3px 10px rgba(15,23,42,.07),
+      inset 0 1px 0 rgba(255,255,255,.92),
+      inset 0 -1px 0 rgba(255,255,255,.28);
+    isolation:isolate;
+    z-index:220;
+    overflow:visible;
+  }
+  .mob-bottom-nav::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+    background:
+      radial-gradient(120% 180% at 8% 0%,rgba(255,255,255,.82),transparent 42%),
+      radial-gradient(80% 120% at 92% 100%,rgba(122,162,255,.15),transparent 58%),
+      linear-gradient(180deg,rgba(255,255,255,.18),transparent 42%);
+    -webkit-backdrop-filter:blur(26px) saturate(185%);
+    backdrop-filter:blur(26px) saturate(185%);
+  }
+  .mob-bottom-nav::after{
+    content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
+    opacity:.65;
+  }
+  .mob-nav-items{padding:5px 4px;z-index:1;isolation:isolate}
+  .mob-nav-items>*{position:relative;z-index:1}
+  .mob-nav-btn{
+    border-radius:16px;
+    color:#61718a;
+    white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+    transition:color .28s var(--ease-out),transform .22s var(--ease-spring),filter .28s var(--ease-out);
+  }
+  .mob-nav-btn.active{color:#1e4fd8;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+  .mob-nav-btn.active::before{display:none}
+  .mob-nav-btn .mni{transition:transform .3s var(--ease-spring),filter .28s var(--ease-out)}
+  .mob-nav-btn.active .mni{transform:translateY(-1px) scale(1.1);filter:drop-shadow(0 3px 7px rgba(30,79,216,.24))}
+  .mob-nav-btn.active .mni svg{stroke-width:2.1}
+  .mob-nav-btn:focus-visible{outline:2px solid rgba(30,79,216,.65);outline-offset:1px}
+  .mob-nav-btn::after{background:#3b6cf6}
+
+  .mob-nav-liquid{
+    position:absolute;left:0;top:0;z-index:0;pointer-events:none;
+    width:var(--liq-w,0px);height:var(--liq-h,0px);
+    border-radius:var(--liq-r,16px);
+    background:linear-gradient(135deg,rgba(255,255,255,.60),rgba(232,240,255,.34) 52%,rgba(122,162,255,.20));
+    border:1px solid rgba(255,255,255,.82);
+    box-shadow:
+      0 7px 20px rgba(30,79,216,.16),
+      0 0 0 1px rgba(255,255,255,.18) inset,
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -1px 0 rgba(30,79,216,.07);
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    backdrop-filter:blur(16px) saturate(180%);
+    opacity:0;overflow:hidden;
+    transform:translate3d(var(--liq-x,0px),var(--liq-y,0px),0);
+    will-change:transform,width,height;
+  }
+  .mob-nav-items.has-liquid .mob-nav-liquid{opacity:1}
+  .mob-nav-items.liquid-ready .mob-nav-liquid{
+    transition:
+      transform .52s cubic-bezier(.22,1.12,.36,1),
+      width .46s cubic-bezier(.22,1.12,.36,1),
+      height .46s cubic-bezier(.22,1.12,.36,1),
+      border-radius .46s var(--ease-out),
+      opacity .2s ease;
+  }
+  .mob-nav-liquid::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.05) 48%,rgba(122,162,255,.16));
+    opacity:.8;
+  }
+  .mob-nav-liquid::after{
+    content:"";position:absolute;top:-45%;bottom:-45%;left:-55%;width:42%;border-radius:50%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+    filter:blur(3px);opacity:0;transform:rotate(14deg);
+  }
+  .mob-nav-items.liquid-moving .mob-nav-liquid::after{
+    animation:mobNavLiquidSweep .64s cubic-bezier(.22,1,.36,1)
+  }
+  .mob-nav-liquid[data-kind="fab"]{
+    border-color:rgba(255,255,255,.48);
+    background:linear-gradient(135deg,rgba(122,162,255,.38),rgba(255,255,255,.08));
+    box-shadow:0 10px 26px rgba(30,79,216,.22),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+
+  .mob-nav-fab-wrap{z-index:2}
+  .mob-nav-fab{
+    width:50px;height:50px;top:-27px;
+    border:1px solid rgba(255,255,255,.42);
+    background:linear-gradient(145deg,#5a84ff 0%,#2f5be0 52%,#1e4fd8 100%);
+    box-shadow:
+      0 12px 28px rgba(30,79,216,.38),
+      0 3px 8px rgba(15,23,42,.16),
+      0 0 0 3px rgba(255,255,255,.55),
+      inset 0 1px 0 rgba(255,255,255,.48);
+  }
+  .mob-nav-fab::before{
+    content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;
+    background:linear-gradient(145deg,rgba(255,255,255,.32),transparent 44%);
+  }
+  .mob-nav-fab:active{
+    box-shadow:0 6px 16px rgba(30,79,216,.3),0 0 0 3px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.4)
+  }
+  .mob-nav-fab-label{color:#1e4fd8;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+  .mob-nav-fab.active-fab{
+    box-shadow:
+      0 12px 32px rgba(59,108,246,.52),
+      0 0 0 3px rgba(255,255,255,.62),
+      0 0 0 6px rgba(59,108,246,.16),
+      inset 0 1px 0 rgba(255,255,255,.55)!important;
+  }
+  .main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+  body.role-karyawan .mob-bottom-nav{display:none!important}
+}
+@media(max-width:380px){
+  .mob-nav-btn{font-size:9px;letter-spacing:-.01em;padding-left:2px;padding-right:2px}
+  .mob-nav-fab-label{font-size:8.5px}
+}
+body.dark .mob-bottom-nav{
+  border-color:rgba(255,255,255,.13);
+  background:linear-gradient(135deg,rgba(23,34,58,.84) 0%,rgba(17,26,46,.72) 52%,rgba(11,18,32,.66) 100%);
+  box-shadow:
+    0 20px 50px rgba(0,0,0,.5),
+    0 3px 12px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -1px 0 rgba(0,0,0,.25);
+}
+body.dark .mob-bottom-nav::before{
+  background:
+    radial-gradient(120% 180% at 8% 0%,rgba(255,255,255,.13),transparent 42%),
+    radial-gradient(80% 120% at 92% 100%,rgba(122,162,255,.14),transparent 58%),
+    linear-gradient(180deg,rgba(255,255,255,.06),transparent 42%);
+}
+body.dark .mob-bottom-nav::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+body.dark .mob-nav-btn{color:#94a3b8}
+body.dark .mob-nav-btn.active{color:#dbeafe;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+body.dark .mob-nav-btn.active .mni{filter:drop-shadow(0 3px 8px rgba(122,162,255,.3))}
+body.dark .mob-nav-liquid{
+  background:linear-gradient(135deg,rgba(122,162,255,.30),rgba(255,255,255,.06) 55%,rgba(122,162,255,.1));
+  border-color:rgba(157,188,255,.28);
+  box-shadow:0 8px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.18);
+}
+body.dark .mob-nav-liquid::before{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.02) 48%,rgba(122,162,255,.16))}
+body.dark .mob-nav-liquid[data-kind="fab"]{
+  background:linear-gradient(135deg,rgba(122,162,255,.38),rgba(255,255,255,.06));
+  border-color:rgba(157,188,255,.32);
+  box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);
+}
+body.dark .mob-nav-fab{
+  border-color:rgba(255,255,255,.28);
+  background:linear-gradient(145deg,#5a84ff 0%,#2f5be0 52%,#173fb2 100%);
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.42),
+    0 0 0 3px rgba(17,26,46,.9),
+    0 0 0 1px rgba(122,162,255,.18),
+    inset 0 1px 0 rgba(255,255,255,.28);
+}
+body.dark .mob-nav-fab-label{color:#bfdbfe;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+body.dark .mob-nav-fab.active-fab{
+  box-shadow:
+    0 12px 34px rgba(59,108,246,.55),
+    0 0 0 3px rgba(17,26,46,.9),
+    0 0 0 6px rgba(122,162,255,.2),
+    inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+@keyframes mobNavLiquidSweep{
+  0%{transform:translateX(-40%) rotate(14deg);opacity:0}
+  25%{opacity:.7}
+  100%{transform:translateX(360%) rotate(14deg);opacity:0}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mob-bottom-nav{background:rgba(255,255,255,.96)}
+  .mob-nav-liquid{background:rgba(255,255,255,.82)}
+  body.dark .mob-bottom-nav{background:rgba(17,26,46,.97)}
+  body.dark .mob-nav-liquid{background:rgba(30,42,74,.94)}
+}
+@media(prefers-reduced-motion:reduce){
+  .mob-nav-items.liquid-ready .mob-nav-liquid{transition:none!important}
+  .mob-nav-items.liquid-moving .mob-nav-liquid::after{animation:none!important}
+  .mob-nav-btn,.mob-nav-btn .mni,.mob-nav-fab{transition:none!important}
+}
+
+/* ============================================================
+   Menu lengkap mobile — glass sheet + tile glass.
+   Overlay dan panel tetap full-viewport; panel mengambang seperti dock.
+   ============================================================ */
+#pwa-more-overlay,#emp-more-overlay{
+  background:rgba(8,16,32,.30)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(130%);
+  backdrop-filter:blur(9px) saturate(130%);
+  transition:opacity .28s ease;
+}
+#pwa-more-panel,#emp-more-panel{
+  position:fixed!important;
+  left:max(10px,calc(50% - 280px))!important;
+  right:max(10px,calc(50% - 280px))!important;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  z-index:8001!important;
+  width:auto!important;
+  max-height:calc(100vh - 92px)!important;
+  max-height:calc(100dvh - 92px)!important;
+  padding:20px 14px 14px!important;
+  border:1px solid rgba(255,255,255,.68)!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.88) 0%,rgba(244,249,255,.72) 52%,rgba(232,241,255,.60) 100%)!important;
+  box-shadow:
+    0 28px 70px rgba(15,23,42,.26),
+    0 8px 24px rgba(15,23,42,.10),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(255,255,255,.25)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+  color:var(--tx);
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(59,108,246,.35) transparent;
+  transform-origin:50% 100%;
+}
+#pwa-more-panel::before,#emp-more-panel::before{
+  content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  width:38px;height:4px;border-radius:999px;
+  background:rgba(30,79,216,.18);pointer-events:none;
+}
+#pwa-more-panel::-webkit-scrollbar,#emp-more-panel::-webkit-scrollbar{width:4px}
+#pwa-more-panel::-webkit-scrollbar-thumb,#emp-more-panel::-webkit-scrollbar-thumb{
+  background:rgba(59,108,246,.28);border-radius:999px
+}
+#pwa-more-panel>div:first-child,#emp-more-panel>div:first-child{
+  font-size:10px!important;
+  letter-spacing:.14em!important;
+  margin-bottom:13px!important;
+  color:var(--mt)!important;
+  font-weight:800!important;
+  padding-top:2px;
+}
+#pwa-more-panel>div:nth-child(2),#emp-more-panel>div:nth-child(2){
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+#pwa-more-panel .pwa-more-btn,#emp-more-panel .pwa-more-btn{
+  position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.32))!important;
+  border:1px solid rgba(255,255,255,.66)!important;
+  border-radius:14px!important;
+  color:var(--tx)!important;
+  padding:7px 2px 6px!important;
+  box-shadow:0 4px 12px rgba(15,23,42,.055),inset 0 1px 0 rgba(255,255,255,.82)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(150%);
+  backdrop-filter:blur(10px) saturate(150%);
+  overflow:hidden;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#pwa-more-panel .pwa-more-btn:hover,#emp-more-panel .pwa-more-btn:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(238,245,255,.48))!important;
+  border-color:rgba(122,162,255,.48)!important;
+  box-shadow:0 8px 18px rgba(30,79,216,.10),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  transform:translateY(-1px);
+}
+#pwa-more-panel .pwa-more-btn:active,#emp-more-panel .pwa-more-btn:active{
+  transform:scale(.96);
+  background:rgba(232,240,255,.82)!important;
+  border-color:rgba(122,162,255,.38)!important;
+}
+#pwa-more-panel .pwa-more-btn .pmb-ico,#emp-more-panel .pwa-more-btn .pmb-ico{
+  width:32px!important;height:32px!important;border-radius:11px!important;
+  background:linear-gradient(145deg,rgba(59,108,246,.16),rgba(122,162,255,.08))!important;
+  border:1px solid rgba(59,108,246,.12)!important;
+  color:var(--p1)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 8px rgba(30,79,216,.08);
+}
+#pwa-more-panel .pwa-more-btn .pmb-lbl,#emp-more-panel .pwa-more-btn .pmb-lbl{
+  font-size:9.5px!important;font-weight:800!important;letter-spacing:.005em;
+}
+#pwa-more-panel>button[onclick*="roleLogout"],#emp-more-panel>button[onclick*="roleLogout"]{
+  margin-top:12px!important;
+  padding:11px!important;
+  background:linear-gradient(135deg,rgba(239,68,68,.14),rgba(239,68,68,.06))!important;
+  border:1px solid rgba(239,68,68,.20)!important;
+  border-radius:14px!important;
+  color:#b91c1c!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px rgba(239,68,68,.08)!important;
+  font-size:12.5px!important;
+}
+#pwa-more-panel>button[onclick*="pwaCloseMore"],#emp-more-panel>button[onclick*="empMoreClose"]{
+  margin-top:8px!important;
+  padding:10px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.24))!important;
+  border:1px solid rgba(255,255,255,.60)!important;
+  border-radius:14px!important;
+  color:var(--mt)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important;
+  font-size:12px!important;
+}
+#pwa-more-panel>button[onclick*="roleLogout"]:active,#emp-more-panel>button[onclick*="roleLogout"]:active,
+#pwa-more-panel>button[onclick*="pwaCloseMore"]:active,#emp-more-panel>button[onclick*="empMoreClose"]:active{
+  transform:scale(.98);
+}
+body.dark #pwa-more-overlay,body.dark #emp-more-overlay{background:rgba(0,0,0,.56)!important}
+body.dark #pwa-more-panel,body.dark #emp-more-panel{
+  border-color:rgba(255,255,255,.12)!important;
+  background:linear-gradient(145deg,rgba(24,36,62,.94) 0%,rgba(13,22,40,.90) 55%,rgba(9,16,30,.88) 100%)!important;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.56),
+    0 8px 24px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+body.dark #pwa-more-panel::before,body.dark #emp-more-panel::before{background:rgba(255,255,255,.18)}
+body.dark #pwa-more-panel .pwa-more-btn,body.dark #emp-more-panel .pwa-more-btn{
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035))!important;
+  border-color:rgba(255,255,255,.12)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+body.dark #pwa-more-panel .pwa-more-btn:hover,body.dark #emp-more-panel .pwa-more-btn:hover{
+  background:linear-gradient(145deg,rgba(122,162,255,.20),rgba(255,255,255,.055))!important;
+  border-color:rgba(122,162,255,.30)!important;
+}
+body.dark #pwa-more-panel .pwa-more-btn:active,body.dark #emp-more-panel .pwa-more-btn:active{
+  background:rgba(122,162,255,.18)!important;
+}
+body.dark #pwa-more-panel .pwa-more-btn .pmb-ico,body.dark #emp-more-panel .pwa-more-btn .pmb-ico{
+  background:linear-gradient(145deg,rgba(122,162,255,.20),rgba(122,162,255,.06))!important;
+  border-color:rgba(122,162,255,.18)!important;
+  color:#bfdbfe!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(0,0,0,.2);
+}
+body.dark #pwa-more-panel>button[onclick*="roleLogout"],body.dark #emp-more-panel>button[onclick*="roleLogout"]{
+  background:linear-gradient(135deg,rgba(248,113,113,.16),rgba(248,113,113,.07))!important;
+  border-color:rgba(248,113,113,.24)!important;
+  color:#fecaca!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.18)!important;
+}
+body.dark #pwa-more-panel>button[onclick*="pwaCloseMore"],body.dark #emp-more-panel>button[onclick*="empMoreClose"]{
+  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;
+  border-color:rgba(255,255,255,.12)!important;
+  color:#cbd5e1!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #pwa-more-overlay,#emp-more-overlay{background:rgba(8,16,32,.54)!important}
+  #pwa-more-panel,#emp-more-panel{background:rgba(255,255,255,.97)!important}
+  body.dark #pwa-more-panel,body.dark #emp-more-panel{background:rgba(17,26,46,.98)!important}
+}
+@media(max-width:340px){
+  #pwa-more-panel>div:nth-child(2),#emp-more-panel>div:nth-child(2){
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  #pwa-more-panel .pwa-more-btn,#emp-more-panel .pwa-more-btn{
+    padding:5px 2px 4px!important;
+  }
+  #pwa-more-panel .pwa-more-btn .pmb-ico,#emp-more-panel .pwa-more-btn .pmb-ico{
+    width:28px!important;height:28px!important;
+  }
+  #pwa-more-panel .pwa-more-btn .pmb-lbl,#emp-more-panel .pwa-more-btn .pmb-lbl{
+    font-size:9px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #pwa-more-panel,#emp-more-panel{transition:none!important}
+  #pwa-more-panel .pwa-more-btn,#emp-more-panel .pwa-more-btn{transition:none!important}
+}
+</style>
+
 <!-- AI Floating Button -->
 <div id="ai-fab">
   <div id="ai-fab-label">✨ Tanya AI</div>
@@ -32410,6 +34146,126 @@ async function aiSend() {
   el.addEventListener('click',function(e){
     if(el.dataset.suppressClick){ e.preventDefault(); e.stopPropagation(); }
   },true);
+})();
+</script>
+
+<script>
+/* ===== MOBILE BOTTOM NAV — LIQUID GLASS ACTIVE CAPSULE ===== */
+(function(){
+  var navs=[document.getElementById('owner-mob-nav'),document.getElementById('emp-mob-nav')].filter(Boolean);
+  if(!navs.length) return;
+  var rafId=0;
+
+  function ensureLiquid(items){
+    var liquid=items.querySelector('.mob-nav-liquid');
+    if(!liquid){
+      liquid=document.createElement('span');
+      liquid.className='mob-nav-liquid';
+      liquid.setAttribute('aria-hidden','true');
+      items.insertBefore(liquid,items.firstChild);
+    }
+    return liquid;
+  }
+
+  function syncNav(nav){
+    var items=nav.querySelector('.mob-nav-items');
+    if(!items) return;
+    var liquid=ensureLiquid(items);
+    if(getComputedStyle(nav).display==='none'){
+      items.classList.remove('has-liquid');
+      return;
+    }
+    var activeBtn=items.querySelector('.mob-nav-btn.active');
+    var activeFab=items.querySelector('.mob-nav-fab.active-fab');
+    var target=activeBtn||activeFab;
+    if(!target){
+      items.classList.remove('has-liquid');
+      return;
+    }
+    var r=target.getBoundingClientRect();
+    var ir=items.getBoundingClientRect();
+    if(!r.width||!r.height||!ir.width||!ir.height){
+      items.classList.remove('has-liquid');
+      return;
+    }
+    var isFab=target.classList.contains('mob-nav-fab');
+    var w,h,x,y,radius;
+    if(isFab){
+      w=Math.max(52,r.width+6);
+      h=Math.max(52,r.height+6);
+      x=r.left-ir.left+(r.width-w)/2;
+      y=r.top-ir.top+(r.height-h)/2;
+      radius='50%';
+    }else{
+      w=Math.min(74,Math.max(52,r.width-4));
+      h=Math.min(44,Math.max(38,r.height-4));
+      x=r.left-ir.left+(r.width-w)/2;
+      y=r.top-ir.top+(r.height-h)/2;
+      radius='16px';
+    }
+    items.style.setProperty('--liq-x',x.toFixed(2)+'px');
+    items.style.setProperty('--liq-y',y.toFixed(2)+'px');
+    items.style.setProperty('--liq-w',w.toFixed(2)+'px');
+    items.style.setProperty('--liq-h',h.toFixed(2)+'px');
+    items.style.setProperty('--liq-r',radius);
+    liquid.dataset.kind=isFab?'fab':'tab';
+
+    var key=target.id||(isFab?'fab':'tab');
+    if(items.dataset.liqKey && items.dataset.liqKey!==key && items.classList.contains('liquid-ready')){
+      items.classList.remove('liquid-moving');
+      void items.offsetWidth;
+      items.classList.add('liquid-moving');
+      clearTimeout(items._liqTimer);
+      items._liqTimer=setTimeout(function(){items.classList.remove('liquid-moving');},700);
+    }
+    items.dataset.liqKey=key;
+    items.classList.add('has-liquid');
+    if(!items.classList.contains('liquid-ready')){
+      requestAnimationFrame(function(){items.classList.add('liquid-ready');});
+    }
+
+    items.querySelectorAll('.mob-nav-btn').forEach(function(b){
+      if(b===activeBtn) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+    items.querySelectorAll('.mob-nav-fab').forEach(function(b){
+      if(b===activeFab) b.setAttribute('aria-pressed','true');
+      else b.removeAttribute('aria-pressed');
+    });
+  }
+
+  function schedule(){
+    if(rafId) return;
+    rafId=requestAnimationFrame(function(){
+      rafId=0;
+      navs.forEach(syncNav);
+    });
+  }
+
+  navs.forEach(function(nav){
+    var items=nav.querySelector('.mob-nav-items');
+    if(!items) return;
+    ensureLiquid(items);
+    try{
+      new MutationObserver(schedule).observe(items,{subtree:true,attributes:true,attributeFilter:['class']});
+    }catch(e){}
+    if(window.ResizeObserver){
+      try{ new ResizeObserver(schedule).observe(items); }catch(e){}
+    }
+  });
+
+  try{
+    new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
+
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('orientationchange',schedule);
+  window.addEventListener('load',schedule);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) schedule();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(schedule).catch(function(){});}
+  setTimeout(schedule,0);
+  setTimeout(schedule,450);
+  setTimeout(schedule,1400);
 })();
 </script>
 </body>
