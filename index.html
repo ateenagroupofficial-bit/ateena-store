@@ -9011,7 +9011,7 @@ _Ateena Clothing Store_</textarea>
   </div>
 </div>
   <!-- MODAL KASIR -->
-<div class="modal-overlay" id="modal-kasir">
+<div class="modal-overlay kasir-sheet-anim" id="modal-kasir">
     <div class="modal kasir-add-modal">
 
       <!-- Header -->
@@ -9108,7 +9108,7 @@ _Ateena Clothing Store_</textarea>
 </div>
 
 <!-- MODAL TRANSFER ANTAR KAS -->
-<div class="modal-overlay" id="modal-kasir-transfer">
+<div class="modal-overlay kasir-sheet-anim" id="modal-kasir-transfer">
   <div class="modal" style="width:440px;padding:24px">
     <div class="modal-hdr">
       <div class="modal-hdr-icon" style="background:linear-gradient(135deg,#2f5be0,#1e4fd8);color:#fff">🔁</div>
@@ -9178,7 +9178,7 @@ _Ateena Clothing Store_</textarea>
 </div>
 
 <!-- MODAL COCOKKAN SALDO (rekonsiliasi) -->
-<div class="modal-overlay" id="modal-kasir-cocok">
+<div class="modal-overlay kasir-sheet-anim" id="modal-kasir-cocok">
   <div class="modal" style="width:440px;padding:24px">
     <div class="modal-hdr">
       <div class="modal-hdr-icon" style="background:linear-gradient(135deg,#0891b2,#06b6d4);color:#fff">🔍</div>
@@ -16312,9 +16312,21 @@ function hapusBayar(orderId,payIdx){
   renderBayarModal(o);
   renderOrder();
 }
+function restoreBodyScrollIfIdle(){
+  var anyOpen=document.querySelector('.modal-overlay.open');
+  var pp=document.getElementById('kalc-popup');
+  var sheetOpen=pp && pp.style.display==='flex';
+  if(!anyOpen && !sheetOpen) document.body.style.overflow='';
+}
 function openModal(id){
   var el=document.getElementById(id);
   if(!el) return;
+  // Batalkan exit animation kalau modal dibuka lagi saat sedang menutup
+  if(el._kasirCloseTimer){
+    clearTimeout(el._kasirCloseTimer);
+    el._kasirCloseTimer=null;
+  }
+  el.classList.remove('closing');
   // Hapus inline style dulu agar CSS class bisa menang
   el.style.removeProperty('display');
   // Tambah class open - CSS menangani display:flex
@@ -16327,15 +16339,29 @@ function openModal(id){
 function closeModal(id){
   var el=document.getElementById(id);
   if(!el) return;
+  // Modal kasir punya exit animation sendiri agar transisinya tidak "patah".
+  if(el.classList.contains('kasir-sheet-anim') && el.classList.contains('open')){
+    if(el.classList.contains('closing')) return;
+    el.classList.remove('open');
+    el.classList.add('closing');
+    el.style.removeProperty('display');
+    if(el._kasirCloseTimer) clearTimeout(el._kasirCloseTimer);
+    var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el._kasirCloseTimer=setTimeout(function(){
+      el.classList.remove('closing');
+      el.style.removeProperty('display');
+      el._kasirCloseTimer=null;
+      restoreBodyScrollIfIdle();
+    }, reduceMotion?0:260);
+    return;
+  }
+  if(el.classList.contains('closing')) return;
   // Hapus class open - CSS .modal-overlay{display:none} yang berlaku
   el.classList.remove('open');
   // Juga bersihkan inline style jika ada (dari kode lama)
   el.style.removeProperty('display');
   // Restore body scroll hanya bila tidak ada modal/popup lain yang masih terbuka
-  var anyOpen=document.querySelector('.modal-overlay.open');
-  var pp=document.getElementById('kalc-popup');
-  var sheetOpen=pp && pp.style.display==='flex';
-  if(!anyOpen && !sheetOpen) document.body.style.overflow='';
+  restoreBodyScrollIfIdle();
 }
 function confirmAction(title,msg,onYes,icon,yesLabel){
   document.getElementById('confirm-modal-title').textContent=title;
@@ -33625,6 +33651,189 @@ body.dark #pwa-more-panel>button[onclick*="pwaCloseMore"],body.dark #emp-more-pa
 @media(prefers-reduced-motion:reduce){
   #pwa-more-panel,#emp-more-panel{transition:none!important}
   #pwa-more-panel .pwa-more-btn,#emp-more-panel .pwa-more-btn{transition:none!important}
+}
+
+/* Bottom sheet modal harus berada di atas floating bottom nav.
+   Sebelumnya nav z-index:220 > modal-overlay z-index:200, sehingga footer
+   Simpan tertutup dock nav saat form Jurnal Umum dibuka di mobile. */
+@media(max-width:768px){
+  .modal-overlay,.modal-overlay.open{z-index:260!important}
+  #modal-kasir .kasir-add-modal{
+    padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+</style>
+
+<style id="ateena-kasir-sheet-motion-v2">
+/* ============================================================
+   Animasi sheet Jurnal Umum — Pemasukan/Pengeluaran, Transfer,
+   dan Cocokkan. Fokus ke transform+opacity agar tetap ringan.
+   ============================================================ */
+@keyframes kasirOverlayIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes kasirOverlayOut{
+  from{opacity:1}
+  to{opacity:0}
+}
+@keyframes kasirSheetIn{
+  0%{opacity:0;transform:translate3d(0,44px,0) scale(.965)}
+  58%{opacity:1}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes kasirSheetOut{
+  0%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  100%{opacity:0;transform:translate3d(0,30px,0) scale(.985)}
+}
+@keyframes kasirContentIn{
+  from{opacity:0;transform:translate3d(0,7px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+#modal-kasir.open,
+#modal-kasir-transfer.open,
+#modal-kasir-cocok.open{
+  animation:kasirOverlayIn .34s cubic-bezier(.22,1,.36,1) both!important;
+}
+#modal-kasir.open > .kasir-add-modal,
+#modal-kasir-transfer.open > .modal,
+#modal-kasir-cocok.open > .modal{
+  animation:kasirSheetIn .52s cubic-bezier(.16,1,.3,1) both!important;
+  transform-origin:50% 100%;
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+}
+#modal-kasir.open .modal-hdr,
+#modal-kasir-transfer.open .modal-hdr,
+#modal-kasir-cocok.open .modal-hdr{
+  animation:kasirContentIn .38s cubic-bezier(.22,1,.36,1) .03s both!important;
+}
+#modal-kasir.open .modal-body > *,
+#modal-kasir-transfer.open .modal-body > *,
+#modal-kasir-cocok.open .modal-body > *{
+  animation:kasirContentIn .38s cubic-bezier(.22,1,.36,1) both!important;
+}
+#modal-kasir.open .modal-body > *:nth-child(1),
+#modal-kasir-transfer.open .modal-body > *:nth-child(1),
+#modal-kasir-cocok.open .modal-body > *:nth-child(1){animation-delay:.07s!important}
+#modal-kasir.open .modal-body > *:nth-child(2),
+#modal-kasir-transfer.open .modal-body > *:nth-child(2),
+#modal-kasir-cocok.open .modal-body > *:nth-child(2){animation-delay:.10s!important}
+#modal-kasir.open .modal-body > *:nth-child(3),
+#modal-kasir-transfer.open .modal-body > *:nth-child(3),
+#modal-kasir-cocok.open .modal-body > *:nth-child(3){animation-delay:.13s!important}
+#modal-kasir.open .modal-body > *:nth-child(4),
+#modal-kasir-transfer.open .modal-body > *:nth-child(4),
+#modal-kasir-cocok.open .modal-body > *:nth-child(4){animation-delay:.16s!important}
+#modal-kasir.open .modal-body > *:nth-child(5),
+#modal-kasir-transfer.open .modal-body > *:nth-child(5),
+#modal-kasir-cocok.open .modal-body > *:nth-child(5){animation-delay:.19s!important}
+#modal-kasir.open .modal-body > *:nth-child(n+6),
+#modal-kasir-transfer.open .modal-body > *:nth-child(n+6),
+#modal-kasir-cocok.open .modal-body > *:nth-child(n+6){animation-delay:.22s!important}
+
+#modal-kasir.closing,
+#modal-kasir-transfer.closing,
+#modal-kasir-cocok.closing{
+  display:flex!important;
+  animation:kasirOverlayOut .22s ease-in both!important;
+  pointer-events:none;
+}
+#modal-kasir.closing > .kasir-add-modal,
+#modal-kasir-transfer.closing > .modal,
+#modal-kasir-cocok.closing > .modal{
+  animation:kasirSheetOut .24s cubic-bezier(.4,0,1,1) both!important;
+}
+#modal-kasir.closing .modal-hdr,
+#modal-kasir-transfer.closing .modal-hdr,
+#modal-kasir-cocok.closing .modal-hdr,
+#modal-kasir.closing .modal-body > *,
+#modal-kasir-transfer.closing .modal-body > *,
+#modal-kasir-cocok.closing .modal-body > *{
+  animation:none!important;
+}
+
+@media(prefers-reduced-motion:reduce){
+  #modal-kasir.open,
+  #modal-kasir-transfer.open,
+  #modal-kasir-cocok.open,
+  #modal-kasir.closing,
+  #modal-kasir-transfer.closing,
+  #modal-kasir-cocok.closing,
+  #modal-kasir.open > .kasir-add-modal,
+  #modal-kasir-transfer.open > .modal,
+  #modal-kasir-cocok.open > .modal,
+  #modal-kasir.closing > .kasir-add-modal,
+  #modal-kasir-transfer.closing > .modal,
+  #modal-kasir-cocok.closing > .modal,
+  #modal-kasir.open .modal-hdr,
+  #modal-kasir-transfer.open .modal-hdr,
+  #modal-kasir-cocok.open .modal-hdr,
+  #modal-kasir.open .modal-body > *,
+  #modal-kasir-transfer.open .modal-body > *,
+  #modal-kasir-cocok.open .modal-body > *{
+    animation:none!important;
+  }
+}
+</style>
+
+<style id="ateena-mob-nav-icon-smooth-v1">
+/* ============================================================
+   Icon bottom nav aktif — transisi halus, tanpa pop/bounce kasar.
+   Perubahan utama: ikon tidak memantul; outline→solid memudar
+   dengan lift tipis dan glow lembut, seirama dengan liquid capsule.
+   ============================================================ */
+@media(max-width:768px){
+  .mob-nav-btn{
+    transition:
+      color .34s cubic-bezier(.22,1,.36,1),
+      transform .28s cubic-bezier(.22,1,.36,1)!important;
+  }
+  .mob-nav-btn:active{transform:scale(.97)}
+  .mob-nav-btn .mni{
+    transform:translate3d(0,0,0) scale(1);
+    transition:
+      transform .46s cubic-bezier(.22,1,.36,1),
+      filter .42s cubic-bezier(.22,1,.36,1)!important;
+  }
+  .mob-nav-btn.active .mni{
+    transform:translate3d(0,-1px,0) scale(1.055)!important;
+    filter:drop-shadow(0 4px 9px rgba(30,79,216,.20));
+  }
+  .mob-nav-btn .mni > svg{
+    transition:
+      opacity .30s cubic-bezier(.22,1,.36,1),
+      transform .42s cubic-bezier(.22,1,.36,1)!important;
+  }
+  .mob-nav-btn .mni > svg.mni-solid{transform:scale(.94)}
+  .mob-nav-btn.active .mni > svg:not(.mni-solid){opacity:0;transform:scale(.90)}
+  .mob-nav-btn.active .mni > svg.mni-solid{opacity:1;transform:scale(1)}
+
+  /* Matikan keyframe pop lama. Feedback aktif sekarang berasal dari
+     transisi ikon + pergerakan liquid capsule, bukan pantulan. */
+  .mob-nav-btn.mob-nav-tap,
+  .mob-nav-fab.mob-nav-tap{animation:none!important}
+  .mob-nav-btn.mob-nav-tap .mni,
+  .mob-nav-fab.mob-nav-tap .mob-nav-fab-icon{animation:none!important}
+
+  .mob-nav-fab{
+    transition:
+      transform .28s cubic-bezier(.22,1,.36,1),
+      box-shadow .32s cubic-bezier(.22,1,.36,1)!important;
+  }
+  .mob-nav-fab:active{transform:scale(.96)}
+  .mob-nav-fab:active .mob-nav-fab-icon{transform:scale(.98)}
+}
+body.dark .mob-nav-btn.active .mni{
+  filter:drop-shadow(0 4px 9px rgba(122,162,255,.22));
+}
+@media(prefers-reduced-motion:reduce){
+  .mob-nav-btn,
+  .mob-nav-btn .mni,
+  .mob-nav-btn .mni > svg,
+  .mob-nav-fab,
+  .mob-nav-fab-icon{transition:none!important}
 }
 </style>
 
