@@ -5012,6 +5012,179 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
     </symbol>
   </defs>
 </svg>
+<style id="ateena-login-glass">
+/* ===== Login gate — liquid glass ===== */
+html.gate-open,body.gate-open{overflow:hidden}
+.role-gate{
+  align-items:flex-start;justify-content:center;
+  padding:30px 18px;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  background:
+    radial-gradient(1200px 820px at 10% 6%,rgba(59,108,246,.40),transparent 62%),
+    radial-gradient(900px 720px at 92% 96%,rgba(124,58,237,.30),transparent 64%),
+    radial-gradient(720px 560px at 82% 10%,rgba(14,165,233,.20),transparent 60%),
+    linear-gradient(145deg,#060a14 0%,#0a1430 46%,#0a1d49 100%);
+  -webkit-font-smoothing:antialiased;
+  isolation:isolate;
+}
+.role-gate::-webkit-scrollbar{width:0;height:0;display:none}
+.role-gate::before{
+  content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(closest-side,rgba(96,165,250,.30),transparent 72%) 16% 24%/44% 44% no-repeat,
+    radial-gradient(closest-side,rgba(167,139,250,.26),transparent 72%) 84% 76%/48% 48% no-repeat,
+    radial-gradient(closest-side,rgba(45,212,191,.16),transparent 72%) 72% 14%/40% 40% no-repeat;
+  filter:blur(6px);
+  animation:rgAurora 20s ease-in-out infinite alternate;
+}
+.role-gate::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:58px 58px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 44%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse 70% 62% at 50% 44%,#000 20%,transparent 78%);
+}
+@keyframes rgAurora{
+  0%{transform:translate3d(-2%,-1.5%,0) scale(1)}
+  100%{transform:translate3d(2%,2%,0) scale(1.08)}
+}
+.role-gate-box{
+  position:relative;z-index:1;
+  margin:auto;
+  width:100%;max-width:408px;
+  padding:34px 28px 26px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.17);
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.075) 40%,rgba(255,255,255,.035) 100%);
+  box-shadow:
+    0 42px 96px rgba(1,5,18,.60),
+    0 14px 34px rgba(1,5,18,.38),
+    0 0 96px rgba(59,130,246,.20),
+    inset 0 1px 0 rgba(255,255,255,.34),
+    inset 0 -1px 0 rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  backdrop-filter:blur(26px) saturate(170%);
+  text-align:center;color:#eaf1ff;
+  overflow:hidden;
+  animation:rgBoxIn .55s cubic-bezier(.22,1,.36,1) both;
+}
+.role-gate-box::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(120% 72% at 50% -12%,rgba(255,255,255,.30),transparent 56%),
+    radial-gradient(90% 60% at 104% 0%,rgba(96,165,250,.22),transparent 62%);
+}
+.role-gate-box::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(150deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.10) 26%,rgba(96,165,250,.22) 62%,rgba(167,139,250,.40) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+@keyframes rgBoxIn{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.role-gate-logo{
+  width:78px;height:78px;margin:0 auto 15px;
+  border-radius:23px;font-size:0;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 14px 32px rgba(1,5,18,.42),inset 0 1px 0 rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.role-gate-logo img{width:54px;height:54px;object-fit:contain;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.38))}
+.role-gate-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#f5f9ff;margin-bottom:5px}
+.role-gate-sub{font-size:12.5px;color:rgba(219,232,255,.66);margin-bottom:22px}
+.rg-tabs{
+  display:flex;gap:4px;padding:4px;margin-bottom:16px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  box-shadow:inset 0 1px 3px rgba(1,5,18,.28),inset 0 -1px 0 rgba(255,255,255,.05);
+}
+.rg-tab{
+  flex:1;padding:10px;border:none;border-radius:10px;
+  background:transparent;color:rgba(219,232,255,.62);
+  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  transition:color .2s,background .25s,box-shadow .25s,transform .2s;
+}
+.rg-tab:hover{color:#fff}
+.rg-tab:active{transform:scale(.985)}
+.rg-tab.active{
+  color:#fff;
+  background:linear-gradient(140deg,rgba(59,108,246,.96),rgba(37,78,216,.96));
+  box-shadow:0 8px 20px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.30);
+}
+.rg-field{margin-bottom:12px;text-align:left}
+.rg-field label{
+  display:block;font-size:10px;font-weight:700;color:rgba(219,232,255,.60);
+  margin-bottom:6px;text-transform:uppercase;letter-spacing:.09em;
+}
+.rg-field input{
+  width:100%;padding:13px 14px;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.16);border-radius:13px;
+  background:rgba(255,255,255,.07);color:#f5f9ff;
+  font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.10em;
+  box-shadow:inset 0 1px 2px rgba(1,5,18,.24),inset 0 -1px 0 rgba(255,255,255,.05);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.rg-field input::placeholder{color:rgba(219,232,255,.34);letter-spacing:.06em}
+.rg-field input:focus{
+  outline:none;border-color:rgba(96,165,250,.72);
+  background:rgba(255,255,255,.10);
+  box-shadow:0 0 0 4px rgba(59,130,246,.16),inset 0 1px 2px rgba(1,5,18,.20);
+}
+.role-gate-box .btn.btn-primary{
+  width:100%;justify-content:center;min-height:46px;
+  border:none;border-radius:14px;
+  background:linear-gradient(140deg,#3b6cf6 0%,#2550d8 55%,#1e43c4 100%);
+  color:#fff;font-size:13.5px;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 14px 30px rgba(37,99,235,.38),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.12);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,filter .2s;
+}
+.role-gate-box .btn.btn-primary:hover{
+  color:#fff;filter:brightness(1.06);
+  box-shadow:0 18px 38px rgba(37,99,235,.46),inset 0 1px 0 rgba(255,255,255,.30);
+  transform:translateY(-1px);
+}
+.role-gate-box .btn.btn-primary:active{transform:translateY(0) scale(.995)}
+.rg-msg{color:#fda4af}
+.rg-msg.ok{color:#6ee7b7}
+.rg-hint{color:rgba(219,232,255,.55);opacity:1}
+.rg-hint b{color:#f5f9ff}
+.rg-hint-secure{display:flex;gap:7px;align-items:flex-start}
+.rg-hint-secure svg{width:14px;height:14px;flex-shrink:0;margin-top:1.5px;color:rgba(147,197,253,.92)}
+.rg-pin-once{
+  background:rgba(255,255,255,.07);border:1px dashed rgba(147,197,253,.55);border-radius:14px;
+}
+.rg-pin-once .pin-big{color:#bfdbfe}
+@media(max-width:480px){
+  .role-gate{padding:20px 14px}
+  .role-gate-box{max-width:100%;padding:28px 20px 22px;border-radius:26px}
+  .role-gate-logo{width:70px;height:70px;border-radius:21px;margin-bottom:13px}
+  .role-gate-logo img{width:48px;height:48px}
+  .role-gate-title{font-size:18.5px}
+  .role-gate-sub{font-size:12px;margin-bottom:18px}
+}
+@media(max-width:340px){
+  .role-gate{padding:14px 10px}
+  .role-gate-box{padding:24px 16px 20px;border-radius:22px}
+  .rg-tab{padding:9px;font-size:11.5px}
+  .rg-field input{padding:12px;font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .role-gate::before,.role-gate-box{animation:none!important}
+}
+</style>
+
 <!-- ROLE GATE — TAHAP D: login Owner (PIN) atau Karyawan (Nama + Sandi) -->
 <div id="role-gate" class="role-gate">
   <div class="role-gate-box">
@@ -5058,7 +5231,7 @@ body.dark .kasir-balance-card{box-shadow:0 18px 42px rgba(0,0,0,.32)}
         <input type="password" id="rg-setup-confirm" inputmode="numeric" autocomplete="new-password" placeholder="ulangi PIN yang sama" maxlength="8" onkeydown="if(event.key==='Enter')authSetupConfirm()">
       </div>
       <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="authSetupConfirm()">Simpan PIN Owner</button>
-      <div class="rg-hint" style="margin-top:10px">🔐 PIN ini menjadi <b>PIN utama untuk semua perangkat</b>. Disarankan 6–8 digit. PIN <b>tidak</b> disimpan dalam bentuk teks (di-hash), dan tidak akan pernah ditampilkan lagi. Jangan sampai lupa.</div>
+      <div class="rg-hint rg-hint-secure" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.2" width="15" height="10" rx="2.6"/><path d="M8 10.2V7.6a4 4 0 0 1 8 0v2.6"/><circle cx="12" cy="15.2" r="1.15" fill="currentColor" stroke="none"/></svg><span>PIN ini menjadi <b>PIN utama untuk semua perangkat</b>. Disarankan 6–8 digit. PIN <b>tidak</b> disimpan dalam bentuk teks (di-hash), dan tidak akan pernah ditampilkan lagi. Jangan sampai lupa.</span></div>
     </div>
 
     <div class="rg-msg" id="rg-msg"></div>
@@ -9569,6 +9742,18 @@ _Ateena Clothing Store_</textarea>
     <div class="dmodal-body" id="dm-dp-body"></div>
   </div>
 </div>
+<div class="dmodal-overlay" id="dm-sisa" onclick="if(event.target===this)closeDM('dm-sisa')">
+  <div class="dmodal sisa-modal">
+    <div class="dmodal-hdr">
+      <div class="dmodal-hdr-left">
+        <div class="dmodal-hdr-icon sisa-hdr-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg></div>
+        <div><div class="dmodal-title">Sisa Tagihan</div><div class="dmodal-sub" id="dm-sisa-sub">Order yang belum lunas</div></div>
+      </div>
+      <button class="dmodal-close" onclick="closeDM('dm-sisa')" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="dmodal-body" id="dm-sisa-body"></div>
+  </div>
+</div>
 <div class="dmodal-overlay" id="dm-pcs">
   <div class="dmodal">
     <div class="dmodal-hdr">
@@ -11446,7 +11631,7 @@ function renderDash(){
         <div class="ssub">${collectionRate}% dari omzet</div>
       </div>
     </div>
-    <div class="stat stat-sisa">
+    <div class="stat stat-sisa" onclick="openDM('dm-sisa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDM('dm-sisa');}" role="button" tabindex="0" title="Klik untuk melihat order yang belum lunas" aria-label="Lihat order yang belum lunas">
       <div class="stat-orb o1"></div><div class="stat-orb o2"></div>
       <div class="stat-head"><div class="stat-ico">⏳</div><span class="stat-chip">${outstandingRate}%</span></div>
       <div class="stat-body">
@@ -16998,6 +17183,7 @@ function renderRekap(){
 function openDM(id){
   if(id==="dm-omzet")buildOmzetModal();
   if(id==="dm-dp")buildDPModal();
+  if(id==="dm-sisa")buildSisaModal();
   if(id==="dm-pcs")buildPcsModal();
   if(id==="dm-kas")buildKasModal();
   if(id==="dm-karyawan")buildKaryawanModal();
@@ -17036,6 +17222,71 @@ function buildDPModal(){
     html+=`<div class="dp-order-item"><div class="dp-order-head"><div><div class="dp-order-no">${o.noOrder} · ${o.tgl}</div><div class="dp-order-nama">${o.nama}</div></div><span class="badge b-${o.status.toLowerCase().replace(/\s+/g,'-')}">${o.status}</span></div><div class="dp-progress-wrap"><div class="dp-progress-fill" style="width:${pct}%;background:${col}"></div></div><div class="dp-progress-label"><span style="color:var(--g)">Bayar: ${fmt(bayar)} (${pct}%)</span><span style="color:${sisa>0?"var(--r)":"var(--g)"}">${sisa>0?"Sisa: "+fmt(sisa):"✓ LUNAS"}</span></div></div>`;
   });
   document.getElementById("dm-dp-body").innerHTML=html;
+}
+
+var sisaSortMode="oldest";
+function sisaSetSort(mode){
+  sisaSortMode=mode==="largest"?"largest":"oldest";
+  buildSisaModal();
+}
+function sisaOpenOrder(id){
+  var o=orders.find(function(x){return String(x.id)===String(id);});
+  if(!o) return;
+  closeDM("dm-sisa");
+  if(window.matchMedia("(max-width:768px)").matches && typeof openMobOrdDetail==="function"){
+    openMobOrdDetail(o.id);
+    return;
+  }
+  if(typeof openOrdDetail==="function") openOrdDetail(o.id);
+}
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape"&&e.key!=="Esc") return;
+  var el=document.getElementById("dm-sisa");
+  if(el&&el.classList.contains("open")) closeDM("dm-sisa");
+});
+function buildSisaModal(){
+  const list=orders.filter(function(o){return sisaBayar(o)>0;});
+  const totalSisa=list.reduce(function(a,o){return a+sisaBayar(o);},0);
+  const totalOrder=list.reduce(function(a,o){return a+o.total;},0);
+  const totalDibayar=Math.max(0,totalOrder-totalSisa);
+  const paidPct=totalOrder>0?Math.max(0,Math.min(100,Math.round(totalDibayar/totalOrder*100))):0;
+  const belumDP=list.filter(function(o){return totalBayar(o)<=0;}).length;
+  const sorted=list.slice().sort(function(a,b){
+    if(sisaSortMode==="largest") return sisaBayar(b)-sisaBayar(a);
+    return new Date(a.tgl)-new Date(b.tgl);
+  });
+  const sub=document.getElementById("dm-sisa-sub");
+  if(sub) sub.textContent=list.length?list.length+" order belum lunas":"Semua order sudah lunas";
+  if(!list.length){
+    document.getElementById("dm-sisa-body").innerHTML=
+      '<div class="sisa-empty"><div class="sisa-empty-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-check"></use></svg></div><b>Semua order sudah lunas</b><p>Tidak ada sisa tagihan saat ini.</p></div>';
+    return;
+  }
+  let html='<div class="sisa-summary">'
+    +'<div class="sisa-sum-card sisa-sum-main"><div class="sisa-sum-lbl"><svg class="pico sisa-sum-ico" aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg>Total Sisa</div><div class="sisa-sum-val">'+fmt(totalSisa)+'</div><div class="sisa-sum-sub">'+paidPct+'% sudah terbayar</div></div>'
+    +'<div class="sisa-sum-card"><div class="sisa-sum-lbl"><svg class="pico sisa-sum-ico" aria-hidden="true" focusable="false"><use href="#ico-box"></use></svg>Order</div><div class="sisa-sum-val">'+list.length+'</div><div class="sisa-sum-sub">belum lunas</div></div>'
+    +'<div class="sisa-sum-card"><div class="sisa-sum-lbl"><svg class="pico sisa-sum-ico" aria-hidden="true" focusable="false"><use href="#ico-clock"></use></svg>Belum DP</div><div class="sisa-sum-val">'+belumDP+'</div><div class="sisa-sum-sub">tanpa pembayaran</div></div>'
+    +'</div>';
+  html+='<div class="sisa-toolbar"><div class="sisa-toolbar-lbl">Urutkan</div><div class="sisa-sort"><button type="button" class="'+(sisaSortMode==="oldest"?"active":"")+'" onclick="sisaSetSort(\'oldest\')">Terlama</button><button type="button" class="'+(sisaSortMode==="largest"?"active":"")+'" onclick="sisaSetSort(\'largest\')">Terbesar</button></div></div>';
+  html+='<div class="sisa-list">';
+  sorted.forEach(function(o){
+    const bayar=totalBayar(o),sisa=sisaBayar(o);
+    const pct=o.total>0?Math.min(100,Math.round(bayar/o.total*100)):0;
+    const statusCls=String(o.status||"").toLowerCase().replace(/\s+/g,"-");
+    const oid=escHtml(String(o.id)).replace(/'/g,"&#39;");
+    html+='<button type="button" class="sisa-item" onclick="sisaOpenOrder(\''+oid+'\')">'
+      +'<div class="sisa-item-top"><div class="sisa-item-ident"><div class="sisa-item-no">'+escHtml(o.noOrder)+' <span>•</span> '+escHtml(absFormatDate(o.tgl))+'</div><div class="sisa-item-nama">'+escHtml(o.nama)+'</div></div><span class="badge b-'+statusCls+'">'+escHtml(o.status)+'</span></div>'
+      +'<div class="sisa-item-bar"><span style="width:'+pct+'%"></span></div>'
+      +'<div class="sisa-item-fin">'
+        +'<div><span>Total</span><b>'+fmt(o.total)+'</b></div>'
+        +'<div><span>Dibayar</span><b class="green">'+fmt(bayar)+'</b></div>'
+        +'<div class="sisa"><span>Sisa</span><b>'+fmt(sisa)+'</b></div>'
+      +'</div>'
+      +'<div class="sisa-item-foot"><span>'+pct+'% terbayar</span><span class="sisa-item-go">Lihat detail <svg class="pico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></span></div>'
+      +'</button>';
+  });
+  html+='</div>';
+  document.getElementById("dm-sisa-body").innerHTML=html;
 }
 
 function buildPcsModal(){
@@ -26339,6 +26590,8 @@ function authShowGate(which){
   const g=document.getElementById('role-gate');
   if(!g)return;
   g.style.display='flex';
+  document.documentElement.classList.add('gate-open');
+  document.body.classList.add('gate-open');
   ['rg-form-owner','rg-form-emp','rg-form-setup'].forEach(id=>{
     const el=document.getElementById(id); if(el)el.style.display='none';
   });
@@ -26357,7 +26610,7 @@ function authShowGate(which){
     const sub=document.getElementById('rg-sub'); if(sub)sub.textContent='Masuk untuk melanjutkan';
   }
 }
-function authHideGate(){const g=document.getElementById('role-gate');if(g)g.style.display='none';}
+function authHideGate(){const g=document.getElementById('role-gate');if(g)g.style.display='none';document.documentElement.classList.remove('gate-open');document.body.classList.remove('gate-open');}
 function authTab(which){
   const to=document.getElementById('rg-tab-owner'),te=document.getElementById('rg-tab-emp');
   const fo=document.getElementById('rg-form-owner'),fe=document.getElementById('rg-form-emp');
@@ -34824,6 +35077,142 @@ body.dark #page-dashboard .home-insight-tag{
 @media(max-width:360px){
   #page-dashboard .home-insight{flex-basis:min(218px,84vw)}
 }
+
+/* Sisa Tagihan drill-down */
+#dash-stats .stat-sisa{cursor:pointer}
+#dash-stats .stat-sisa:focus-visible{outline:2px solid rgba(239,68,68,.55);outline-offset:3px}
+#dm-sisa{background:rgba(15,23,42,.46);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%)}
+#dm-sisa .sisa-modal{
+  width:min(720px,calc(100vw - 28px));
+  border:1px solid rgba(255,255,255,.74);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.92) 0%,rgba(255,248,249,.84) 48%,rgba(248,250,255,.80) 100%);
+  box-shadow:0 32px 80px rgba(15,23,42,.26),0 4px 14px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+  backdrop-filter:blur(28px) saturate(160%);
+  overflow:hidden
+}
+#dm-sisa .dmodal-hdr{
+  padding:19px 22px 15px;
+  border-bottom:1px solid rgba(239,68,68,.10);
+  background:
+    radial-gradient(100% 150% at 100% 0%,rgba(239,68,68,.10),transparent 58%),
+    linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,241,242,.45))
+}
+#dm-sisa .sisa-hdr-ico{
+  width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(239,68,68,.96),rgba(190,18,60,.92))!important;
+  color:#fff;
+  box-shadow:0 8px 20px rgba(190,18,60,.22),inset 0 1px 0 rgba(255,255,255,.34)
+}
+#dm-sisa .dmodal-title{font-size:17px;font-weight:700;letter-spacing:-.025em}
+#dm-sisa .dmodal-sub{font-size:11.5px;color:#64748b;margin-top:2px}
+#dm-sisa .dmodal-body{padding:15px 18px 22px;max-height:72vh;overflow-y:auto;scrollbar-width:thin}
+#dm-sisa .sisa-summary{display:grid;grid-template-columns:1.35fr .8fr .8fr;gap:9px;margin-bottom:14px}
+#dm-sisa .sisa-sum-card{
+  position:relative;overflow:hidden;min-width:0;
+  border:1px solid rgba(255,255,255,.74);
+  border-radius:15px;padding:11px 12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(248,250,255,.46));
+  box-shadow:0 7px 18px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.9)
+}
+#dm-sisa .sisa-sum-card.sisa-sum-main{
+  border-color:rgba(239,68,68,.18);
+  background:
+    radial-gradient(120% 130% at 100% 0%,rgba(239,68,68,.15),transparent 60%),
+    linear-gradient(145deg,rgba(255,241,242,.82),rgba(255,255,255,.48))
+}
+#dm-sisa .sisa-sum-lbl{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;color:#64748b;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+#dm-sisa .sisa-sum-ico{width:12px;height:12px;color:#94a3b8}
+#dm-sisa .sisa-sum-card.sisa-sum-main .sisa-sum-lbl{color:#b91c1c}
+#dm-sisa .sisa-sum-card.sisa-sum-main .sisa-sum-ico{color:#dc2626}
+#dm-sisa .sisa-sum-val{font-size:21px;font-weight:700;letter-spacing:-.035em;color:#0f172a;line-height:1.1;margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dm-sisa .sisa-sum-card.sisa-sum-main .sisa-sum-val{color:#b91c1c}
+#dm-sisa .sisa-sum-sub{font-size:9.5px;color:#94a3b8;margin-top:3px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dm-sisa .sisa-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}
+#dm-sisa .sisa-toolbar-lbl{font-size:10px;font-weight:600;color:#94a3b8}
+#dm-sisa .sisa-sort{display:flex;gap:2px;padding:3px;border-radius:10px;background:rgba(15,23,42,.04);border:1px solid rgba(15,23,42,.05)}
+#dm-sisa .sisa-sort button{border:0;background:transparent;color:#64748b;font-family:inherit;font-size:10px;font-weight:600;padding:5px 9px;border-radius:7px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+#dm-sisa .sisa-sort button.active{background:rgba(255,255,255,.9);color:#b91c1c;box-shadow:0 2px 6px rgba(15,23,42,.07)}
+#dm-sisa .sisa-list{display:flex;flex-direction:column;gap:9px}
+#dm-sisa .sisa-item{
+  width:100%;border:1px solid rgba(15,23,42,.07);border-radius:15px;padding:12px 13px;text-align:left;font-family:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(248,250,255,.62));
+  cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.035);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,box-shadow .22s,background .22s
+}
+#dm-sisa .sisa-item:hover{transform:translateY(-1px);border-color:rgba(239,68,68,.18);box-shadow:0 10px 24px rgba(15,23,42,.07)}
+#dm-sisa .sisa-item:active{transform:scale(.997)}
+#dm-sisa .sisa-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#dm-sisa .sisa-item-ident{min-width:0;flex:1}
+#dm-sisa .sisa-item-no{font-size:10px;font-weight:600;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dm-sisa .sisa-item-no span{color:rgba(148,163,184,.55);margin:0 2px}
+#dm-sisa .sisa-item-nama{font-size:13px;font-weight:700;color:#0f172a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dm-sisa .sisa-item .badge{font-size:9px;padding:4px 8px;flex-shrink:0}
+#dm-sisa .sisa-item-bar{height:5px;border-radius:99px;background:rgba(239,68,68,.10);overflow:hidden;margin:10px 0 8px}
+#dm-sisa .sisa-item-bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#10b981,#34d399);box-shadow:0 0 8px rgba(16,185,129,.18)}
+#dm-sisa .sisa-item-fin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#dm-sisa .sisa-item-fin>div{min-width:0}
+#dm-sisa .sisa-item-fin span{display:block;font-size:9px;font-weight:600;color:#94a3b8;margin-bottom:2px}
+#dm-sisa .sisa-item-fin b{display:block;font-size:11px;font-weight:700;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#dm-sisa .sisa-item-fin b.green{color:#059669}
+#dm-sisa .sisa-item-fin .sisa b{color:#dc2626}
+#dm-sisa .sisa-item-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:9.5px;color:#94a3b8;font-weight:500}
+#dm-sisa .sisa-item-go{display:inline-flex;align-items:center;gap:2px;color:#2f5be0;font-weight:700}
+#dm-sisa .sisa-item-go .pico{width:12px;height:12px}
+#dm-sisa .sisa-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 14px 28px;color:#64748b}
+#dm-sisa .sisa-empty-ico{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.8);color:#059669;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px rgba(5,150,105,.08);margin-bottom:12px}
+#dm-sisa .sisa-empty-ico .pico{width:24px;height:24px}
+#dm-sisa .sisa-empty b{font-size:14px;color:#0f172a}
+#dm-sisa .sisa-empty p{font-size:11px;margin-top:4px}
+body.dark #dm-sisa{background:rgba(0,0,0,.66)}
+body.dark #dm-sisa .sisa-modal{
+  border-color:rgba(255,255,255,.11);
+  background:linear-gradient(145deg,rgba(23,32,49,.96),rgba(12,19,32,.94));
+  box-shadow:0 34px 90px rgba(0,0,0,.58),0 4px 16px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10)
+}
+body.dark #dm-sisa .dmodal-hdr{background:linear-gradient(120deg,rgba(239,68,68,.08),rgba(255,255,255,.02));border-bottom-color:rgba(255,255,255,.07)}
+body.dark #dm-sisa .dmodal-sub{color:#94a3b8}
+body.dark #dm-sisa .sisa-sum-card{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border-color:rgba(255,255,255,.08);box-shadow:none}
+body.dark #dm-sisa .sisa-sum-card.sisa-sum-main{background:radial-gradient(120% 130% at 100% 0%,rgba(239,68,68,.14),transparent 60%),linear-gradient(145deg,rgba(48,27,34,.86),rgba(32,18,24,.76));border-color:rgba(239,68,68,.18)}
+body.dark #dm-sisa .sisa-sum-lbl{color:#94a3b8}
+body.dark #dm-sisa .sisa-sum-card.sisa-sum-main .sisa-sum-lbl{color:#fca5a5}
+body.dark #dm-sisa .sisa-sum-val{color:#e6edf8}
+body.dark #dm-sisa .sisa-sum-card.sisa-sum-main .sisa-sum-val{color:#fca5a5}
+body.dark #dm-sisa .sisa-sum-sub{color:#64748b}
+body.dark #dm-sisa .sisa-sort{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.07)}
+body.dark #dm-sisa .sisa-sort button{color:#94a3b8}
+body.dark #dm-sisa .sisa-sort button.active{background:rgba(255,255,255,.10);color:#fca5a5;box-shadow:none}
+body.dark #dm-sisa .sisa-item{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border-color:rgba(255,255,255,.08);box-shadow:none}
+body.dark #dm-sisa .sisa-item:hover{background:rgba(255,255,255,.075);border-color:rgba(239,68,68,.20)}
+body.dark #dm-sisa .sisa-item-nama{color:#e6edf8}
+body.dark #dm-sisa .sisa-item-no{color:#64748b}
+body.dark #dm-sisa .sisa-item-fin span{color:#64748b}
+body.dark #dm-sisa .sisa-item-fin b{color:#cbd5e1}
+body.dark #dm-sisa .sisa-item-fin b.green{color:#6ee7b7}
+body.dark #dm-sisa .sisa-item-fin .sisa b{color:#fca5a5}
+body.dark #dm-sisa .sisa-item-foot{color:#64748b}
+body.dark #dm-sisa .sisa-item-go{color:#9dbcff}
+body.dark #dm-sisa .sisa-empty b{color:#e6edf8}
+body.dark #dm-sisa .sisa-empty p{color:#94a3b8}
+@media(max-width:560px){
+  #dm-sisa .sisa-modal{width:calc(100vw - 20px);border-radius:20px}
+  #dm-sisa .dmodal-hdr{padding:16px 16px 13px}
+  #dm-sisa .sisa-hdr-ico{width:38px;height:38px;border-radius:12px}
+  #dm-sisa .dmodal-title{font-size:15.5px}
+  #dm-sisa .dmodal-body{padding:13px 14px 20px;max-height:74vh}
+  #dm-sisa .sisa-summary{grid-template-columns:1fr 1fr;gap:8px}
+  #dm-sisa .sisa-sum-card.sisa-sum-main{grid-column:1/-1}
+  #dm-sisa .sisa-sum-card{padding:10px 11px;border-radius:13px}
+  #dm-sisa .sisa-sum-val{font-size:19px}
+  #dm-sisa .sisa-item{padding:11px;border-radius:13px}
+  #dm-sisa .sisa-item-fin b{font-size:10.5px}
+}
+@media(max-width:360px){
+  #dm-sisa .sisa-sum-val{font-size:18px}
+  #dm-sisa .sisa-item-fin b{font-size:10px}
+}
+
 </style>
 
 <!-- AI Floating Button -->
