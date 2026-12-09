@@ -6180,13 +6180,13 @@ html.gate-open,body.gate-open{overflow:hidden}
   <!-- Topbar -->
   <div class="topbar ord-topbar">
     <div style="flex:1;min-width:0">
-      <div class="stok-eyebrow">📋 Pesanan</div>
+      <div class="stok-eyebrow">Pesanan</div>
       <div class="page-title">Order Masuk</div>
       <div class="page-sub">Catat & kelola semua pesanan customer</div>
     </div>
     <div class="topbar-right">
       <button class="btn btn-primary om-add-btn" onclick="openOrderModal()">
-        <span style="font-size:17px;line-height:1">＋</span>
+        <svg class="ord-ico" aria-hidden="true" focusable="false"><use href="#ico-plus"></use></svg>
         <span class="rd-btn-label">Tambah Order</span>
       </button>
     </div>
@@ -6452,8 +6452,12 @@ html.gate-open,body.gate-open{overflow:hidden}
                 <span id="inv2-harga-awal" style="color:#94a3b8;text-decoration:line-through"></span>
               </div>
               <div id="inv2-diskon-row" style="display:none;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e3e9f5;font-size:12px">
-                <span style="color:#dc2626;font-weight:600" id="inv2-diskon-label">🏷️ Diskon</span>
+                <span style="color:#dc2626;font-weight:600" id="inv2-diskon-label">Diskon</span>
                 <span id="inv2-diskon-val" style="font-weight:700;color:#dc2626"></span>
+              </div>
+              <div id="inv2-diskon-manual-row" style="display:none;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e3e9f5;font-size:12px">
+                <span style="color:#dc2626;font-weight:600" id="inv2-diskon-manual-label">Diskon</span>
+                <span id="inv2-diskon-manual-val" style="font-weight:700;color:#dc2626"></span>
               </div>
               <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #e3e9f5;font-size:13px;background:#fbfdff;border-radius:8px">
                 <span style="color:#64748b;font-weight:700">Total Harga</span>
@@ -9884,7 +9888,7 @@ _Ateena Clothing Store_</textarea>
 
     <!-- Header — sama persis dengan kasir -->
     <div class="modal-hdr">
-      <div class="modal-hdr-icon" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)">📋</div>
+      <div class="modal-hdr-icon" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg></div>
       <div class="modal-hdr-info">
         <div class="modal-hdr-title" id="o-modal-title">Tambah Order Baru</div>
         <div class="modal-hdr-sub" id="o-modal-sub">Isi detail pesanan customer</div>
@@ -9900,19 +9904,19 @@ _Ateena Clothing Store_</textarea>
       <div class="rd-field-group">
         <label class="rd-field-label">Nama Customer <span class="rd-required">*</span></label>
         <div class="modal-field" style="margin-bottom:0" id="o-nama-field">
-          <div class="modal-field-ico">👤</div>
+          <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-user"></use></svg></div>
           <div class="modal-field-inner">
             <input id="o-nama" placeholder="Nama lengkap customer..." oninput="clearFieldError('o-nama')">
           </div>
         </div>
-        <div class="rd-field-error" id="o-nama-err">⚠️ Nama customer wajib diisi</div>
+        <div class="rd-field-error" id="o-nama-err">Nama customer wajib diisi</div>
       </div>
 
       <!-- No HP -->
       <div class="rd-field-group">
         <label class="rd-field-label">No. HP / WhatsApp</label>
         <div class="modal-field" style="margin-bottom:0">
-          <div class="modal-field-ico">📱</div>
+          <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-phone"></use></svg></div>
           <div class="modal-field-inner">
             <input id="o-hp" placeholder="08xx..." type="tel">
           </div>
@@ -9923,13 +9927,13 @@ _Ateena Clothing Store_</textarea>
       <div class="rd-field-group">
         <label class="rd-field-label">Detail Produk <span class="rd-required">*</span></label>
         <div class="modal-field" style="margin-bottom:0;align-items:flex-start" id="o-produk-field">
-          <div class="modal-field-ico" style="margin-top:10px">👕</div>
+          <div class="modal-field-ico" style="margin-top:10px"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-shirt"></use></svg></div>
           <div class="modal-field-inner">
             <textarea id="o-produk" placeholder="Kaos (Combed 30s - Hitam L x10) [Sablon: DTF/Depan] | Kaos (Combed 30s - Hitam XL x5) [Sablon: DTF/Depan]" style="min-height:58px;resize:none" oninput="clearFieldError('o-produk');updateOrderGarapanHint()"></textarea>
           </div>
         </div>
-        <div class="rd-field-helper">💡 Gunakan <strong>Template Manual</strong> di bawah agar format otomatis. Atau pisahkan tiap item dengan <strong>|</strong> · tambahkan <strong>[Sablon: ...]</strong> untuk catatan sablon. Tulis qty di baris item yang sama (contoh <strong>L x10</strong>); untuk order manual isi <strong>Garapan Karyawan</strong> di bawah.</div>
-        <div class="rd-field-error" id="o-produk-err">⚠️ Detail produk wajib diisi</div>
+        <div class="rd-field-helper">Gunakan <strong>Template Manual</strong> di bawah agar format otomatis. Atau pisahkan tiap item dengan <strong>|</strong> · tambahkan <strong>[Sablon: ...]</strong> untuk catatan sablon. Tulis qty di baris item yang sama (contoh <strong>L x10</strong>); untuk order manual isi <strong>Garapan Karyawan</strong> di bawah.</div>
+        <div class="rd-field-error" id="o-produk-err">Detail produk wajib diisi</div>
       </div>
 
       <!-- Template Manual: menyusun Detail Produk sesuai format baku -->
@@ -10043,7 +10047,7 @@ _Ateena Clothing Store_</textarea>
         <div class="rd-field-group" style="margin-bottom:0">
           <label class="rd-field-label">Qty (pcs) <span class="rd-required">*</span></label>
           <div class="modal-field" style="margin-bottom:0">
-            <div class="modal-field-ico">📦</div>
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-box"></use></svg></div>
             <div class="modal-field-inner">
               <input id="o-qty" type="number" min="1" placeholder="0" oninput="updateOrderGarapanHint()">
             </div>
@@ -10052,7 +10056,7 @@ _Ateena Clothing Store_</textarea>
         <div class="rd-field-group" style="margin-bottom:0">
           <label class="rd-field-label">Total Harga <span class="rd-required">*</span></label>
           <div class="modal-field amount-field" style="margin-bottom:0">
-            <div class="modal-field-ico">💰</div>
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg></div>
             <span class="currency-prefix">Rp</span>
             <div class="modal-field-inner">
               <input id="o-total" type="number" placeholder="0" oninput="updateOrderSisaPreview()">
@@ -10062,12 +10066,34 @@ _Ateena Clothing Store_</textarea>
       </div>
       <div style="height:10px"></div>
 
+      <!-- Diskon Manual -->
+      <div class="rd-field-group">
+        <label class="rd-field-label">Diskon Manual <span class="rd-optional">opsional</span></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="modal-field amount-field" style="margin-bottom:0">
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-tag"></use></svg></div>
+            <span class="currency-prefix">Rp</span>
+            <div class="modal-field-inner">
+              <input id="o-diskon" type="number" min="0" placeholder="0" oninput="updateOrderSisaPreview()">
+            </div>
+          </div>
+          <div class="modal-field" style="margin-bottom:0">
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-edit"></use></svg></div>
+            <div class="modal-field-inner">
+              <input id="o-diskon-ket" type="text" maxlength="40" placeholder="Keterangan (opsional)">
+            </div>
+          </div>
+        </div>
+        <div class="rd-field-helper">Potongan harga manual. Tampil di struk &amp; invoice, total tagihan otomatis menyesuaikan.</div>
+      </div>
+      <div style="height:10px"></div>
+
       <!-- Garapan Karyawan -->
       <div class="rd-field-group">
         <label class="rd-field-label">Garapan Karyawan</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div class="modal-field" style="margin-bottom:0">
-            <div class="modal-field-ico">&#9998;</div>
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-edit"></use></svg></div>
             <div class="modal-field-inner">
               <select id="o-garapan-mode" onchange="orderGarapanModeChanged()">
                 <option value="auto">Otomatis</option>
@@ -10077,7 +10103,7 @@ _Ateena Clothing Store_</textarea>
             </div>
           </div>
           <div class="modal-field" style="margin-bottom:0;display:none" id="o-garapan-pcs-wrap">
-            <div class="modal-field-ico">#</div>
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-box"></use></svg></div>
             <div class="modal-field-inner">
               <input id="o-garapan-pcs" type="number" min="0" placeholder="Kosong = Qty" oninput="updateOrderGarapanHint()">
             </div>
@@ -10091,39 +10117,49 @@ _Ateena Clothing Store_</textarea>
       <div class="rd-field-group">
         <label class="rd-field-label">DP Diterima</label>
         <div class="modal-field amount-field" style="margin-bottom:0">
-          <div class="modal-field-ico">💵</div>
+          <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg></div>
           <span class="currency-prefix">Rp</span>
           <div class="modal-field-inner">
             <input id="o-dp" type="number" placeholder="0" oninput="updateOrderSisaPreview()">
           </div>
         </div>
-        <div class="rd-preview-row" id="o-sisa-preview" style="display:none">
-          <span class="rpl">Sisa Pembayaran</span>
-          <span class="rpv" id="o-sisa-preview-val">Rp 0</span>
+        <div id="o-summary-preview" style="display:none">
+          <div class="rd-preview-row" id="o-diskon-preview">
+            <span class="rpl">Diskon Manual</span>
+            <span class="rpv" id="o-diskon-preview-val" style="color:var(--r)">-Rp 0</span>
+          </div>
+          <div class="rd-preview-row" id="o-total-preview">
+            <span class="rpl">Total Setelah Diskon</span>
+            <span class="rpv" id="o-total-preview-val">Rp 0</span>
+          </div>
+          <div class="rd-preview-row" id="o-sisa-preview">
+            <span class="rpl">Sisa Pembayaran</span>
+            <span class="rpv" id="o-sisa-preview-val">Rp 0</span>
+          </div>
         </div>
         <div class="rd-field-label" style="margin-top:10px">Metode DP</div>
         <div class="modal-field" style="margin-bottom:0">
-          <div class="modal-field-ico">💳</div>
+          <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-wallet"></use></svg></div>
           <div class="modal-field-inner">
             <select id="o-dp-metode">
-              <option value="Cash">💵 Cash</option>
-              <option value="transfer">🏦 Transfer Bank (BCA)</option>
+              <option value="Cash">Cash</option>
+              <option value="transfer">Transfer Bank (BCA)</option>
             </select>
           </div>
         </div>
-        <div class="rd-field-helper">💡 DP yang diisi otomatis masuk Jurnal Umum sesuai metode yang dipilih.</div>
+        <div class="rd-field-helper">DP yang diisi otomatis masuk Jurnal Umum sesuai metode yang dipilih.</div>
       </div>
 
       <!-- Pengiriman / Pengambilan -->
       <div class="rd-field-group">
         <label class="rd-field-label">Pengiriman / Pengambilan</label>
         <div class="modal-field" style="margin-bottom:0">
-          <div class="modal-field-ico">🚚</div>
+          <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-truck"></use></svg></div>
           <div class="modal-field-inner">
             <select id="o-fulfillment">
               <option value="">— Belum ditentukan —</option>
-              <option value="kirim">🚚 Dikirim ke Customer</option>
-              <option value="ambil">🏪 Ambil di Toko</option>
+              <option value="kirim">Dikirim ke Customer</option>
+              <option value="ambil">Ambil di Toko</option>
             </select>
           </div>
         </div>
@@ -10134,7 +10170,7 @@ _Ateena Clothing Store_</textarea>
         <div class="rd-field-group" style="margin-bottom:0">
           <label class="rd-field-label">Estimasi Selesai</label>
           <div class="modal-field" style="margin-bottom:0">
-            <div class="modal-field-ico">📅</div>
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-calendar"></use></svg></div>
             <div class="modal-field-inner">
               <input id="o-eta" type="date">
             </div>
@@ -10143,7 +10179,7 @@ _Ateena Clothing Store_</textarea>
         <div class="rd-field-group" style="margin-bottom:0">
           <label class="rd-field-label">Status</label>
           <div class="modal-field" style="margin-bottom:0">
-            <div class="modal-field-ico">🏷️</div>
+            <div class="modal-field-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-tag"></use></svg></div>
             <div class="modal-field-inner">
               <select id="o-status">
                 <option>DP</option>
@@ -10164,7 +10200,7 @@ _Ateena Clothing Store_</textarea>
       <!-- Footer -->
       <div class="modal-ftr">
         <button class="btn btn-ghost" onclick="closeModal('modal-order-tambah')">Batal</button>
-        <button class="btn btn-primary" onclick="tambahOrder()" style="flex:1;justify-content:center">💾 Simpan Order</button>
+        <button class="btn btn-primary" onclick="tambahOrder()" style="flex:1;justify-content:center"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-save"></use></svg> Simpan Order</button>
       </div>
 
     </div>
@@ -10259,7 +10295,7 @@ _Ateena Clothing Store_</textarea>
 <div class="ord-detail-overlay" id="ord-detail-overlay" onclick="if(event.target===this)closeOrdDetail()">
   <div class="ord-detail-modal">
     <div class="ord-detail-head">
-      <div class="ord-detail-head-ico">📋</div>
+      <div class="ord-detail-head-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg></div>
       <div class="ord-detail-head-info">
         <div class="ord-detail-head-title" id="odd-title">Detail Order</div>
         <div class="ord-detail-head-sub" id="odd-sub">—</div>
@@ -10275,7 +10311,7 @@ _Ateena Clothing Store_</textarea>
 <div class="mob-ord-detail-overlay" id="mob-ord-detail-overlay" onclick="if(event.target===this)closeMobOrdDetail()">
   <div class="mob-ord-detail-modal">
     <div class="mob-odd-head">
-      <div class="mob-odd-head-ico">📋</div>
+      <div class="mob-odd-head-ico"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-receipt"></use></svg></div>
       <div class="mob-odd-head-info">
         <div class="mob-odd-head-title" id="modd-title">Detail Order</div>
         <div class="mob-odd-head-sub" id="modd-sub">—</div>
@@ -10430,8 +10466,13 @@ _Ateena Clothing Store_</textarea>
     </div>
     <div class="form-grid" style="margin-bottom:9px">
       <div class="fgroup"><label>Qty (pcs)</label><input id="edit-qty" type="number" oninput="updateEditGarapanHint()"></div>
-      <div class="fgroup"><label>Total Harga (Rp)</label><input id="edit-total" type="number"></div>
+      <div class="fgroup"><label>Total Harga Sebelum Diskon (Rp)</label><input id="edit-total" type="number"></div>
     </div>
+    <div class="form-grid" style="margin-bottom:9px">
+      <div class="fgroup"><label>Diskon Manual (Rp)</label><input id="edit-diskon" type="number" min="0" placeholder="0"></div>
+      <div class="fgroup"><label>Keterangan Diskon</label><input id="edit-diskon-ket" type="text" maxlength="40" placeholder="opsional"></div>
+    </div>
+    <div class="rd-field-helper" style="margin-bottom:9px">Total Harga di atas adalah harga sebelum diskon manual. Diskon tampil di struk &amp; invoice.</div>
     <div class="form-grid" style="margin-bottom:9px">
       <div class="fgroup"><label>Garapan Karyawan</label>
         <select id="edit-garapan-mode" onchange="editGarapanModeChanged()">
@@ -13934,17 +13975,17 @@ function openMobOrdDetail(id){
   var bayar=totalBayar(o),sisa=sisaBayar(o),lunas=isLunas(o),overdue=isOverdue(o);
   document.getElementById('modd-title').textContent=o.nama;
   document.getElementById('modd-sub').textContent=o.noOrder+' · '+o.tgl+(o.hp?' · '+o.hp:'')+fulfillmentSubText(o.fulfillment);
-  var itemsHtml=o.produk.split('|').map(function(x,i){var line=x.trim();var sm=line.match(/\[Sablon:\s*([^\]]+)\]/);var pl=prettyProdukLine(line).replace(/\s*\[Sablon:[^\]]*\]/,'');return '<div class="mob-odd-item"><div class="mob-odd-item-no">'+(i+1)+'</div><div style="flex:1">'+pl+(sm?'<span style="margin-left:5px;font-size:10px;background:var(--p3);color:var(--p1);padding:2px 6px;border-radius:5px;font-weight:700">🎨 '+sm[1]+'</span>':'')+'</div></div>';}).join('');
-  var etaStr=o.eta?(overdue?'<span style="color:var(--r)">⚠️ '+o.eta+'</span>':o.eta):'—';
+  var itemsHtml=o.produk.split('|').map(function(x,i){var line=x.trim();var sm=line.match(/\[Sablon:\s*([^\]]+)\]/);var pl=prettyProdukLine(line).replace(/\s*\[Sablon:[^\]]*\]/,'');return '<div class="mob-odd-item"><div class="mob-odd-item-no">'+(i+1)+'</div><div style="flex:1">'+pl+(sm?'<span style="margin-left:5px;font-size:10px;background:var(--p3);color:var(--p1);padding:2px 6px;border-radius:5px;font-weight:700">'+ordIcon('palette','pico-sm')+' '+sm[1]+'</span>':'')+'</div></div>';}).join('');
+  var etaStr=o.eta?(overdue?'<span style="color:var(--r)">'+ordIcon('warning','pico-sm')+' '+o.eta+'</span>':o.eta):'—';
   var statsHtml='<div class="mob-odd-stat-grid"><div class="mob-odd-stat"><div class="mob-odd-stat-lbl">Qty</div><div class="mob-odd-stat-val">'+(o.qty||0)+' pcs</div></div><div class="mob-odd-stat"><div class="mob-odd-stat-lbl">Total</div><div class="mob-odd-stat-val" style="font-size:11px">'+fmt(o.total)+'</div></div><div class="mob-odd-stat"><div class="mob-odd-stat-lbl">Status</div><div class="mob-odd-stat-val"><span class="badge b-'+o.status.toLowerCase().replace(/\s+/g,'-')+'" style="font-size:9px">'+o.status+'</span></div></div><div class="mob-odd-stat"><div class="mob-odd-stat-lbl">DP</div><div class="mob-odd-stat-val green" style="font-size:11px">'+fmt(bayar)+'</div></div><div class="mob-odd-stat"><div class="mob-odd-stat-lbl">Sisa</div><div class="mob-odd-stat-val '+(lunas?'green':'red')+'" style="font-size:11px">'+(lunas?'✓ Lunas':fmt(sisa))+'</div></div><div class="mob-odd-stat"><div class="mob-odd-stat-lbl">ETA</div><div class="mob-odd-stat-val" style="font-size:10px">'+etaStr+'</div></div></div>';
   var pct=o.total>0?Math.min(100,Math.round(bayar/o.total*100)):0;
   var progressHtml='<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--mt);margin-bottom:5px"><span>Progress Bayar</span><span style="color:var(--p1)">'+pct+'%</span></div><div style="height:7px;background:var(--bd);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,var(--g),#34d399);border-radius:4px"></div></div></div>';
   var pays=o.payments||[];
-  var payHtml=pays.length?pays.map(function(p,i){var isCash=!p.metode||p.metode==='Cash';return '<div class="mob-odd-pay-row"><div class="mob-odd-pay-no">'+(i+1)+'</div><div class="mob-odd-pay-info"><div class="mob-odd-pay-ket">'+(p.ket||'Pembayaran')+(isCash?'<span style="margin-left:5px;font-size:9px;background:var(--g2);color:var(--g);padding:1px 5px;border-radius:4px;font-weight:700">💵 Cash</span>':'<span style="margin-left:5px;font-size:9px;background:var(--sf2);color:var(--mt);padding:1px 5px;border-radius:4px;font-weight:700">🏦 '+(p.metode||'—')+'</span>')+'</div><div class="mob-odd-pay-tgl">'+p.tgl+'</div></div><div class="mob-odd-pay-amt">'+fmt(p.nominal)+'</div></div>';}).join(''):'<div style="font-size:12px;color:var(--mt);text-align:center;padding:10px 0;opacity:.7">Belum ada pembayaran</div>';
+  var payHtml=pays.length?pays.map(function(p,i){var isCash=!p.metode||p.metode==='Cash';return '<div class="mob-odd-pay-row"><div class="mob-odd-pay-no">'+(i+1)+'</div><div class="mob-odd-pay-info"><div class="mob-odd-pay-ket">'+(p.ket||'Pembayaran')+(isCash?'<span style="margin-left:5px;font-size:9px;background:var(--g2);color:var(--g);padding:1px 5px;border-radius:4px;font-weight:700">Cash</span>':'<span style="margin-left:5px;font-size:9px;background:var(--sf2);color:var(--mt);padding:1px 5px;border-radius:4px;font-weight:700">'+(p.metode||'—')+'</span>')+'</div><div class="mob-odd-pay-tgl">'+(p.tgl||'—')+'</div></div><div class="mob-odd-pay-amt">'+fmt(p.nominal)+'</div></div>';}).join(''):'<div style="font-size:12px;color:var(--mt);text-align:center;padding:10px 0;opacity:.7">Belum ada pembayaran</div>';
   var fotoHtml='';if(o.fotos&&o.fotos.length){fotoHtml='<div class="mob-odd-section"><div class="mob-odd-sec-title">Foto Desain ('+o.fotos.length+')</div><div style="display:flex;gap:7px;flex-wrap:wrap">'+o.fotos.map(function(f,i){return '<img src="'+f+'" style="width:60px;height:60px;border-radius:10px;object-fit:cover;border:2px solid var(--p1);cursor:pointer" onclick="lihatFoto('+o.id+')" title="Foto '+(i+1)+'">';}).join('')+'</div></div>';}
-  var memoHtml=o.memo?'<div class="mob-odd-memo" style="margin-top:10px">📝 '+o.memo+'</div>':'';
+  var memoHtml=o.memo?'<div class="mob-odd-memo" style="margin-top:10px">'+ordIcon('edit','pico-sm')+' '+o.memo+'</div>':'';
   document.getElementById('modd-body').innerHTML=statsHtml+progressHtml+'<div class="mob-odd-section"><div class="mob-odd-sec-title">Daftar Pesanan ('+o.produk.split('|').length+' item)</div>'+itemsHtml+'</div><div class="mob-odd-section"><div class="mob-odd-sec-title">Riwayat Pembayaran</div>'+payHtml+'</div>'+fotoHtml+memoHtml+'<div style="height:4px"></div>';
-  document.getElementById('modd-actions').innerHTML='<button class="mob-odd-act-btn'+(lunas?'':" aol-pay")+'" onclick="closeMobOrdDetail();bukaBayar('+o.id+')"><span>💳</span><span class="aol">Bayar</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaCetakStruk('+o.id+')"><span>🧾</span><span class="aol">Struk</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaTambahItem('+o.id+')"><span>➕</span><span class="aol">Tambah</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaWAOrder('+o.id+')"><span>💬</span><span class="aol">WA</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();duplikatOrder('+o.id+')"><span>📄</span><span class="aol">Duplikat</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaEdit('+o.id+')"><span>✏️</span><span class="aol">Edit</span></button>';
+  document.getElementById('modd-actions').innerHTML='<button class="mob-odd-act-btn'+(lunas?'':" aol-pay")+'" onclick="closeMobOrdDetail();bukaBayar('+o.id+')"><span>'+ordIcon('wallet','pico')+'</span><span class="aol">Bayar</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaCetakStruk('+o.id+')"><span>'+ordIcon('receipt','pico')+'</span><span class="aol">Struk</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaTambahItem('+o.id+')"><span>'+ordIcon('plus','pico')+'</span><span class="aol">Tambah</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaWAOrder('+o.id+')"><span>'+ordIcon('chat','pico')+'</span><span class="aol">WA</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();duplikatOrder('+o.id+')"><span>'+ordIcon('document','pico')+'</span><span class="aol">Duplikat</span></button><button class="mob-odd-act-btn" onclick="closeMobOrdDetail();bukaEdit('+o.id+')"><span>'+ordIcon('edit','pico')+'</span><span class="aol">Edit</span></button>';
   document.getElementById('mob-ord-detail-overlay').classList.add('open');
 }
 
@@ -14456,11 +14497,11 @@ function openOrdDetail(id){
     var pl=prettyProdukLine(line).replace(/\s*\[Sablon:[^\]]*\]/,'');
     return '<div class="ord-detail-item-row">'
       +'<div class="ord-detail-item-no">'+(i+1)+'</div>'
-      +'<div style="flex:1">'+pl+(sm?'<span class="ord-sablon-tag" style="margin-left:6px">🎨 '+sm[1]+'</span>':'')+'</div>'
+      +'<div style="flex:1">'+pl+(sm?'<span class="ord-sablon-tag" style="margin-left:6px">'+ordIcon('palette','pico-sm')+' '+sm[1]+'</span>':'')+'</div>'
       +'</div>';
   }).join('');
 
-  var etaStr=o.eta?(overdue?'<span style="color:var(--r)">⚠️ '+o.eta+'</span>':o.eta):'—';
+  var etaStr=o.eta?(overdue?'<span style="color:var(--r)">'+ordIcon('warning','pico-sm')+' '+o.eta+'</span>':o.eta):'—';
   var statsHtml='<div class="ord-detail-stat-grid">'
     +'<div class="ord-detail-stat"><div class="ord-detail-stat-lbl">Qty</div><div class="ord-detail-stat-val">'+(o.qty||0)+' pcs</div></div>'
     +'<div class="ord-detail-stat"><div class="ord-detail-stat-lbl">Total</div><div class="ord-detail-stat-val">'+fmt(o.total)+'</div></div>'
@@ -14470,7 +14511,7 @@ function openOrdDetail(id){
     +'<div class="ord-detail-stat"><div class="ord-detail-stat-lbl">ETA</div><div class="ord-detail-stat-val" style="font-size:12px">'+etaStr+'</div></div>'
     +'</div>';
 
-  var memoHtml=o.memo?'<div style="margin-top:12px;padding:10px 12px;background:var(--sf2);border-radius:10px;font-size:12px;color:var(--mt);border:1px solid var(--bd)">📝 '+o.memo+'</div>':'';
+  var memoHtml=o.memo?'<div style="margin-top:12px;padding:10px 12px;background:var(--sf2);border-radius:10px;font-size:12px;color:var(--mt);border:1px solid var(--bd)">'+ordIcon('edit','pico-sm')+' '+o.memo+'</div>':'';
 
   document.getElementById('odd-body').innerHTML=
     '<div class="ord-detail-section">'
@@ -14484,12 +14525,12 @@ function openOrdDetail(id){
 
   // Footer actions
   document.getElementById('odd-footer').innerHTML=
-    '<button class="btn btn-ghost" onclick="bukaCetakStruk('+o.id+');closeOrdDetail()" style="gap:5px">🧾 Struk</button>'
-    +'<button class="btn btn-ghost" onclick="closeOrdDetail();bukaTambahItem('+o.id+')" style="gap:5px">➕ Tambah Item</button>'
-    +'<button class="btn btn-ghost" onclick="bukaBayar('+o.id+');closeOrdDetail()" style="gap:5px">💳 Bayar</button>'
-    +'<button class="btn btn-ghost" onclick="bukaWAOrder('+o.id+');closeOrdDetail()" style="gap:5px">💬 WA</button>'
-    +'<button class="btn btn-ghost" onclick="closeOrdDetail();duplikatOrder('+o.id+')" style="gap:5px">📄 Duplikat</button>'
-    +'<button class="btn btn-ghost" onclick="bukaEdit('+o.id+');closeOrdDetail()" style="gap:5px">✏️ Edit</button>'
+    '<button class="btn btn-ghost" onclick="bukaCetakStruk('+o.id+');closeOrdDetail()" style="gap:5px">'+ordIcon('receipt','pico')+' Struk</button>'
+    +'<button class="btn btn-ghost" onclick="closeOrdDetail();bukaTambahItem('+o.id+')" style="gap:5px">'+ordIcon('plus','pico')+' Tambah Item</button>'
+    +'<button class="btn btn-ghost" onclick="bukaBayar('+o.id+');closeOrdDetail()" style="gap:5px">'+ordIcon('wallet','pico')+' Bayar</button>'
+    +'<button class="btn btn-ghost" onclick="bukaWAOrder('+o.id+');closeOrdDetail()" style="gap:5px">'+ordIcon('chat','pico')+' WA</button>'
+    +'<button class="btn btn-ghost" onclick="closeOrdDetail();duplikatOrder('+o.id+')" style="gap:5px">'+ordIcon('document','pico')+' Duplikat</button>'
+    +'<button class="btn btn-ghost" onclick="bukaEdit('+o.id+');closeOrdDetail()" style="gap:5px">'+ordIcon('edit','pico')+' Edit</button>'
     +'<button class="btn btn-ghost" onclick="closeOrdDetail()" style="margin-left:auto">Tutup</button>';
 
   document.getElementById('ord-detail-overlay').classList.add('open');
@@ -14543,6 +14584,16 @@ function orderToggleMore(btn){
   return false;
 }
 
+function ordIcon(name,cls){
+  return '<svg class="'+(cls||'ord-ico')+'" aria-hidden="true" focusable="false"><use href="#ico-'+name+'"></use></svg>';
+}
+
+function ordFulfillBadge(v){
+  if(v==='kirim') return '<span class="ord-fulfill kirim">'+ordIcon('truck')+' Dikirim</span>';
+  if(v==='ambil') return '<span class="ord-fulfill ambil">'+ordIcon('store')+' Ambil Toko</span>';
+  return '';
+}
+
 function renderOrder(){
   const q=(document.getElementById("order-search").value||"").toLowerCase();
   const fs=document.getElementById("order-filter-status").value;
@@ -14586,7 +14637,7 @@ function renderOrder(){
   // → mengurangi jumlah DOM node & beban repaint saat scroll.
 
   document.getElementById("order-tbl").innerHTML=(isMobView||!list.length)
-    ?(isMobView?"":`<tr><td colspan="5"><div class="empty"><div class="ei">🔍</div><p>Tidak ada order yang cocok</p></div></td></tr>`)
+    ?(isMobView?"":`<tr><td colspan="5"><div class="empty"><div class="ei">${ordIcon('receipt','ord-empty-ico')}</div><p>Tidak ada order yang cocok</p></div></td></tr>`)
     :shownList.map(o=>{
       const bayar=totalBayar(o),sisa=sisaBayar(o),lunas=isLunas(o),overdue=isOverdue(o);
       const labelEmoji={urgent:"🔴",vip:"⭐",revision:"🔵",priority:"💜"};
@@ -14594,18 +14645,18 @@ function renderOrder(){
       // Customer & order — klik nama untuk buka detail
       const custHtml=`<div class="ord-cust-line"><span class="ord-customer" onclick="openOrdDetail(${o.id})" title="${o.nama.replace(/"/g,'&quot;')} — klik untuk detail">${o.nama}</span><span class="ord-qty-pill">${o.qty} pcs</span></div>`
         +`<div class="ord-meta-line"><span class="ord-no">${o.noOrder}</span><span class="ord-meta-dot">•</span><span class="ord-date">${absFormatDate(o.tgl)}</span>${o.hp?`<span class="ord-meta-dot">•</span><span class="ord-hp">${o.hp}</span>`:''}</div>`
-        +((o.fulfillment||o.label||overdue)?`<div class="ord-tags">${fulfillmentBadge(o.fulfillment)}${overdue?'<span class="badge b-overdue">Overdue</span>':''}${o.label?`<span class="order-label ${labelCls}">${labelEmoji[o.label]||''} ${o.label}</span>`:''}</div>`:'');
+        +((o.fulfillment||o.label||overdue)?`<div class="ord-tags">${ordFulfillBadge(o.fulfillment)}${overdue?'<span class="badge b-overdue">Overdue</span>':''}${o.label?`<span class="order-label ${labelCls}">${labelEmoji[o.label]||''} ${o.label}</span>`:''}</div>`:'');
       // Pesanan — max 2 baris, sisanya expand
       const produkLines=o.produk.split('|').map(x=>{
         const line=x.trim();
         const sm=line.match(/\[Sablon:\s*([^\]]+)\]/);
         const pl=prettyProdukLine(line).replace(/\s*\[Sablon:[^\]]*\]/,'');
-        return `<div class="ord-item"><span class="ord-item-dot">•</span><span class="ord-item-text">${pl}</span>${sm?`<span class="ord-sablon-tag">🎨 ${sm[1]}</span>`:""}</div>`;
+        return `<div class="ord-item"><span class="ord-item-dot">•</span><span class="ord-item-text">${pl}</span>${sm?`<span class="ord-sablon-tag">${sm[1]}</span>`:""}</div>`;
       });
       const totalItems=produkLines.length;
       const moreBtn=totalItems>2?`<button class="ord-more-btn" onclick="openOrdDetail(${o.id})">+${totalItems-2} item lagi</button>`:'';
       const produkHtml=`<div class="ord-produk-wrap ord-produk-collapsed">${produkLines.join('')}</div>${moreBtn}`;
-      const memoHtml=o.memo?`<div class="ord-memo">📝 ${o.memo}</div>`:"";
+      const memoHtml=o.memo?`<div class="ord-memo">${o.memo}</div>`:"";
       // Pembayaran
       const sisaHtml=lunas?`<span class="ord-lunas-mini">✓ LUNAS</span>`:`<span class="ord-pay-val sisa">${fmt(sisa)}</span>`;
       const payHtml=`<div class="ord-pay-total">${fmt(o.total)}</div>`
@@ -14617,21 +14668,21 @@ function renderOrder(){
       // Actions — grid 5 x 2 agar tidak memakan lebar kolom pesanan
       const fotoCount=(o.fotos||[]).length;
       const fotoBtn=fotoCount
-        ?`<button class="ord-btn foto" onclick="lihatFoto(${o.id})" title="${fotoCount} foto desain">🖼️<span class="foto-count">${fotoCount}</span></button>`
-        :`<button class="ord-btn" onclick="mobUploadFoto(${o.id})" title="Tambah foto desain">🖼️</button>`;
-      const fulfillIcon=o.fulfillment==='kirim'?'🚚':o.fulfillment==='ambil'?'🏪':'📦';
+        ?`<button class="ord-btn foto" onclick="lihatFoto(${o.id})" title="${fotoCount} foto desain">${ordIcon('image')}<span class="foto-count">${fotoCount}</span></button>`
+        :`<button class="ord-btn" onclick="mobUploadFoto(${o.id})" title="Tambah foto desain">${ordIcon('image')}</button>`;
+      const fulfillIcon=o.fulfillment==='kirim'?'truck':o.fulfillment==='ambil'?'store':'box';
       const fulfillTitle=o.fulfillment==='kirim'?'Dikirim ke Customer — klik ubah':o.fulfillment==='ambil'?'Ambil di Toko — klik ubah':'Atur Ambil/Kirim';
       const actionsHtml=`<div class="ord-actions">`
-        +`<button class="ord-btn bayar" onclick="bukaBayar(${o.id})" title="Bayar">💳</button>`
-        +`<button class="ord-btn struk" onclick="bukaCetakStruk(${o.id})" title="Cetak Struk">🧾</button>`
-        +`<button class="ord-btn wa" onclick="bukaWAOrder(${o.id})" title="Kirim WA">💬</button>`
-        +`<button class="ord-btn edit" onclick="bukaEdit(${o.id})" title="Edit">✏️</button>`
-        +`<button class="ord-btn additem" onclick="bukaTambahItem(${o.id})" title="Tambah Item">➕</button>`
-        +`<button class="ord-btn profit" onclick="openProfitDetail(${o.id})" title="Detail Profit">📊</button>`
+        +`<button class="ord-btn bayar" onclick="bukaBayar(${o.id})" title="Bayar">${ordIcon('wallet')}</button>`
+        +`<button class="ord-btn struk" onclick="bukaCetakStruk(${o.id})" title="Cetak Struk">${ordIcon('receipt')}</button>`
+        +`<button class="ord-btn wa" onclick="bukaWAOrder(${o.id})" title="Kirim WA">${ordIcon('chat')}</button>`
+        +`<button class="ord-btn edit" onclick="bukaEdit(${o.id})" title="Edit">${ordIcon('edit')}</button>`
+        +`<button class="ord-btn additem" onclick="bukaTambahItem(${o.id})" title="Tambah Item">${ordIcon('plus')}</button>`
+        +`<button class="ord-btn profit" onclick="openProfitDetail(${o.id})" title="Detail Profit">${ordIcon('chart')}</button>`
         +fotoBtn
-        +`<button class="ord-btn dup" onclick="duplikatOrder(${o.id})" title="Duplikat Order">📄</button>`
-        +`<button class="ord-btn fulfill" onclick="toggleOrderFulfillment(${o.id})" title="${fulfillTitle}">${fulfillIcon}</button>`
-        +`<button class="ord-btn hapus" onclick="hapusOrder(${o.id})" title="Hapus">🗑️</button>`
+        +`<button class="ord-btn dup" onclick="duplikatOrder(${o.id})" title="Duplikat Order">${ordIcon('document')}</button>`
+        +`<button class="ord-btn fulfill" onclick="toggleOrderFulfillment(${o.id})" title="${fulfillTitle}">${ordIcon(fulfillIcon)}</button>`
+        +`<button class="ord-btn hapus" onclick="hapusOrder(${o.id})" title="Hapus">${ordIcon('trash')}</button>`
         +`</div>`;
       return `<tr class="${overdue?"order-row-overdue":lunas?"order-row-lunas":""}">
         <td>${custHtml}</td>
@@ -14642,7 +14693,7 @@ function renderOrder(){
       </tr>`;
     }).join("") + (adaSisa
       ? `<tr><td colspan="5" style="text-align:center;padding:14px">
-           <button class="btn btn-ghost" onclick="orderMuatLebihBanyak()" style="font-weight:700">⬇️ Muat ${Math.min(orderPageSize(),totalFiltered-shownList.length)} order lagi (${shownList.length}/${totalFiltered})</button>
+           <button class="btn btn-ghost" onclick="orderMuatLebihBanyak()" style="font-weight:700">${ordIcon('download')} Muat ${Math.min(orderPageSize(),totalFiltered-shownList.length)} order lagi (${shownList.length}/${totalFiltered})</button>
          </td></tr>`
       : "")
 
@@ -14653,7 +14704,7 @@ function renderOrder(){
       // Desktop: card list tidak dipakai → kosongkan agar DOM ringan
       cardList.innerHTML = "";
     } else if(!list.length){
-      cardList.innerHTML = '<div class="empty"><div class="ei">🔍</div><p>Tidak ada order yang cocok</p></div>';
+      cardList.innerHTML = '<div class="empty"><div class="ei">'+ordIcon('receipt','ord-empty-ico')+'</div><p>Tidak ada order yang cocok</p></div>';
     } else {
       cardList.innerHTML = shownList.map(function(o){
         var bayar=totalBayar(o), sisa=sisaBayar(o), lunas=isLunas(o);
@@ -14680,7 +14731,7 @@ function renderOrder(){
         
         var labelEmoji={urgent:"🔴",vip:"⭐",revision:"🔵",priority:"💜"};
         var labelHtml=o.label?('<span class="order-mob-label">'+labelEmoji[o.label]+' '+o.label+'</span>'):"";
-        var fulfillIcon=o.fulfillment==='kirim'?'🚚':o.fulfillment==='ambil'?'🏪':'📦';
+        var fulfillIcon=o.fulfillment==='kirim'?'truck':o.fulfillment==='ambil'?'store':'box';
         
         return '<div class="order-mob-card'+(overdue?" row-overdue":"")+'">'
           +'<div class="order-mob-card-header" onclick="openMobOrdDetail('+o.id+')" title="Tap untuk lihat detail">'
@@ -14692,7 +14743,7 @@ function renderOrder(){
                 +'<span>'+absFormatDate(o.tgl)+'</span>'
                 +(o.hp?'<span style="color:var(--bd)">·</span><span>'+o.hp+'</span>':"")
               +'</div>'
-              +(o.fulfillment?'<div class="order-mob-fulfill">'+fulfillmentBadge(o.fulfillment)+'</div>':"")
+              +(o.fulfillment?'<div class="order-mob-fulfill">'+ordFulfillBadge(o.fulfillment)+'</div>':"")
             +'</div>'
             +'<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">'
               +'<span class="badge b-'+o.status.toLowerCase().replace(/\s+/g,'-')+' status-badge" style="font-size:11px;padding:5px 10px" onclick="event.stopPropagation();openStatusPopover(this,'+o.id+')" title="Klik untuk ubah status order" role="button" tabindex="0">'+o.status+'<span class="status-caret">▾</span></span>'
@@ -14701,10 +14752,10 @@ function renderOrder(){
           +'</div>'
           
           +'<div class="order-mob-produk">'
-            +'<div class="order-mob-produk-line"><span class="order-mob-produk-text">'+produkLine+'</span>'+(smMatch?'<span class="ord-sablon-tag">🎨 '+smMatch[1]+'</span>':"")+'</div>'
+            +'<div class="order-mob-produk-line"><span class="order-mob-produk-text">'+produkLine+'</span>'+(smMatch?'<span class="ord-sablon-tag">'+smMatch[1]+'</span>':"")+'</div>'
             +extraProd
             +(etaHtml?'<div style="margin-top:6px">'+etaHtml+'</div>':"")
-            +(o.memo?'<div class="order-mob-memo">📝 '+o.memo+'</div>':"")
+            +(o.memo?'<div class="order-mob-memo">'+o.memo+'</div>':"")
             +((o.fotos&&o.fotos.length)?'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">'+o.fotos.map(function(f,i){return '<img src="'+f+'" style="width:44px;height:44px;border-radius:8px;object-fit:cover;border:2px solid var(--p1);cursor:pointer;box-shadow:0 2px 6px rgba(59,108,246,.2)" onclick="lihatFoto('+o.id+')" title="Foto desain '+(i+1)+'">';}).join('')+'</div>':"")
           +'</div>'
           
@@ -14716,16 +14767,16 @@ function renderOrder(){
           
           +'<div class="order-mob-actions">'
             +'<button class="order-mob-action-btn'+(lunas?"":" act-pay")+'" onclick="bukaBayar('+o.id+')">'
-              +'<span>💳</span><span class="act-lbl">Bayar</span>'
+              +ordIcon('wallet')+'<span class="act-lbl">Bayar</span>'
             +'</button>'
             +'<button class="order-mob-action-btn" onclick="bukaCetakStruk('+o.id+')">'
-              +'<span>🧾</span><span class="act-lbl">Struk</span>'
+              +ordIcon('receipt')+'<span class="act-lbl">Struk</span>'
             +'</button>'
             +'<button class="order-mob-action-btn" onclick="openProfitDetail('+o.id+')">'
-              +'<span>📊</span><span class="act-lbl">Profit</span>'
+              +ordIcon('chart')+'<span class="act-lbl">Profit</span>'
             +'</button>'
             +'<button class="order-mob-action-btn act-del" onclick="hapusOrder('+o.id+')">'
-              +'<span>🗑️</span><span class="act-lbl">Hapus</span>'
+              +ordIcon('trash')+'<span class="act-lbl">Hapus</span>'
             +'</button>'
             +'<button class="order-mob-action-btn act-more" onclick="orderToggleMore(this)" aria-expanded="false">'
               +'<span>⋯</span><span class="act-lbl">Lainnya</span>'
@@ -14733,29 +14784,29 @@ function renderOrder(){
           +'</div>'
           +'<div class="order-mob-more-actions">'
             +'<button class="order-mob-action-btn" onclick="bukaWAOrder('+o.id+')">'
-              +'<span>💬</span><span class="act-lbl">WA</span>'
+              +ordIcon('chat')+'<span class="act-lbl">WA</span>'
             +'</button>'
             +'<button class="order-mob-action-btn" onclick="bukaTambahItem('+o.id+')">'
-              +'<span>➕</span><span class="act-lbl">Item</span>'
+              +ordIcon('plus')+'<span class="act-lbl">Item</span>'
             +'</button>'
             +'<button class="order-mob-action-btn" onclick="bukaEdit('+o.id+')">'
-              +'<span>✏️</span><span class="act-lbl">Edit</span>'
+              +ordIcon('edit')+'<span class="act-lbl">Edit</span>'
             +'</button>'
             +'<button class="order-mob-action-btn" onclick="duplikatOrder('+o.id+')">'
-              +'<span>📄</span><span class="act-lbl">Duplikat</span>'
+              +ordIcon('document')+'<span class="act-lbl">Duplikat</span>'
             +'</button>'
             +'<button class="order-mob-action-btn'+(o.fotos&&o.fotos.length?' act-foto':'')+'" onclick="mobUploadFoto('+o.id+')">'
-              +'<span>🖼️</span><span class="act-lbl">Foto'+(o.fotos&&o.fotos.length?' ('+o.fotos.length+')':'')+'</span>'
+              +ordIcon('image')+'<span class="act-lbl">Foto'+(o.fotos&&o.fotos.length?' ('+o.fotos.length+')':'')+'</span>'
             +'</button>'
             +'<button class="order-mob-action-btn" onclick="toggleOrderFulfillment('+o.id+')">'
-              +'<span>'+fulfillIcon+'</span><span class="act-lbl">Ambil/Kirim</span>'
+              +ordIcon(fulfillIcon)+'<span class="act-lbl">Ambil/Kirim</span>'
             +'</button>'
           +'</div>'
         +'</div>';
       }).join("") + (adaSisa
         ? '<div style="text-align:center;padding:8px 0 4px">'
           +'<button class="btn btn-ghost" onclick="orderMuatLebihBanyak()" style="font-weight:700;width:100%;justify-content:center;padding:11px">'
-          +'⬇️ Muat '+Math.min(orderPageSize(),totalFiltered-shownList.length)+' order lagi ('+shownList.length+'/'+totalFiltered+')'
+          +ordIcon('download')+' Muat '+Math.min(orderPageSize(),totalFiltered-shownList.length)+' order lagi ('+shownList.length+'/'+totalFiltered+')'
           +'</button></div>'
         : "");
     }
@@ -14772,12 +14823,22 @@ function showFieldError(fieldId){
   var e=document.getElementById(fieldId+'-err'); if(e) e.classList.add('show');
 }
 function updateOrderSisaPreview(){
-  var total=+((document.getElementById('o-total')||{}).value)||0;
+  var gross=+((document.getElementById('o-total')||{}).value)||0;
+  var diskonRaw=+((document.getElementById('o-diskon')||{}).value)||0;
+  var diskon=Math.max(0,Math.min(diskonRaw,gross));
+  var total=Math.max(0,gross-diskon);
   var dp=+((document.getElementById('o-dp')||{}).value)||0;
+  var summary=document.getElementById('o-summary-preview');
   var prev=document.getElementById('o-sisa-preview');
-  if(!prev) return;
-  if(total<=0){ prev.style.display='none'; return; }
-  prev.style.display='flex';
+  if(!summary||!prev) return;
+  if(total<=0){ summary.style.display='none'; return; }
+  summary.style.display='block';
+  var dRow=document.getElementById('o-diskon-preview');
+  if(dRow) dRow.style.display=diskon>0?'flex':'none';
+  var dVal=document.getElementById('o-diskon-preview-val');
+  if(dVal) dVal.textContent='-'+fmt(diskon);
+  var tVal=document.getElementById('o-total-preview-val');
+  if(tVal) tVal.textContent=fmt(total);
   var sisa=total-dp;
   var valEl=document.getElementById('o-sisa-preview-val');
   valEl.textContent=(sisa<=0?'Lunas ✓':fmt(sisa));
@@ -15122,7 +15183,7 @@ function orderTemplateAddCustom(){
 let orderDuplicateSourceId=null;
 function openOrderModal(){
   // Reset semua field
-  ['o-nama','o-hp','o-produk','o-qty','o-total','o-dp','o-eta','o-memo'].forEach(function(id){
+  ['o-nama','o-hp','o-produk','o-qty','o-total','o-dp','o-eta','o-memo','o-diskon','o-diskon-ket'].forEach(function(id){
     var el=document.getElementById(id);if(el) el.value='';
   });
   var st=document.getElementById('o-status');if(st) st.value='DP';
@@ -15137,7 +15198,9 @@ function openOrderModal(){
   var note=document.getElementById('o-duplicate-note');if(note){note.classList.remove('show');note.innerHTML='';}
   orderDuplicateSourceId=null;
   clearFieldError('o-nama'); clearFieldError('o-produk');
-  document.getElementById('o-sisa-preview').style.display='none';
+  var summary=document.getElementById('o-summary-preview');
+  if(summary) summary.style.display='none';
+  else { var _sp=document.getElementById('o-sisa-preview'); if(_sp) _sp.style.display='none'; }
   openModal('modal-order-tambah');
   setTimeout(function(){var el=document.getElementById('o-nama');if(el)el.focus();},350);
 }
@@ -15148,8 +15211,11 @@ function duplikatOrder(id){
   orderDuplicateSourceId=src.id;
   document.getElementById('o-produk').value=src.produk||'';
   document.getElementById('o-qty').value=src.qty||'';
-  document.getElementById('o-total').value=src.total||'';
+  var _dupDiskon=+src.diskonManual||0;
+  document.getElementById('o-total').value=(((+src.total||0)+_dupDiskon)||'');
   document.getElementById('o-dp').value='';
+  var _dupDEl=document.getElementById('o-diskon'); if(_dupDEl) _dupDEl.value=_dupDiskon||'';
+  var _dupDKEl=document.getElementById('o-diskon-ket'); if(_dupDKEl) _dupDKEl.value=src.diskonKet||'';
   document.getElementById('o-eta').value=src.eta||'';
   const st=src.status;
   document.getElementById('o-status').value=(st==='DP'||st==='Produksi')?st:'DP';
@@ -15164,7 +15230,7 @@ function duplikatOrder(id){
   const sub=document.getElementById('o-modal-sub');if(sub) sub.textContent='Salin produk dari '+src.noOrder+' — isi customer & DP baru';
   const note=document.getElementById('o-duplicate-note');
   if(note){
-    note.innerHTML='📄 <strong>Mode duplikat</strong> — Produk, qty, total, ETA, pengiriman, dan memo disalin. Nama/HP, DP/pembayaran, foto, dan label prioritas tidak disalin. DP baru otomatis masuk Jurnal Umum.';
+    note.innerHTML='📄 <strong>Mode duplikat</strong> — Produk, qty, total, diskon manual, ETA, pengiriman, dan memo disalin. Nama/HP, DP/pembayaran, foto, dan label prioritas tidak disalin. DP baru otomatis masuk Jurnal Umum.';
     note.classList.add('show');
   }
   updateOrderSisaPreview();
@@ -15240,7 +15306,12 @@ function tambahOrder(){
     if(firstErr) firstErr.scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
-  const total=+document.getElementById("o-total").value||0,dp=+document.getElementById("o-dp").value||0;
+  const _gross=+document.getElementById("o-total").value||0;
+  const _diskonRaw=Math.max(0,+document.getElementById("o-diskon").value||0);
+  const diskonManual=Math.min(_diskonRaw,_gross);
+  const total=Math.max(0,_gross-diskonManual);
+  const diskonKet=(document.getElementById("o-diskon-ket")?document.getElementById("o-diskon-ket").value.trim():"");
+  const dp=+document.getElementById("o-dp").value||0;
   const fulfillment=document.getElementById("o-fulfillment")?document.getElementById("o-fulfillment").value:"";
   const memoEl=document.getElementById("o-memo");
   const memo=memoEl?memoEl.value.trim():"";
@@ -15254,7 +15325,7 @@ function tambahOrder(){
   const dpKet=dp>=total?"Pelunasan":"DP Awal";
   const payments=dp>0?[{tgl:todayISO(),nominal:dp,ket:dpKet,metode:dpMetodeLabel}]:[];
   const dupSrc=orderDuplicateSourceId?orders.find(x=>x.id===orderDuplicateSourceId):null;
-  orders.push({id:nextId++,tgl:todayISO(),noOrder:no,nama,hp:document.getElementById("o-hp").value,produk,qty:+document.getElementById("o-qty").value||0,total,dp,eta:document.getElementById("o-eta").value,status:document.getElementById("o-status").value,payments,memo,label:"",fotos:[],fulfillment,garapan:orderGarapanDariForm('o')});
+  orders.push({id:nextId++,tgl:todayISO(),noOrder:no,nama,hp:document.getElementById("o-hp").value,produk,qty:+document.getElementById("o-qty").value||0,total,diskonManual,diskonKet,dp,eta:document.getElementById("o-eta").value,status:document.getElementById("o-status").value,payments,memo,label:"",fotos:[],fulfillment,garapan:orderGarapanDariForm('o')});
   orderDuplicateSourceId=null;
   closeModal("modal-order-tambah");
   renderOrder();
@@ -15295,7 +15366,10 @@ function bukaEdit(id){
   document.getElementById("edit-hp").value=o.hp;
   document.getElementById("edit-produk").value=o.produk;
   document.getElementById("edit-qty").value=o.qty;
-  document.getElementById("edit-total").value=o.total;
+  const _editDiskon=+o.diskonManual||0;
+  document.getElementById("edit-total").value=(+o.total||0)+_editDiskon;
+  document.getElementById("edit-diskon").value=_editDiskon||"";
+  document.getElementById("edit-diskon-ket").value=o.diskonKet||"";
   document.getElementById("edit-dp").value=o.dp;
   document.getElementById("edit-eta").value=o.eta||"";
   document.getElementById("edit-status").value=o.status;
@@ -16080,7 +16154,7 @@ function rapikanSemuaTagLengan(){
   try{
     (orders||[]).forEach(function(o){
       if(!o) return;
-      const r=normalizeLenganProduk(o.produk, o.total, o.diskonPerPcs||0);
+      const r=normalizeLenganProduk(o.produk, (o.total||0)+(o.diskonManual||0), o.diskonPerPcs||0);
       if(r.changed){ o.produk=r.produk; fixed.push(o.noOrder||'-'); }
     });
   }catch(e){}
@@ -16096,7 +16170,11 @@ function simpanEdit(){
   const id=+document.getElementById("edit-id").value,o=orders.find(x=>x.id===id);if(!o)return;
   const s=sessionValidate();
   const prevStatus=o.status;
-  const newTotal=+document.getElementById("edit-total").value;
+  const _editGross=+document.getElementById("edit-total").value||0;
+  const _editDiskonRaw=Math.max(0,+document.getElementById("edit-diskon").value||0);
+  const editDiskonManual=Math.min(_editDiskonRaw,_editGross);
+  const newTotal=Math.max(0,_editGross-editDiskonManual);
+  const editDiskonKet=(document.getElementById("edit-diskon-ket")?document.getElementById("edit-diskon-ket").value.trim():"");
   const newDp=+document.getElementById("edit-dp").value;
   // TAHAP G: karyawan mengubah nominal (total/DP) → WAJIB persetujuan Owner (tidak langsung tersimpan)
   if(s&&s.role==='karyawan'){
@@ -16105,7 +16183,7 @@ function simpanEdit(){
     o.nama=document.getElementById("edit-nama").value;
     o.hp=document.getElementById("edit-hp").value;
     // Anti-mismatch: rapikan tag [Lengan Panjang] agar cocok dengan harga (harga/qty/total/DP tak diubah)
-    const _normK=normalizeLenganProduk(document.getElementById("edit-produk").value, newTotal, editDiskonPerPcs||0);
+    const _normK=normalizeLenganProduk(document.getElementById("edit-produk").value, newTotal+editDiskonManual, editDiskonPerPcs||0);
     o.produk=_normK.produk;
     if(_normK.changed) document.getElementById("edit-produk").value=_normK.produk;
     o.qty=+document.getElementById("edit-qty").value;
@@ -16115,12 +16193,14 @@ function simpanEdit(){
     o.label=document.getElementById("edit-label").value;
     o.memo=document.getElementById("edit-memo").value;
     if(priceChanged){
-      approvalCreate('price_change',{noOrder:o.noOrder,nama:o.nama},{orderId:o.id,total:newTotal,dp:newDp},
-        'Ubah harga/DP '+o.noOrder+': total '+fmt(o.total)+'→'+fmt(newTotal)+', DP '+fmt(o.dp)+'→'+fmt(newDp));
+      approvalCreate('price_change',{noOrder:o.noOrder,nama:o.nama},{orderId:o.id,total:newTotal,dp:newDp,diskonManual:editDiskonManual,diskonKet:editDiskonKet},
+        'Ubah harga/DP '+o.noOrder+': total '+fmt(o.total)+'→'+fmt(newTotal)+', DP '+fmt(o.dp)+'→'+fmt(newDp)+(editDiskonManual>0?', diskon '+fmt(editDiskonManual):''));
       auditLog('edit_order_operasional',{orderId:o.id,noOrder:o.noOrder,perubahan_harga:'diajukan'});
       showNotif('⏳ Perubahan Harga Diajukan','Total/DP menunggu persetujuan Owner. Field lain tersimpan.');
       autoSave();
     }else{
+      o.diskonManual=editDiskonManual;
+      o.diskonKet=editDiskonKet;
       auditLog('edit_order_operasional',{orderId:o.id,noOrder:o.noOrder});
       autoSave();
       showNotif('✅ Tersimpan','Perubahan operasional order disimpan.');
@@ -16135,16 +16215,18 @@ function simpanEdit(){
     return;
   }
   // Owner: simpan penuh + audit sebelum/sesudah untuk perubahan harga
-  const before={total:o.total,dp:o.dp,status:o.status};
+  const before={total:o.total,dp:o.dp,status:o.status,diskonManual:o.diskonManual||0,diskonKet:o.diskonKet||''};
   o.nama=document.getElementById("edit-nama").value;
   o.hp=document.getElementById("edit-hp").value;
   // Anti-mismatch: rapikan tag [Lengan Panjang] agar cocok dengan harga (harga/qty/total/DP tak diubah)
-  const _normProduk=normalizeLenganProduk(document.getElementById("edit-produk").value, newTotal, editDiskonPerPcs||0);
+  const _normProduk=normalizeLenganProduk(document.getElementById("edit-produk").value, newTotal+editDiskonManual, editDiskonPerPcs||0);
   o.produk=_normProduk.produk;
   if(_normProduk.changed) document.getElementById("edit-produk").value=_normProduk.produk;
   o.qty=+document.getElementById("edit-qty").value;
   o.garapan=orderGarapanDariForm('edit');
   o.total=newTotal;
+  o.diskonManual=editDiskonManual;
+  o.diskonKet=editDiskonKet;
   o.diskonPerPcs=editDiskonPerPcs||0;
   o.totalDiskon=hitungDiskonDariProduk(o.produk, o.diskonPerPcs);
   o.dp=newDp;
@@ -16153,8 +16235,8 @@ function simpanEdit(){
   o.fulfillment=document.getElementById("edit-fulfillment").value;
   o.label=document.getElementById("edit-label").value;
   o.memo=document.getElementById("edit-memo").value;
-  if(before.total!==o.total||before.dp!==o.dp){
-    auditLog('edit_order_harga',{orderId:o.id,noOrder:o.noOrder,dari:before,ke:{total:o.total,dp:o.dp}});
+  if(before.total!==o.total||before.dp!==o.dp||before.diskonManual!==o.diskonManual||before.diskonKet!==o.diskonKet){
+    auditLog('edit_order_harga',{orderId:o.id,noOrder:o.noOrder,dari:before,ke:{total:o.total,dp:o.dp,diskonManual:o.diskonManual,diskonKet:o.diskonKet}});
   }
   // simpan foto baru jika ada
   const fotoInput=document.getElementById("edit-foto");
@@ -16821,19 +16903,32 @@ function pilihOrderInv(){
       return lines.map(l=>'<div style="padding:4px 0;border-bottom:1px solid #f3f4f6"><div>· '+clean(l)+'</div></div>').join('');
     }
   })();
-  // Diskon
+  // Diskon (qty dari kalkulator + diskon manual Order Masuk)
   const diskonRow=document.getElementById("inv2-diskon-row");
+  const diskonManualRow=document.getElementById("inv2-diskon-manual-row");
   const hargaAwalRow=document.getElementById("inv2-harga-awal-row");
-  if(o.diskonPerPcs&&o.diskonPerPcs>0){
-    const hargaAwal=o.total+(o.totalDiskon||0);
-    document.getElementById("inv2-harga-awal").textContent=fmt(hargaAwal);
-    document.getElementById("inv2-diskon-label").textContent=`🏷️ Diskon (${fmt(o.diskonPerPcs)}/pcs × ${hitungQtyApparelDariProduk(o.produk)} pcs)`;
-    document.getElementById("inv2-diskon-val").textContent="-"+fmt(o.totalDiskon||0);
+  const qtyDiskon=+o.totalDiskon||0;
+  const manualDiskon=+o.diskonManual||0;
+  const diskonTotal=qtyDiskon+manualDiskon;
+  if(diskonTotal>0){
+    document.getElementById("inv2-harga-awal").textContent=fmt(o.total+diskonTotal);
     hargaAwalRow.style.display="flex";
-    diskonRow.style.display="flex";
   } else {
     hargaAwalRow.style.display="none";
+  }
+  if(qtyDiskon>0){
+    document.getElementById("inv2-diskon-label").textContent='Diskon'+(o.diskonPerPcs?` (${fmt(o.diskonPerPcs)}/pcs × ${hitungQtyApparelDariProduk(o.produk)} pcs)`:'');
+    document.getElementById("inv2-diskon-val").textContent="-"+fmt(qtyDiskon);
+    diskonRow.style.display="flex";
+  } else {
     diskonRow.style.display="none";
+  }
+  if(manualDiskon>0){
+    document.getElementById("inv2-diskon-manual-label").textContent='Diskon'+(o.diskonKet?` (${o.diskonKet})`:'');
+    document.getElementById("inv2-diskon-manual-val").textContent="-"+fmt(manualDiskon);
+    diskonManualRow.style.display="flex";
+  } else {
+    diskonManualRow.style.display="none";
   }
   document.getElementById("inv2-total").textContent=fmt(o.total);
   document.getElementById("inv2-dp").textContent=fmt(bayar);
@@ -19171,6 +19266,9 @@ function bukaCetakStruk(id){
   const o=orders.find(x=>x.id===id);if(!o)return;
   const lunas=isLunas(o);
   const dk = o.diskonPerPcs||0;
+  const qtyDiskon=+o.totalDiskon||0;
+  const manualDiskon=+o.diskonManual||0;
+  const diskonTotal=qtyDiskon+manualDiskon;
 
   // Parse produk string: "NamaProduk (Bahan Ukuran xQty) [Sablon: A4/Dada, Logo/Punggung] | ..."
   const lines = o.produk.split("|").map(x=>x.trim()).filter(Boolean);
@@ -19306,8 +19404,9 @@ function bukaCetakStruk(id){
       ${o.eta?`<div class="sr"><span>Est. Selesai</span><span>${o.eta}</span></div>`:""}
       ${itemsHtml}
       <div class="sr" style="margin-top:4px"><span>Total Qty</span><span><b>${o.qty} pcs</b></span></div>
-      ${(o.totalDiskon&&o.totalDiskon>0)?`<div class="sr"><span>Sub Total</span><span>${fmt(o.total+o.totalDiskon)}</span></div>
-      <div class="sr"><span>Diskon${o.diskonPerPcs?` (${fmt(o.diskonPerPcs)}/pcs)`:''}</span><span style="color:#dc2626">-${fmt(o.totalDiskon)}</span></div>`:""}
+      ${diskonTotal>0?`<div class="sr"><span>Sub Total</span><span>${fmt(o.total+diskonTotal)}</span></div>`:""}
+      ${qtyDiskon>0?`<div class="sr"><span>Diskon${o.diskonPerPcs?` (${fmt(o.diskonPerPcs)}/pcs)`:''}</span><span style="color:#dc2626">-${fmt(qtyDiskon)}</span></div>`:""}
+      ${manualDiskon>0?`<div class="sr"><span>Diskon${o.diskonKet?` (${escHtml(o.diskonKet)})`:''}</span><span style="color:#dc2626">-${fmt(manualDiskon)}</span></div>`:""}
       <div class="sr bold"><span>Total</span><span>${fmt(o.total)}</span></div>
       <div class="sr"><span>DP Dibayar</span><span style="color:green">${fmt(totalBayar(o))}</span></div>
       <div class="sr bold"><span>Sisa</span><span style="color:${lunas?"green":"red"}">${lunas?"LUNAS":fmt(sisaBayar(o))}</span></div>
@@ -27019,6 +27118,8 @@ const APPROVAL_APPLIERS={
     if(o){
       if(p.total!=null)o.total=Number(p.total)||0;
       if(p.dp!=null)o.dp=Number(p.dp)||0;
+      if(p.diskonManual!=null)o.diskonManual=Number(p.diskonManual)||0;
+      if(p.diskonKet!=null)o.diskonKet=p.diskonKet;
       autoSave();return true;
     }
     return false;
@@ -35213,6 +35314,486 @@ body.dark #dm-sisa .sisa-empty p{color:#94a3b8}
   #dm-sisa .sisa-item-fin b{font-size:10px}
 }
 
+</style>
+
+<style id="ateena-order-glass-v1">
+/* ============================================================
+   ORDER MASUK GLASS — bahasa visual yang sama dengan Dashboard.
+   Hero biru tetap jadi momen utama; chip status, filter, tabel,
+   dan kartu mobile memakai kaca netral yang tenang.
+   ============================================================ */
+#page-order{
+  --ord-glass:linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.54) 52%,rgba(255,255,255,.42) 100%);
+  --ord-glass-soft:linear-gradient(145deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.40) 100%);
+  --ord-border:rgba(255,255,255,.66);
+  --ord-shadow:0 14px 30px rgba(15,23,42,.075),0 2px 6px rgba(15,23,42,.035),inset 0 1px 0 rgba(255,255,255,.92);
+  --ord-shadow-hover:0 18px 36px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.96);
+  --ord-ink:#0f172a;
+  --ord-muted:#55657a;
+  --ord-blue:#2f5be0;
+}
+#page-order .ord-ico{
+  width:14px;height:14px;display:inline-block;vertical-align:-2px;
+  fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0
+}
+#page-order .ord-fulfill .ord-ico{width:12px;height:12px;vertical-align:-1px}
+
+/* ---------- Hero / topbar ---------- */
+#page-order .ord-topbar{
+  position:relative;overflow:hidden;isolation:isolate;
+  align-items:center;
+  border-radius:22px;padding:20px 20px 17px;margin-bottom:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(122,162,255,.24),transparent 52%),
+    linear-gradient(135deg,#1e4fd8 0%,#173fb2 56%,#102c7a 100%);
+  color:#fff;
+  box-shadow:0 16px 38px rgba(30,79,216,.24),inset 0 1px 0 rgba(255,255,255,.16);
+}
+#page-order .ord-topbar::before{
+  content:"";position:absolute;z-index:0;width:190px;height:190px;right:-64px;top:-82px;border-radius:50%;
+  background:rgba(255,255,255,.10);pointer-events:none;
+}
+#page-order .ord-topbar::after{
+  content:"";position:absolute;z-index:0;width:120px;height:120px;left:-52px;bottom:-76px;border-radius:50%;
+  background:rgba(255,212,59,.10);pointer-events:none;
+}
+#page-order .ord-topbar > *{position:relative;z-index:1}
+#page-order .ord-topbar .stok-eyebrow{
+  color:#ffe58a;font-size:9.5px;margin-bottom:4px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:700
+}
+#page-order .ord-topbar .page-title{
+  color:#fff;font-size:22px;line-height:1.15;letter-spacing:-.03em;font-weight:750
+}
+#page-order .ord-topbar .page-sub{
+  color:rgba(255,255,255,.64);font-size:11.5px;font-weight:500;margin-top:3px
+}
+#page-order .ord-topbar .om-add-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  color:#fff!important;border-radius:999px!important;
+  padding:10px 16px!important;font-weight:650!important;font-size:12px!important;
+  white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 6px 16px rgba(8,22,48,.14)!important;
+  transition:background .18s,border-color .18s,transform .18s
+}
+#page-order .ord-topbar .om-add-btn:hover{
+  background:rgba(255,255,255,.22)!important;
+  border-color:rgba(255,255,255,.32)!important;
+  filter:none;
+  transform:translateY(-1px)
+}
+#page-order .ord-topbar .om-add-btn:active{transform:scale(.97)}
+#page-order .ord-topbar .om-add-btn .ord-ico{width:16px;height:16px}
+#page-order.ord-enter .ord-topbar{
+  animation:ordPageEnter .34s cubic-bezier(.22,1,.36,1) both
+}
+
+/* ---------- Chip status ---------- */
+#page-order .order-stats-row{gap:9px;margin-bottom:14px;flex-wrap:wrap}
+#page-order .order-stat-chip{
+  position:relative;isolation:isolate;
+  border:1px solid var(--ord-border);
+  background:var(--ord-glass-soft);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:var(--ord-shadow);
+  color:var(--ord-ink);
+  border-radius:13px;padding:8px 12px;gap:7px;font-weight:650;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s,background .2s,color .2s
+}
+#page-order .order-stat-chip:hover{
+  transform:translateY(-1px);
+  border-color:rgba(59,108,246,.28);
+  box-shadow:var(--ord-shadow-hover)
+}
+#page-order .order-stat-chip:active{transform:translateY(0) scale(.985)}
+#page-order .order-stat-chip .osc-num{
+  font-size:16px;font-weight:750;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums
+}
+#page-order .order-stat-chip .osc-lbl{
+  font-size:10px;font-weight:600;line-height:1;color:var(--ord-muted);opacity:1;letter-spacing:0
+}
+#page-order .order-stat-chip.active{
+  background:linear-gradient(145deg,#3b6cf6 0%,#1e4fd8 100%);
+  border-color:rgba(255,255,255,.20);
+  color:#fff;
+  box-shadow:0 12px 26px rgba(30,79,216,.26),inset 0 1px 0 rgba(255,255,255,.22)
+}
+#page-order .order-stat-chip.active .osc-lbl{color:rgba(255,255,255,.80)}
+#page-order .order-stat-chip.active:hover{
+  border-color:rgba(255,255,255,.26);
+  box-shadow:0 14px 30px rgba(30,79,216,.30),inset 0 1px 0 rgba(255,255,255,.24)
+}
+
+/* ---------- Filter bar ---------- */
+#page-order .order-filter-bar{
+  gap:8px;margin-bottom:14px;align-items:stretch;
+  padding:11px;border-radius:18px;
+  border:1px solid var(--ord-border);
+  background:var(--ord-glass);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--ord-shadow)
+}
+#page-order .order-filter-bar .filter-group{
+  display:flex;align-items:center;gap:7px;flex:1 1 150px;min-width:0;
+  background:rgba(255,255,255,.42);
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:11px;padding:9px 11px;
+  transition:background .2s,border-color .2s,box-shadow .2s
+}
+#page-order .order-filter-bar .filter-group.ofb-search{flex:2 1 260px}
+#page-order .order-filter-bar .filter-group:hover{background:rgba(255,255,255,.54)}
+#page-order .order-filter-bar .filter-group:focus-within{
+  background:rgba(255,255,255,.80);
+  border-color:rgba(47,91,224,.42);
+  box-shadow:0 0 0 3px rgba(47,91,224,.12)
+}
+#page-order .order-filter-bar input,
+#page-order .order-filter-bar select{
+  border:none!important;box-shadow:none!important;background:transparent!important;
+  padding:0!important;font-size:12.5px!important;color:var(--ord-ink)!important;width:100%;min-width:0
+}
+#page-order .order-filter-bar input::placeholder{color:var(--ord-muted);opacity:.85}
+#page-order .order-filter-bar select{cursor:pointer;text-overflow:ellipsis}
+#page-order .order-filter-bar input:focus,
+#page-order .order-filter-bar select:focus{outline:none!important;box-shadow:none!important}
+#page-order .order-filter-bar .filter-reset{
+  padding:0 16px;min-height:40px;border-radius:11px;
+  border:1px solid rgba(47,91,224,.14);
+  background:rgba(47,91,224,.08);
+  color:var(--ord-blue);font-size:12px;font-weight:650;
+  white-space:nowrap;flex-shrink:0;font-family:inherit;
+  transition:background .18s,color .18s,border-color .18s,transform .18s
+}
+#page-order .order-filter-bar .filter-reset:hover{
+  background:var(--ord-blue);color:#fff;border-color:transparent
+}
+#page-order .order-filter-bar .filter-reset:active{transform:scale(.97)}
+
+/* ---------- Tabel order ---------- */
+#page-order .tbl-wrap{
+  border:1px solid var(--ord-border);
+  border-radius:20px;
+  background:var(--ord-glass);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--ord-shadow)
+}
+#page-order #tbl-order{background:transparent}
+#page-order #tbl-order thead th{
+  background:rgba(255,255,255,.36);
+  border-bottom:1px solid rgba(15,23,42,.06);
+  color:var(--ord-muted);
+  font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;
+  padding:12px 13px
+}
+#page-order #tbl-order tbody td{
+  padding:12px 13px;
+  border-bottom:1px solid rgba(15,23,42,.055)
+}
+#page-order #tbl-order tbody tr:last-child td{border-bottom:none}
+#page-order #tbl-order tbody tr{transition:background .16s}
+#page-order #tbl-order tbody tr:hover{background:rgba(59,108,246,.045)}
+#page-order .ord-customer{font-weight:650;font-size:13px;color:var(--ord-ink)}
+#page-order .ord-customer:hover{color:var(--ord-blue)}
+#page-order .ord-qty-pill{
+  font-size:10px;font-weight:650;color:var(--ord-blue);
+  background:rgba(47,91,224,.08);border:1px solid rgba(47,91,224,.12);
+  border-radius:20px;padding:2px 8px
+}
+#page-order .ord-no{font-size:10.5px;font-weight:600;color:var(--ord-blue)}
+#page-order .ord-meta-line{font-size:10.5px;color:var(--ord-muted)}
+#page-order .ord-item{font-size:12px;color:var(--ord-ink)}
+#page-order .ord-item-dot{color:rgba(47,91,224,.55)}
+#page-order .ord-sablon-tag{
+  color:var(--ord-blue);background:rgba(47,91,224,.08);
+  border:1px solid rgba(47,91,224,.10);border-radius:5px;font-weight:600
+}
+#page-order .ord-more-btn{background:rgba(47,91,224,.08);color:var(--ord-blue)}
+#page-order .ord-more-btn:hover{background:var(--ord-blue);color:#fff}
+#page-order .ord-memo{color:var(--ord-muted)}
+#page-order .ord-pay-total{font-size:13px;font-weight:700;color:var(--ord-ink)}
+#page-order .ord-pay-lbl{color:var(--ord-muted);font-weight:500}
+#page-order .ord-pay-val{font-weight:650}
+#page-order .ord-lunas-mini{
+  background:rgba(16,185,129,.10);color:#047857;border:1px solid rgba(16,185,129,.14);
+  font-weight:650;border-radius:20px;padding:2px 8px
+}
+
+/* Aksi baris — kaca netral, warna hanya sebagai aksen */
+#page-order .ord-btn{
+  width:26px;height:26px;border-radius:8px;
+  background:rgba(255,255,255,.46);
+  border:1px solid rgba(15,23,42,.055);
+  color:#5b6b80;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s
+}
+#page-order .ord-btn .ord-ico{width:14px;height:14px;stroke-width:1.8}
+#page-order .ord-btn:hover{
+  transform:translateY(-1px);
+  background:#fff;color:var(--ord-blue);
+  border-color:rgba(47,91,224,.20);
+  box-shadow:0 5px 14px rgba(15,23,42,.09)
+}
+#page-order .ord-btn:active{transform:scale(.92)}
+#page-order .ord-btn.bayar{color:#059669}
+#page-order .ord-btn.bayar:hover{background:#059669;border-color:transparent;color:#fff}
+#page-order .ord-btn.wa{color:#16a34a}
+#page-order .ord-btn.wa:hover{background:#16a34a;border-color:transparent;color:#fff}
+#page-order .ord-btn.edit{color:#b45309}
+#page-order .ord-btn.edit:hover{background:#b45309;border-color:transparent;color:#fff}
+#page-order .ord-btn.profit,
+#page-order .ord-btn.dup,
+#page-order .ord-btn.foto,
+#page-order .ord-btn.struk,
+#page-order .ord-btn.fulfill{color:var(--ord-blue)}
+#page-order .ord-btn.hapus{color:#94a3b8}
+#page-order .ord-btn.hapus:hover{background:#dc2626;border-color:transparent;color:#fff}
+#page-order .ord-btn .foto-count{background:var(--ord-blue);box-shadow:0 2px 6px rgba(47,91,224,.25)}
+
+/* Empty state */
+#page-order .empty .ei{
+  background:rgba(47,91,224,.07);border:1px solid rgba(47,91,224,.10);
+  color:var(--ord-blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)
+}
+#page-order .ord-empty-ico{width:26px;height:26px}
+
+/* ---------- Kartu order mobile ---------- */
+#page-order .order-mob-card{
+  padding:14px;border-radius:18px;
+  border:1px solid var(--ord-border);
+  background:var(--ord-glass);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:var(--ord-shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s
+}
+#page-order .order-mob-card:hover{box-shadow:var(--ord-shadow-hover)}
+#page-order .order-mob-card-header:active{background:rgba(47,91,224,.05)}
+#page-order .order-mob-name{font-weight:650;color:var(--ord-ink)}
+#page-order .order-mob-meta{font-size:10.5px;color:var(--ord-muted)}
+#page-order .order-mob-qty,
+#page-order .order-mob-label{
+  background:rgba(47,91,224,.08);border:1px solid rgba(47,91,224,.10);
+  color:var(--ord-blue);font-weight:600
+}
+#page-order .order-mob-produk{border-bottom:1px solid rgba(15,23,42,.06);color:var(--ord-muted)}
+#page-order .order-mob-fin-item{
+  background:rgba(255,255,255,.40);
+  border:1px solid rgba(255,255,255,.60);
+  border-radius:12px;padding:8px 5px;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px)
+}
+#page-order .order-mob-fin-lbl{font-size:9px;font-weight:600;color:var(--ord-muted)}
+#page-order .order-mob-fin-val{font-size:13px;font-weight:700;color:var(--ord-ink)}
+#page-order .order-mob-action-btn{
+  background:rgba(255,255,255,.46);
+  border:1px solid rgba(15,23,42,.055);
+  color:var(--ord-muted);
+  border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  transition:background .18s,color .18s,border-color .18s,transform .18s
+}
+#page-order .order-mob-action-btn:hover{background:#fff;color:var(--ord-blue);border-color:rgba(47,91,224,.18)}
+#page-order .order-mob-action-btn:active{transform:scale(.97)}
+#page-order .order-mob-action-btn .ord-ico{width:17px;height:17px;stroke-width:1.8}
+#page-order .order-mob-action-btn.act-pay{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.16);color:#059669}
+#page-order .order-mob-action-btn.act-pay .act-lbl{color:#059669}
+#page-order .order-mob-action-btn.act-del{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.12);color:#dc2626}
+#page-order .order-mob-action-btn.act-del .act-lbl{color:#dc2626}
+#page-order .order-mob-action-btn.act-more{background:rgba(47,91,224,.08);border-color:rgba(47,91,224,.14);color:var(--ord-blue)}
+#page-order .order-mob-action-btn.act-more .act-lbl{color:var(--ord-blue)}
+
+/* ---------- Mode gelap ---------- */
+body.dark #page-order{
+  --ord-glass:linear-gradient(145deg,rgba(32,42,60,.80) 0%,rgba(17,25,40,.64) 100%);
+  --ord-glass-soft:linear-gradient(145deg,rgba(38,50,71,.82) 0%,rgba(22,31,49,.66) 100%);
+  --ord-border:rgba(255,255,255,.10);
+  --ord-shadow:0 16px 34px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.08);
+  --ord-shadow-hover:0 20px 40px rgba(0,0,0,.30),0 2px 8px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.10);
+  --ord-ink:#e6edf8;
+  --ord-muted:#94a3b8;
+  --ord-blue:#9dbcff;
+}
+body.dark #page-order .ord-topbar{
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(122,162,255,.20),transparent 52%),
+    linear-gradient(135deg,#1e4fd8 0%,#123586 58%,#0b1220 100%);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)
+}
+body.dark #page-order .order-stat-chip{box-shadow:var(--ord-shadow)}
+body.dark #page-order .order-stat-chip:hover{
+  border-color:rgba(122,162,255,.28);
+  box-shadow:var(--ord-shadow-hover)
+}
+body.dark #page-order .order-stat-chip.active{
+  background:linear-gradient(145deg,#3b6cf6 0%,#1e4fd8 100%);
+  border-color:rgba(255,255,255,.16);
+  box-shadow:0 12px 28px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.18)
+}
+body.dark #page-order .order-filter-bar .filter-group{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.08)
+}
+body.dark #page-order .order-filter-bar .filter-group:hover{background:rgba(255,255,255,.085)}
+body.dark #page-order .order-filter-bar .filter-group:focus-within{
+  background:rgba(255,255,255,.10);
+  border-color:rgba(122,162,255,.36);
+  box-shadow:0 0 0 3px rgba(122,162,255,.12)
+}
+body.dark #page-order .order-filter-bar .filter-reset{
+  background:rgba(122,162,255,.10);border-color:rgba(122,162,255,.18);color:var(--ord-blue)
+}
+body.dark #page-order .order-filter-bar .filter-reset:hover{background:rgba(122,162,255,.24);color:#fff}
+body.dark #page-order #tbl-order thead th{
+  background:rgba(255,255,255,.045);
+  border-color:rgba(255,255,255,.08);
+  color:var(--ord-muted)
+}
+body.dark #page-order #tbl-order tbody td{border-color:rgba(255,255,255,.06)}
+body.dark #page-order #tbl-order tbody tr:hover{background:rgba(122,162,255,.06)}
+body.dark #page-order .ord-qty-pill,
+body.dark #page-order .ord-sablon-tag,
+body.dark #page-order .order-mob-qty,
+body.dark #page-order .order-mob-label{
+  background:rgba(122,162,255,.10);border-color:rgba(122,162,255,.14);color:var(--ord-blue)
+}
+body.dark #page-order .ord-btn,
+body.dark #page-order .order-mob-action-btn{
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.08);
+  color:#c7d4e6;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+}
+body.dark #page-order .ord-btn:hover,
+body.dark #page-order .order-mob-action-btn:hover{
+  background:rgba(255,255,255,.10);color:var(--ord-blue);border-color:rgba(122,162,255,.18)
+}
+body.dark #page-order .ord-btn.bayar,
+body.dark #page-order .order-mob-action-btn.act-pay{background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.16);color:#6ee7b7}
+body.dark #page-order .order-mob-action-btn.act-pay .act-lbl{color:#6ee7b7}
+body.dark #page-order .ord-btn.hapus,
+body.dark #page-order .order-mob-action-btn.act-del{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.12);color:#fca5a5}
+body.dark #page-order .order-mob-action-btn.act-del .act-lbl{color:#fca5a5}
+body.dark #page-order .order-mob-action-btn.act-more{background:rgba(122,162,255,.10);border-color:rgba(122,162,255,.14);color:var(--ord-blue)}
+body.dark #page-order .order-mob-action-btn.act-more .act-lbl{color:var(--ord-blue)}
+body.dark #page-order .order-mob-fin-item{
+  background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.07)
+}
+body.dark #page-order .ord-lunas-mini{
+  background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.14);color:#6ee7b7
+}
+body.dark #page-order .b-diambil{
+  background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.18);color:#d7e0ec
+}
+body.dark #page-order .empty .ei{
+  background:rgba(122,162,255,.08);border-color:rgba(122,162,255,.12);color:var(--ord-blue)
+}
+
+/* ---------- Fallback tanpa backdrop-filter ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #page-order .order-filter-bar,
+  #page-order .tbl-wrap,
+  #page-order .order-mob-card,
+  #page-order .order-stat-chip{background:rgba(255,255,255,.94)}
+  body.dark #page-order .order-filter-bar,
+  body.dark #page-order .tbl-wrap,
+  body.dark #page-order .order-mob-card,
+  body.dark #page-order .order-stat-chip{background:#151f33}
+}
+
+/* ---------- Mobile / kecil ---------- */
+@media(max-width:768px){
+  #page-order .ord-topbar{padding:16px 16px 14px;border-radius:19px;margin-bottom:12px}
+  #page-order .ord-topbar .page-title{font-size:19px}
+  #page-order .ord-topbar .page-sub{font-size:11px}
+  #page-order .order-stats-row{
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    gap:7px;margin:0 -2px 12px;padding:2px 2px 5px;
+    scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scroll-padding:0 2px
+  }
+  #page-order .order-stats-row::-webkit-scrollbar{display:none}
+  #page-order .order-stat-chip{flex:0 0 auto;padding:7px 11px;border-radius:12px;scroll-snap-align:start}
+  #page-order .order-stat-chip .osc-num{font-size:14px}
+  #page-order .order-stat-chip .osc-lbl{font-size:9.5px}
+  #page-order .order-mobile-toolbar .ofb-search{
+    height:42px;padding:0 13px;border-radius:13px;
+    background:var(--ord-glass);
+    border:1px solid var(--ord-border);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:var(--ord-shadow)
+  }
+  #page-order .order-mobile-toolbar .ofb-search input{font-size:13px;color:var(--ord-ink)}
+  #page-order .order-mobile-toolbar .ofb-search input::placeholder{color:var(--ord-muted)}
+  #page-order .order-mobile-toolbar .order-filter-btn{
+    height:42px;border-radius:13px!important;
+    background:var(--ord-glass)!important;
+    border:1px solid var(--ord-border)!important;
+    color:var(--ord-blue)!important;font-weight:650;
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:var(--ord-shadow)
+  }
+  #page-order .order-mobile-toolbar .order-filter-btn:active{transform:scale(.97)}
+  body.dark #page-order .order-mobile-toolbar .ofb-search{background:var(--ord-glass);border-color:var(--ord-border)}
+  body.dark #page-order .order-mobile-toolbar .order-filter-btn{background:var(--ord-glass)!important;border-color:var(--ord-border)!important}
+}
+@media(max-width:360px){
+  #page-order .ord-topbar{padding:14px 14px 12px}
+  #page-order .order-stat-chip{padding:6px 10px;gap:5px}
+  #page-order .order-stat-chip .osc-num{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-order .order-stat-chip,
+  #page-order .order-filter-bar .filter-group,
+  #page-order .ord-btn,
+  #page-order .order-mob-card,
+  #page-order .order-mob-action-btn{transition:none!important}
+  #page-order .order-stat-chip:hover,
+  #page-order .ord-btn:hover,
+  #page-order .order-mob-card:hover{transform:none!important}
+  #page-order.ord-enter .ord-topbar{animation:none!important}
+}
+
+/* ---------- Modal detail order (dibuka dari Order Masuk) ---------- */
+#ord-detail-overlay .ord-detail-head-ico .pico,
+#mob-ord-detail-overlay .mob-odd-head-ico .pico{
+  width:20px;height:20px;vertical-align:0;color:#fff
+}
+#ord-detail-overlay .ord-detail-head .modal-close{
+  float:none;flex:0 0 auto;width:32px;height:32px;border-radius:11px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);
+  color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .18s,border-color .18s,transform .18s
+}
+#ord-detail-overlay .ord-detail-head .modal-close:hover{
+  background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.38)
+}
+#ord-detail-overlay .ord-detail-head .modal-close:active{transform:scale(.92)}
+#ord-detail-overlay .ord-detail-footer .btn{
+  display:inline-flex;align-items:center;gap:5px
+}
+#ord-detail-overlay .ord-detail-footer .pico{
+  width:15px;height:15px;vertical-align:0;stroke-width:1.8
+}
+#mob-ord-detail-overlay .mob-odd-act-btn .pico{
+  width:20px;height:20px;vertical-align:0;stroke-width:1.8;color:#475569
+}
+#mob-ord-detail-overlay .mob-odd-act-btn.aol-pay .pico{color:#059669}
+body.dark #mob-ord-detail-overlay .mob-odd-act-btn .pico{color:#cbd5e1}
+body.dark #mob-ord-detail-overlay .mob-odd-act-btn.aol-pay .pico{color:#6ee7b7}
 </style>
 
 <!-- AI Floating Button -->
