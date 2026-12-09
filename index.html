@@ -35374,14 +35374,16 @@ body.dark #dm-sisa .sisa-empty p{color:#94a3b8}
    dan kartu mobile memakai kaca netral yang tenang.
    ============================================================ */
 #page-order{
-  --ord-glass:linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.54) 52%,rgba(255,255,255,.42) 100%);
-  --ord-glass-soft:linear-gradient(145deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.40) 100%);
-  --ord-border:rgba(255,255,255,.66);
-  --ord-shadow:0 14px 30px rgba(15,23,42,.075),0 2px 6px rgba(15,23,42,.035),inset 0 1px 0 rgba(255,255,255,.92);
-  --ord-shadow-hover:0 18px 36px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.96);
-  --ord-ink:#0f172a;
-  --ord-muted:#55657a;
-  --ord-blue:#2f5be0;
+  --ord-glass:linear-gradient(160deg,rgba(255,255,255,.94) 0%,rgba(248,251,255,.86) 55%,rgba(242,247,255,.82) 100%);
+  --ord-glass-soft:linear-gradient(160deg,rgba(255,255,255,.92) 0%,rgba(246,249,255,.82) 100%);
+  --ord-border:rgba(148,163,184,.28);
+  --ord-border-strong:rgba(100,116,139,.22);
+  --ord-shadow:0 10px 28px rgba(15,23,42,.08),0 2px 6px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.96);
+  --ord-shadow-hover:0 16px 36px rgba(15,23,42,.11),0 3px 8px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.98);
+  --ord-ink:#0b1a33;
+  --ord-muted:#475569;
+  --ord-blue:#2457de;
+  --ord-surface:#f8faff;
 }
 #page-order .ord-ico{
   width:14px;height:14px;display:inline-block;vertical-align:-2px;
@@ -35492,32 +35494,32 @@ body.dark #dm-sisa .sisa-empty p{color:#94a3b8}
 }
 #page-order .order-filter-bar .filter-group{
   display:flex;align-items:center;gap:7px;flex:1 1 150px;min-width:0;
-  background:rgba(255,255,255,.42);
-  border:1px solid rgba(255,255,255,.62);
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(148,163,184,.30);
   border-radius:11px;padding:9px 11px;
   transition:background .2s,border-color .2s,box-shadow .2s
 }
 #page-order .order-filter-bar .filter-group.ofb-search{flex:2 1 260px}
-#page-order .order-filter-bar .filter-group:hover{background:rgba(255,255,255,.54)}
+#page-order .order-filter-bar .filter-group:hover{background:#fff;border-color:rgba(100,116,139,.34)}
 #page-order .order-filter-bar .filter-group:focus-within{
-  background:rgba(255,255,255,.80);
-  border-color:rgba(47,91,224,.42);
-  box-shadow:0 0 0 3px rgba(47,91,224,.12)
+  background:#fff;
+  border-color:rgba(36,87,222,.52);
+  box-shadow:0 0 0 3px rgba(36,87,222,.10)
 }
 #page-order .order-filter-bar input,
 #page-order .order-filter-bar select{
   border:none!important;box-shadow:none!important;background:transparent!important;
-  padding:0!important;font-size:12.5px!important;color:var(--ord-ink)!important;width:100%;min-width:0
+  padding:0!important;font-size:12.5px!important;font-weight:500;color:var(--ord-ink)!important;width:100%;min-width:0
 }
-#page-order .order-filter-bar input::placeholder{color:var(--ord-muted);opacity:.85}
+#page-order .order-filter-bar input::placeholder{color:#64748b;opacity:1}
 #page-order .order-filter-bar select{cursor:pointer;text-overflow:ellipsis}
 #page-order .order-filter-bar input:focus,
 #page-order .order-filter-bar select:focus{outline:none!important;box-shadow:none!important}
 #page-order .order-filter-bar .filter-reset{
   padding:0 16px;min-height:40px;border-radius:11px;
-  border:1px solid rgba(47,91,224,.14);
-  background:rgba(47,91,224,.08);
-  color:var(--ord-blue);font-size:12px;font-weight:650;
+  border:1px solid rgba(36,87,222,.18);
+  background:rgba(36,87,222,.07);
+  color:var(--ord-blue);font-size:12px;font-weight:700;
   white-space:nowrap;flex-shrink:0;font-family:inherit;
   transition:background .18s,color .18s,border-color .18s,transform .18s
 }
@@ -35537,60 +35539,61 @@ body.dark #dm-sisa .sisa-empty p{color:#94a3b8}
 }
 #page-order #tbl-order{background:transparent}
 #page-order #tbl-order thead th{
-  background:rgba(255,255,255,.36);
-  border-bottom:1px solid rgba(15,23,42,.06);
-  color:var(--ord-muted);
-  font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;
-  padding:12px 13px
+  background:rgba(241,245,251,.96);
+  border-bottom:1px solid rgba(148,163,184,.30);
+  color:#334155;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:13px 14px
 }
 #page-order #tbl-order tbody td{
-  padding:12px 13px;
-  border-bottom:1px solid rgba(15,23,42,.055)
+  padding:13px 14px;
+  border-bottom:1px solid rgba(148,163,184,.18);
+  color:var(--ord-ink)
 }
 #page-order #tbl-order tbody tr:last-child td{border-bottom:none}
 #page-order #tbl-order tbody tr{transition:background .16s}
-#page-order #tbl-order tbody tr:hover{background:rgba(59,108,246,.045)}
-#page-order .ord-customer{font-weight:650;font-size:13px;color:var(--ord-ink)}
+#page-order #tbl-order tbody tr:hover{background:rgba(36,87,222,.045)}
+#page-order .ord-customer{font-weight:700;font-size:13.5px;color:var(--ord-ink);letter-spacing:-.01em}
 #page-order .ord-customer:hover{color:var(--ord-blue)}
 #page-order .ord-qty-pill{
-  font-size:10px;font-weight:650;color:var(--ord-blue);
-  background:rgba(47,91,224,.08);border:1px solid rgba(47,91,224,.12);
+  font-size:10px;font-weight:700;color:#1d4ed8;
+  background:rgba(36,87,222,.08);border:1px solid rgba(36,87,222,.16);
   border-radius:20px;padding:2px 8px
 }
-#page-order .ord-no{font-size:10.5px;font-weight:600;color:var(--ord-blue)}
-#page-order .ord-meta-line{font-size:10.5px;color:var(--ord-muted)}
-#page-order .ord-item{font-size:12px;color:var(--ord-ink)}
-#page-order .ord-item-dot{color:rgba(47,91,224,.55)}
+#page-order .ord-no{font-size:10.5px;font-weight:700;color:#1d4ed8;letter-spacing:.01em}
+#page-order .ord-meta-line{font-size:10.5px;color:#526277;font-weight:500}
+#page-order .ord-item{font-size:12.5px;color:#16263f;line-height:1.55}
+#page-order .ord-item-dot{color:rgba(36,87,222,.55)}
 #page-order .ord-sablon-tag{
-  color:var(--ord-blue);background:rgba(47,91,224,.08);
-  border:1px solid rgba(47,91,224,.10);border-radius:5px;font-weight:600
+  color:#1d4ed8;background:rgba(36,87,222,.07);
+  border:1px solid rgba(36,87,222,.12);border-radius:5px;font-weight:600
 }
-#page-order .ord-more-btn{background:rgba(47,91,224,.08);color:var(--ord-blue)}
+#page-order .ord-more-btn{background:rgba(36,87,222,.08);color:#1d4ed8;font-weight:700}
 #page-order .ord-more-btn:hover{background:var(--ord-blue);color:#fff}
-#page-order .ord-memo{color:var(--ord-muted)}
-#page-order .ord-pay-total{font-size:13px;font-weight:700;color:var(--ord-ink)}
-#page-order .ord-pay-lbl{color:var(--ord-muted);font-weight:500}
-#page-order .ord-pay-val{font-weight:650}
+#page-order .ord-memo{color:#526277}
+#page-order .ord-pay-total{font-size:13.5px;font-weight:800;color:var(--ord-ink);letter-spacing:-.01em}
+#page-order .ord-pay-lbl{color:#526277;font-weight:600}
+#page-order .ord-pay-val{font-weight:700}
 #page-order .ord-lunas-mini{
-  background:rgba(16,185,129,.10);color:#047857;border:1px solid rgba(16,185,129,.14);
-  font-weight:650;border-radius:20px;padding:2px 8px
+  background:rgba(16,185,129,.10);color:#047857;border:1px solid rgba(16,185,129,.18);
+  font-weight:700;border-radius:20px;padding:2px 8px
 }
 
 /* Aksi baris — kaca netral, warna hanya sebagai aksen */
 #page-order .ord-btn{
-  width:26px;height:26px;border-radius:8px;
-  background:rgba(255,255,255,.46);
-  border:1px solid rgba(15,23,42,.055);
-  color:#5b6b80;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  width:28px;height:28px;border-radius:9px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(148,163,184,.30);
+  color:#475569;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.95);
   transition:background .18s,color .18s,border-color .18s,transform .18s,box-shadow .18s
 }
 #page-order .ord-btn .ord-ico{width:14px;height:14px;stroke-width:1.8}
 #page-order .ord-btn:hover{
   transform:translateY(-1px);
   background:#fff;color:var(--ord-blue);
-  border-color:rgba(47,91,224,.20);
-  box-shadow:0 5px 14px rgba(15,23,42,.09)
+  border-color:rgba(36,87,222,.28);
+  box-shadow:0 6px 14px rgba(15,23,42,.10)
 }
 #page-order .ord-btn:active{transform:scale(.92)}
 #page-order .ord-btn.bayar{color:#059669}
@@ -35627,32 +35630,32 @@ body.dark #dm-sisa .sisa-empty p{color:#94a3b8}
 }
 #page-order .order-mob-card:hover{box-shadow:var(--ord-shadow-hover)}
 #page-order .order-mob-card-header:active{background:rgba(47,91,224,.05)}
-#page-order .order-mob-name{font-weight:650;color:var(--ord-ink)}
-#page-order .order-mob-meta{font-size:10.5px;color:var(--ord-muted)}
+#page-order .order-mob-name{font-weight:700;color:var(--ord-ink);letter-spacing:-.01em}
+#page-order .order-mob-meta{font-size:10.5px;color:#526277;font-weight:500}
 #page-order .order-mob-qty,
 #page-order .order-mob-label{
-  background:rgba(47,91,224,.08);border:1px solid rgba(47,91,224,.10);
-  color:var(--ord-blue);font-weight:600
+  background:rgba(36,87,222,.08);border:1px solid rgba(36,87,222,.14);
+  color:#1d4ed8;font-weight:700
 }
-#page-order .order-mob-produk{border-bottom:1px solid rgba(15,23,42,.06);color:var(--ord-muted)}
+#page-order .order-mob-produk{border-bottom:1px solid rgba(148,163,184,.20);color:#334155}
 #page-order .order-mob-fin-item{
-  background:rgba(255,255,255,.40);
-  border:1px solid rgba(255,255,255,.60);
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(148,163,184,.24);
   border-radius:12px;padding:8px 5px;
   -webkit-backdrop-filter:blur(10px);
   backdrop-filter:blur(10px)
 }
-#page-order .order-mob-fin-lbl{font-size:9px;font-weight:600;color:var(--ord-muted)}
-#page-order .order-mob-fin-val{font-size:13px;font-weight:700;color:var(--ord-ink)}
+#page-order .order-mob-fin-lbl{font-size:9px;font-weight:700;color:#526277;letter-spacing:.01em}
+#page-order .order-mob-fin-val{font-size:13px;font-weight:800;color:var(--ord-ink)}
 #page-order .order-mob-action-btn{
-  background:rgba(255,255,255,.46);
-  border:1px solid rgba(15,23,42,.055);
-  color:var(--ord-muted);
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(148,163,184,.28);
+  color:#475569;
   border-radius:12px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  box-shadow:0 1px 2px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.95);
   transition:background .18s,color .18s,border-color .18s,transform .18s
 }
-#page-order .order-mob-action-btn:hover{background:#fff;color:var(--ord-blue);border-color:rgba(47,91,224,.18)}
+#page-order .order-mob-action-btn:hover{background:#fff;color:var(--ord-blue);border-color:rgba(36,87,222,.22)}
 #page-order .order-mob-action-btn:active{transform:scale(.97)}
 #page-order .order-mob-action-btn .ord-ico{width:17px;height:17px;stroke-width:1.8}
 #page-order .order-mob-action-btn.act-pay{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.16);color:#059669}
@@ -35705,17 +35708,26 @@ body.dark #page-order .order-filter-bar .filter-reset{
 }
 body.dark #page-order .order-filter-bar .filter-reset:hover{background:rgba(122,162,255,.24);color:#fff}
 body.dark #page-order #tbl-order thead th{
-  background:rgba(255,255,255,.045);
-  border-color:rgba(255,255,255,.08);
-  color:var(--ord-muted)
+  background:rgba(255,255,255,.055);
+  border-color:rgba(255,255,255,.10);
+  color:#cbd5e1
 }
-body.dark #page-order #tbl-order tbody td{border-color:rgba(255,255,255,.06)}
-body.dark #page-order #tbl-order tbody tr:hover{background:rgba(122,162,255,.06)}
+body.dark #page-order #tbl-order tbody td{border-color:rgba(255,255,255,.07);color:var(--ord-ink)}
+body.dark #page-order #tbl-order tbody tr:hover{background:rgba(122,162,255,.07)}
+body.dark #page-order .ord-customer{color:#f1f5f9}
+body.dark #page-order .ord-no{color:#9dbcff}
+body.dark #page-order .ord-meta-line,
+body.dark #page-order .ord-memo,
+body.dark #page-order .ord-pay-lbl,
+body.dark #page-order .order-mob-meta{color:#9aa9bc}
+body.dark #page-order .ord-item,
+body.dark #page-order .order-mob-produk{color:#dbe5f2}
+body.dark #page-order .order-mob-fin-lbl{color:#9aa9bc}
 body.dark #page-order .ord-qty-pill,
 body.dark #page-order .ord-sablon-tag,
 body.dark #page-order .order-mob-qty,
 body.dark #page-order .order-mob-label{
-  background:rgba(122,162,255,.10);border-color:rgba(122,162,255,.14);color:var(--ord-blue)
+  background:rgba(122,162,255,.12);border-color:rgba(122,162,255,.18);color:#b9d1ff
 }
 body.dark #page-order .ord-btn,
 body.dark #page-order .order-mob-action-btn{
