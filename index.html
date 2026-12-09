@@ -7247,6 +7247,18 @@ html.gate-open,body.gate-open{overflow:hidden}
       </button>
     </div>
 
+    <div class="set-section-label">Keamanan</div>
+    <div class="set-list">
+      <button type="button" class="set-item" onclick="openPengaturanModal('keamanan')">
+        <span class="set-item-ico" style="background:linear-gradient(135deg,#334155,#64748b)"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-lock"></use></svg></span>
+        <span class="set-item-body">
+          <span class="set-item-title">Ubah PIN Pemilik</span>
+          <span class="set-item-sub">Ganti PIN utama owner untuk semua perangkat</span>
+        </span>
+        <span class="set-item-arrow">›</span>
+      </button>
+    </div>
+
     <div class="set-section-label">Sistem &amp; Data</div>
     <div class="set-list">
       <button type="button" class="set-item" id="set-item-install" onclick="installPWA()" style="display:none">
@@ -7310,6 +7322,7 @@ html.gate-open,body.gate-open{overflow:hidden}
     </div>
     <div class="modal-body">
       <div class="fgroup" style="margin-bottom:10px"><label>Nama Toko</label><input id="cfg-name" value="ATEENA CLOTHING STORE"></div>
+      <div class="fgroup" style="margin-bottom:10px"><label>Nama Pemilik (tampil di Dashboard)</label><input id="cfg-owner-name" placeholder="cth: BOS MUDA" maxlength="30"></div>
       <div class="fgroup" style="margin-bottom:10px"><label>Tagline / Deskripsi</label><input id="cfg-sub" value="Sablon Custom | Kualitas Terbaik | Tepat Waktu"></div>
       <div class="fgroup" style="margin-bottom:10px"><label>No. WhatsApp Toko</label><input id="cfg-wa" placeholder="628xx..."></div>
       <div class="fgroup" style="margin-bottom:0"><label>Alamat Toko</label><input id="cfg-addr" placeholder="Jl. ..."></div>
@@ -7357,6 +7370,29 @@ _Ateena Clothing Store_</textarea>
       <div class="modal-ftr">
         <button class="btn btn-ghost" onclick="closeModal('set-modal-template')">Tutup</button>
         <button class="btn btn-primary" onclick="simpanConfig()"><svg class="pico pico-sm" aria-hidden="true" focusable="false"><use href="#ico-save"></use></svg> Simpan Template</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay set-modal" id="set-modal-keamanan">
+  <div class="modal" style="width:560px;padding:24px">
+    <div class="modal-hdr">
+      <div class="modal-hdr-icon" style="background:linear-gradient(135deg,#334155,#64748b)"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-lock"></use></svg></div>
+      <div class="modal-hdr-info">
+        <div class="modal-hdr-title">Ubah PIN Pemilik</div>
+        <div class="modal-hdr-sub">PIN utama Owner berlaku di semua perangkat</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('set-modal-keamanan')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgroup" style="margin-bottom:10px"><label>PIN Lama</label><input type="password" id="set-owner-pin-lama" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN saat ini"></div>
+      <div class="fgroup" style="margin-bottom:10px"><label>PIN Baru (4–8 digit angka)</label><input type="password" id="set-owner-pin-baru" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="PIN baru"></div>
+      <div class="fgroup" style="margin-bottom:0"><label>Ulangi PIN Baru</label><input type="password" id="set-owner-pin-ulang" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="Ketik ulang PIN baru" onkeydown="if(event.key==='Enter')ownerChangePin()"></div>
+      <div style="font-size:11px;color:var(--mt);margin-top:10px;line-height:1.6">PIN lama wajib benar. Setelah diganti, PIN baru dipakai untuk masuk di semua perangkat.</div>
+      <div class="modal-ftr">
+        <button class="btn btn-ghost" onclick="closeModal('set-modal-keamanan')">Tutup</button>
+        <button class="btn btn-primary" onclick="ownerChangePin()"><svg class="pico pico-sm" aria-hidden="true" focusable="false"><use href="#ico-save"></use></svg> Simpan PIN</button>
       </div>
     </div>
   </div>
@@ -11176,6 +11212,7 @@ let DB_SABLON_WARNA={"1 - 2 Warna":20000,"3 Warna":25000,"4 Warna":30000,"5 Warn
 
 let config={
   name:"ATEENA CLOTHING STORE",
+  ownerDisplayName:"",
   sub:"Sablon Custom | Kualitas Terbaik | Tepat Waktu",
   wa:"",addr:"",
   waTmpl:"Halo *{nama}* 👋\n\nTerima kasih sudah order di *ATEENA CLOTHING STORE* 🎽\n\n📋 *No. Order:* {noorder}\n👕 *Pesanan:* {produk}\n💰 *Total:* {total}\n✅ *DP:* {dp}\n⏳ *Sisa:* {sisa}\n\nMohon konfirmasi pesanannya ya kak 🙏\n_Ateena Clothing Store_",
@@ -11629,8 +11666,14 @@ function renderDash(){
   const _greetEl=document.getElementById("dash-greet");
   if(_greetEl) _greetEl.textContent=_greet+" 👋";
   const _sess=(typeof currentSession!=='undefined'&&currentSession)?currentSession:null;
-  let _name=(_sess&&_sess.name)?_sess.name:'BOS MUDA';
-  _name=String(_name).replace(/\bOwner\b/gi,'BOS MUDA').replace(/\s*\(test\)\s*/gi,'').trim()||'BOS MUDA';
+  const _cfgOwner=(typeof config!=='undefined'&&config&&config.ownerDisplayName)?String(config.ownerDisplayName).trim():'';
+  let _name;
+  if(_cfgOwner){
+    _name=_cfgOwner.replace(/\s*\(test\)\s*/gi,'').trim()||'BOS MUDA';
+  }else{
+    _name=(_sess&&_sess.name)?_sess.name:'BOS MUDA';
+    _name=String(_name).replace(/\bOwner\b/gi,'BOS MUDA').replace(/\s*\(test\)\s*/gi,'').trim()||'BOS MUDA';
+  }
   const _nameEl=document.getElementById('home-user-name'); if(_nameEl) _nameEl.textContent=_name;
   const omzet=orders.reduce((a,b)=>a+b.total,0),dp=orders.reduce((a,b)=>a+totalBayar(b),0);
   const prod=orders.filter(o=>o.status==="Produksi").length;
@@ -18712,7 +18755,7 @@ function openPengaturanModal(key){
   openModal('set-modal-'+key);
 }
 function closeAllPengaturanModals(){
-  ['info','template','tampilan','pembukuan','tutupbuku','biaya','notif','cloud','karyawan','overdue'].forEach(function(k){
+  ['info','template','tampilan','pembukuan','tutupbuku','biaya','notif','cloud','karyawan','overdue','keamanan'].forEach(function(k){
     var el=document.getElementById('set-modal-'+k);
     if(el) el.classList.remove('open');
   });
@@ -18754,6 +18797,7 @@ function updatePengaturanBadges(cloudState){
 }
 function renderPengaturan(){
   document.getElementById("cfg-name").value=config.name;
+  var _on=document.getElementById("cfg-owner-name"); if(_on) _on.value=config.ownerDisplayName||"";
   try{ updatePushUI(); }catch(e){}
   const dmT=document.getElementById("dm-toggle");if(dmT)dmT.checked=document.body.classList.contains("dark");
   document.getElementById("cfg-sub").value=config.sub;
@@ -18880,6 +18924,8 @@ function simpanKaryawanPin(){
 function simpanConfig(){
   if(!authIsOwner()){alert('⛔ Hanya Pemilik yang boleh mengubah konfigurasi.');return;}
   config.name=document.getElementById("cfg-name").value.trim()||config.name;
+  var _on=document.getElementById("cfg-owner-name");
+  config.ownerDisplayName=_on?_on.value.trim().slice(0,30): (config.ownerDisplayName||"");
   config.sub=document.getElementById("cfg-sub").value.trim();
   config.wa=document.getElementById("cfg-wa").value.trim();
   config.addr=document.getElementById("cfg-addr").value.trim();
@@ -18887,6 +18933,7 @@ function simpanConfig(){
   config.waTmplSelesai=document.getElementById("cfg-wa-selesai").value;
   autoSave();
   try{ renderPengaturan(); }catch(e){}
+  try{ renderDash(); }catch(e){}
   alert("✅ Konfigurasi disimpan!");
 }
 // ===== DATABASE HARGA KALKULATOR (BANNER SAJA) =====
@@ -27619,11 +27666,15 @@ function renderAkun(){
 async function ownerChangePin(){
   if(!authIsOwner()){showNotif('⛔ Owner Saja','');return;}
   if(!OWNER_CRED){showNotif('⚠️','PIN Pemilik belum dibuat.');return;}
-  var lama=((document.getElementById('owner-pin-lama')||{}).value||'').trim();
-  var baru=((document.getElementById('owner-pin-baru')||{}).value||'').trim();
-  var ul=((document.getElementById('owner-pin-ulang')||{}).value||'').trim();
+  function _pick(ids){ for(var i=0;i<ids.length;i++){ var el=document.getElementById(ids[i]); if(el){ var v=(el.value||'').trim(); if(v) return {el:el,val:v,ids:ids}; } } var first=document.getElementById(ids[0]); return {el:first,val:first?((first.value||'').trim()):'',ids:ids}; }
+  var lamaPick=_pick(['set-owner-pin-lama','owner-pin-lama']);
+  var baruPick=_pick(['set-owner-pin-baru','owner-pin-baru']);
+  var ulPick=_pick(['set-owner-pin-ulang','owner-pin-ulang']);
+  var lama=lamaPick.val, baru=baruPick.val, ul=ulPick.val;
+  if(!lama){showNotif('⚠️','Masukkan PIN lama.');return;}
   if(!/^\d{4,8}$/.test(baru)){showNotif('⚠️','PIN baru harus angka 4–8 digit.');return;}
   if(baru!==ul){showNotif('⚠️','Ulangi PIN tidak cocok.');return;}
+  if(lama===baru){showNotif('⚠️','PIN baru harus berbeda dari PIN lama.');return;}
   try{
     var h=await hashPin(lama,OWNER_CRED.pinSalt);
     if(h!==OWNER_CRED.pinHash){auditLog('ganti_pin_owner_gagal',{alasan:'pin_lama_salah'});showNotif('❌','PIN lama salah.');return;}
@@ -27637,7 +27688,7 @@ async function ownerChangePin(){
     authSaveLS(AUTH_KEYS.session,currentSession);
     const synced=await authCloudSet(OWNER_CLOUD_NODE,OWNER_CRED);
     auditLog('ganti_pin_owner_sukses',{});
-    ['owner-pin-lama','owner-pin-baru','owner-pin-ulang'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+    ['owner-pin-lama','owner-pin-baru','owner-pin-ulang','set-owner-pin-lama','set-owner-pin-baru','set-owner-pin-ulang'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
     showNotif('✅',synced?'PIN Pemilik berhasil diganti dan disinkronkan ke semua perangkat.':'PIN berhasil diganti di perangkat ini. Sinkronisasi ke server gagal — akan dicoba lagi saat online.');
   }catch(e){showNotif('❌','Fitur keamanan browser (crypto) tidak tersedia.');}
 }
