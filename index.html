@@ -2849,9 +2849,10 @@ animation:finSectionIn .4s cubic-bezier(.22,1,.36,1) both;
   #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(2)::before{content:"Qty";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
   #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(3)::before{content:"Omzet";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
   #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(4)::before{content:"HPP";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
-  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(5)::before{content:"Laba Bersih";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
-  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(6)::before{content:"Margin";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
-  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(7){display:none!important}
+  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(5)::before{content:"DTF";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
+  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(6)::before{content:"Laba Bersih";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
+  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(7)::before{content:"Margin";flex:0 0 96px;color:var(--mt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;text-align:left}
+  #tbl-keu-profit tfoot td:not([colspan]):nth-of-type(8){display:none!important}
   #tbl-keu-profit .fin-badge{white-space:nowrap}
   #keu-profit-filter-pop{width:min(320px,calc(100vw - 32px))!important}
 
@@ -8219,7 +8220,7 @@ _Ateena Clothing Store_</textarea>
       </div>
       <div class="tbl-wrap">
         <table class="fin-table" id="tbl-keu-profit">
-          <thead><tr><th>No Order</th><th>Customer</th><th>Keterangan</th><th class="num">Qty</th><th class="num">Omzet</th><th class="num">HPP</th><th class="num">Laba Bersih</th><th class="num">Margin</th><th>Status</th></tr></thead>
+          <thead><tr><th>No Order</th><th>Customer</th><th>Keterangan</th><th class="num">Qty</th><th class="num">Omzet</th><th class="num" title="HPP di kolom ini hanya Vendor Kaos">HPP</th><th class="num">DTF</th><th class="num">Laba Bersih</th><th class="num">Margin</th><th>Status</th></tr></thead>
           <tbody id="keu-profit-tbl"></tbody>
           <tfoot id="keu-profit-tfoot"></tfoot>
         </table>
@@ -28681,6 +28682,8 @@ function renderKeuangan(){
     });
     ptbl.innerHTML=prows.length?prows.map(function(r){
       var o=r.o,c=r.c,laba=r.laba,mg=r.mg;
+      var hppKaos=(c.profit&&c.profit.vendorKaos!=null)?(+c.profit.vendorKaos||0):0;
+      var dtf=(c.profit&&c.profit.vendorDTF!=null)?(+c.profit.vendorDTF||0):0;
       var marginHtml='—';
       if(c.complete&&mg!=null){
         var mgColor=mg>=0?'#059669':'#dc2626';
@@ -28694,19 +28697,22 @@ function renderKeuangan(){
         +'<td data-label="Keterangan" style="min-width:180px">'+escHtml(r.ket||'-')+'</td>'
         +'<td class="num" data-label="Qty">'+(r.qty||0)+'</td>'
         +'<td class="num" data-label="Omzet">'+fmt(o.total)+'</td>'
-        +'<td class="num" data-label="HPP" style="color:var(--r)">'+(c.complete?fmt(c.totalBiaya):'—')+'</td>'
+        +'<td class="num" data-label="HPP" style="color:var(--r)">'+(c.complete?fmt(hppKaos):'—')+'</td>'
+        +'<td class="num" data-label="DTF" style="color:'+(c.complete?'var(--o)':'var(--mt)')+'">'+(c.complete?fmt(dtf):'—')+'</td>'
         +'<td class="num" data-label="Laba Bersih" style="color:'+(c.complete?(laba>=0?'var(--g)':'var(--r)'):'var(--mt)')+'">'+(c.complete?fmt(laba):'Belum dihitung')+'</td>'
         +'<td class="num" data-label="Margin">'+marginHtml+'</td>'
         +'<td data-label="Status">'+statusHtml+'</td>'
         +'</tr>';
-    }).join(''):'<tr><td colspan="9"><div class="fin-row-empty">'+finSvgIcon('box','pico-inline sm')+' '+(qProf?'Tidak ada order yang cocok dengan filter':'Belum ada order di periode ini')+'</div></td></tr>';
+    }).join(''):'<tr><td colspan="10"><div class="fin-row-empty">'+finSvgIcon('box','pico-inline sm')+' '+(qProf?'Tidak ada order yang cocok dengan filter':'Belum ada order di periode ini')+'</div></td></tr>';
   }
   var ptf=document.getElementById('keu-profit-tfoot');
   if(ptf){
     var completeQty=ord.complete.reduce(function(a,x){return a+(+x.o.qty||0);},0);
+    var completeHppKaos=ord.complete.reduce(function(a,x){return a+(+(x.c.profit&&x.c.profit.vendorKaos)||0);},0);
+    var completeDtf=ord.complete.reduce(function(a,x){return a+(+(x.c.profit&&x.c.profit.vendorDTF)||0);},0);
     var totalMg=ord.completeOmzet>0?ord.profitMargin.toFixed(1)+'%':'—';
-    var totalMgHtml=totalMg==='—'?totalMg:'<span style="display:inline-block;min-width:58px;padding:4px 8px;border-radius:999px;background:rgba(16,185,129,.14);color:#059669;font-weight:800;font-size:11px;text-align:center">'+totalMg+'</span>';
-    ptf.innerHTML=ord.count?'<tr style="background:var(--sf2);font-weight:900"><td colspan="3">TOTAL ORDER LENGKAP ('+ord.complete.length+')</td><td class="num">'+completeQty+'</td><td class="num">'+fmt(ord.completeOmzet)+'</td><td class="num" style="color:var(--r)">'+fmt(ord.hppOrder)+'</td><td class="num" style="color:'+(ord.profitComplete>=0?'var(--g)':'var(--r)')+'">'+fmt(ord.profitComplete)+'</td><td class="num">'+totalMgHtml+'</td><td></td></tr>':'';
+    var totalMgHtml=totalMg==='—'?totalMg:'<span style="display:inline-block;min-width:58px;padding:4px 8px;border-radius:999px;background:'+(ord.profitMargin>=0?'rgba(16,185,129,.14)':'rgba(239,68,68,.12)')+';color:'+(ord.profitMargin>=0?'#059669':'#dc2626')+';font-weight:800;font-size:11px;text-align:center">'+totalMg+'</span>';
+    ptf.innerHTML=ord.count?'<tr style="background:var(--sf2);font-weight:900"><td colspan="3">TOTAL ORDER LENGKAP ('+ord.complete.length+')</td><td class="num">'+completeQty+'</td><td class="num">'+fmt(ord.completeOmzet)+'</td><td class="num" style="color:var(--r)">'+fmt(completeHppKaos)+'</td><td class="num" style="color:var(--o)">'+fmt(completeDtf)+'</td><td class="num" style="color:'+(ord.profitComplete>=0?'var(--g)':'var(--r)')+'">'+fmt(ord.profitComplete)+'</td><td class="num">'+totalMgHtml+'</td><td></td></tr>':'';
   }
   var psub=document.getElementById('keu-profit-sub');
   if(psub) psub.textContent=ord.complete.length+'/'+ord.count+' order lengkap · '+range.label+(String(_keuProfitQ||'').trim()||(_keuProfitSort||'newest')!=='newest'?' · filter aktif':'');
