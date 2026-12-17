@@ -10370,7 +10370,7 @@ _Ateena Clothing Store_</textarea>
 <!-- GENERIC CONFIRM DIALOG (reusable) -->
 <div class="modal-overlay" id="confirm-overlay">
   <div class="modal confirm-modal">
-    <div class="confirm-modal-ico" id="confirm-modal-ico">🗑️</div>
+    <div class="confirm-modal-ico" id="confirm-modal-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4.2A1.2 1.2 0 0 1 9.2 3h5.6A1.2 1.2 0 0 1 16 4.2V6"/><path d="M18.5 6l-.8 13.1A2 2 0 0 1 15.7 21H8.3a2 2 0 0 1-2-1.9L5.5 6"/><path d="M10 10.5v6"/><path d="M14 10.5v6"/></svg></div>
     <div class="confirm-modal-title" id="confirm-modal-title">Hapus data ini?</div>
     <div class="confirm-modal-msg" id="confirm-modal-msg">Tindakan ini tidak dapat dibatalkan.</div>
     <div class="confirm-modal-ftr">
@@ -16873,6 +16873,21 @@ function closeModal(id){
     }, reduceMotion?0:260);
     return;
   }
+  if(id==='confirm-overlay' && el.classList.contains('open')){
+    if(el.classList.contains('closing')) return;
+    el.classList.remove('open');
+    el.classList.add('closing');
+    el.style.removeProperty('display');
+    if(el._kasirCloseTimer) clearTimeout(el._kasirCloseTimer);
+    var reduceConfirm=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el._kasirCloseTimer=setTimeout(function(){
+      el.classList.remove('closing');
+      el.style.removeProperty('display');
+      el._kasirCloseTimer=null;
+      restoreBodyScrollIfIdle();
+    }, reduceConfirm?0:200);
+    return;
+  }
   if(el.classList.contains('closing')) return;
   // Hapus class open - CSS .modal-overlay{display:none} yang berlaku
   el.classList.remove('open');
@@ -16884,7 +16899,12 @@ function closeModal(id){
 function confirmAction(title,msg,onYes,icon,yesLabel){
   document.getElementById('confirm-modal-title').textContent=title;
   document.getElementById('confirm-modal-msg').textContent=msg;
-  document.getElementById('confirm-modal-ico').textContent=icon||'🗑️';
+  var icoEl=document.getElementById('confirm-modal-ico');
+  if(!icon || String(icon).indexOf('\uD83D\uDDD1')>=0){
+    icoEl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.2A1.2 1.2 0 0 1 9.2 3h5.6A1.2 1.2 0 0 1 16 4.2V6"/><path d="M18.5 6l-.8 13.1A2 2 0 0 1 15.7 21H8.3a2 2 0 0 1-2-1.9L5.5 6"/><path d="M10 10.5v6"/><path d="M14 10.5v6"/></svg>';
+  } else {
+    icoEl.textContent=icon;
+  }
   var yesBtn=document.getElementById('confirm-modal-yes');
   var newYesBtn=yesBtn.cloneNode(true); // clear old listeners
   yesBtn.parentNode.replaceChild(newYesBtn,yesBtn);
@@ -16952,6 +16972,57 @@ function bukaWA(){
 }
 
 // ===== INVOICE =====
+// ===== HELPER: parsing & pengelompokan baris produk untuk tampilan (invoice/struk) =====
+// Satu sumber logika agar invoice dan struk tidak pernah berbeda hasil.
+// PENTING: kunci grup WAJIB memuat sablon. Produk + bahan yang sama bisa punya
+// sablon berbeda dalam satu order (mis. Putih XL [Sablon: A4, A4] dan
+// Putih XL [Sablon: A4]); sablon menentukan harga per pcs, jadi tidak boleh
+// "dipinjam" dari baris lain yang kebetulan produk+bahannya sama.
+function parseOrderDisplayGroups(produkStr, diskonPerPcs, stripEmoji){
+  var dk = Number(diskonPerPcs) || 0;
+  var lines = String(produkStr || '').split('|').map(function(x){ return x.trim(); }).filter(Boolean);
+  var groupMap = {};
+  var groups = [];
+  var customItems = [];
+  lines.forEach(function(line){
+    // Produk lain (custom): harga satuan tersimpan di baris, tanpa diskon qty.
+    var ci = parseProdukLineInfo(line, 0);
+    if(ci && ci.type === 'custom'){ customItems.push(ci); return; }
+    var sablonMatch = line.match(/\[Sablon:\s*([^\]]+)\]/);
+    var lenganPanjang = /Lengan Panjang/i.test(line);
+    var cleanLine = line.replace(/\s*\[Sablon:[^\]]*\]/,'').replace(/\s*\[Lengan Panjang\]/i,'').trim();
+    var m = cleanLine.match(/^(.+?)\s*\(([^)]+?)\s+(S|M|L|XL|XXL|XXXL)\s+x(\d+)\)$/i);
+    if(!m) return;
+    var produkNm = m[1].trim();
+    if(stripEmoji) produkNm = stripEmojiText(produkNm);
+    var bahanFull = m[2].trim();
+    var ukuran = m[3].toUpperCase();
+    var qty = parseInt(m[4], 10);
+    var bp = bahanFull.split(' - ');
+    var bahanNama = bp[0].trim();
+    var warnaNama = bp.length > 1 ? bp.slice(1).join(' - ').trim() : '';
+    // Harga dasar dihitung tanpa sablon; sablon ditambahkan per grup di bawah.
+    var hargaKotor = hargaApparelDariBahan(bahanFull, ukuran, '', lenganPanjang);
+    var hargaBersih = hargaKotor - dk;
+    var sablonStr = sablonMatch ? sablonMatch[1].trim() : '';
+    // Kunci grup = produk + bahan/warna + sablon (JSON.stringify menghindari tabrakan delimiter).
+    var key = JSON.stringify([produkNm, bahanFull, sablonStr]);
+    if(!groupMap[key]){
+      groupMap[key] = { produkNm: produkNm, bahan: bahanNama, warna: warnaNama, lenganPanjang: lenganPanjang, sablons: [], sizes: [] };
+      groups.push(groupMap[key]);
+    }
+    if(sablonStr){
+      // Parse sablons: "A4 2Warna/Dada, Logo/Punggung"
+      groupMap[key].sablons = sablonStr.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    }
+    groupMap[key].sizes.push({
+      ukuran: ukuran, qty: qty, hargaKotor: hargaKotor, hargaBersih: hargaBersih,
+      lenganPanjang: lenganPanjang, z: groupMap[key].sizes.length
+    });
+  });
+  return { lines: lines, groups: groups, customItems: customItems };
+}
+
 function renderInvoice(){
   const sel=document.getElementById("inv-sel");
   const invOrders=[...orders].sort((a,b)=>{
@@ -16995,40 +17066,10 @@ function pilihOrderInv(){
   document.getElementById("inv2-hp").textContent=o.hp?"WA: "+o.hp:"";
   document.getElementById("inv2-ono").textContent=o.noOrder;
   document.getElementById("inv2-produk").innerHTML = (function(){
-    const lines = o.produk.split("|").map(x=>x.trim()).filter(Boolean);
-    const dk = o.diskonPerPcs||0;
-    const itemMap = {};
-    const customItems = [];
-    lines.forEach(line=>{
-      // Baris "Produk Lain" (custom): harga satuan sudah tersimpan di baris.
-      // Diskon qty TIDAK berlaku untuk baris ini.
-      const ci = parseProdukLineInfo(line,0);
-      if(ci && ci.type==='custom'){ customItems.push(ci); return; }
-      const sablonMatch = line.match(/\[Sablon:\s*([^\]]+)\]/);
-      const lenganPanjang = /Lengan Panjang/i.test(line);
-      const cleanLine = line.replace(/\s*\[Sablon:[^\]]*\]/,'').replace(/\s*\[Lengan Panjang\]/i,'').trim();
-      const m = cleanLine.match(/^(.+?)\s*\(([^)]+?)\s+(S|M|L|XL|XXL|XXXL)\s+x(\d+)\)$/i);
-      if(m){
-        const produkNm = m[1].trim();
-        const bahanFull = m[2].trim();
-        const ukuran = m[3].toUpperCase();
-        const qty = parseInt(m[4]);
-        const bp = bahanFull.split(' - ');
-        const bahanNama = bp[0].trim(), warnaNama = bp.length>1 ? bp.slice(1).join(' - ').trim() : '';
-        // Sablon dikosongkan di sini karena invoice menambahkannya terpisah (sablonPerPcs).
-        const hargaKotor = hargaApparelDariBahan(bahanFull, ukuran, '', lenganPanjang), hargaBersih = hargaKotor - dk;
-        const key = produkNm+'||'+bahanFull;
-        if(!itemMap[key]) itemMap[key]={produkNm,bahan:bahanNama,warna:warnaNama,lenganPanjang,sablons:[],sizes:[]};
-        if(sablonMatch && itemMap[key].sablons.length===0){
-          itemMap[key].sablons = sablonMatch[1].split(',').map(s=>s.trim()).filter(Boolean);
-        }
-        itemMap[key].sizes.push({ukuran,qty,hargaKotor,hargaBersih,lenganPanjang,z:itemMap[key].sizes.length});
-        return;
-      }
-    });
-    if(Object.keys(itemMap).length>0 || customItems.length>0){
+    const parsed = parseOrderDisplayGroups(o.produk, o.diskonPerPcs||0, false);
+    if(parsed.groups.length>0 || parsed.customItems.length>0){
       let rows='';
-      Object.values(itemMap).forEach(item=>{
+      parsed.groups.forEach(item=>{
         let sablonPerPcs=0,sablonLabel='';
         if(item.sablons.length){
           const sn=[];
@@ -17059,7 +17100,7 @@ function pilihOrderInv(){
         });
       });
       // Baris produk lain (gantungan kunci, stiker, dll.)
-      customItems.forEach((it,idx)=>{
+      parsed.customItems.forEach((it,idx)=>{
         const zebra = idx%2===0 ? 'background:#fbfdff' : '';
         rows += '<tr style="border-bottom:1px dashed #f3f4f6;'+zebra+'">'
           +'<td style="padding:8px 4px;vertical-align:top">'
@@ -17081,7 +17122,7 @@ function pilihOrderInv(){
                       .replace(/\s*\(L\s*[×xX]\s*Rp\s?[\d.,]+(?:\s*\+\s*Rp\s?[\d.,]+)?\)/g,'')
                       .replace(/\s*=\s*(Rp\s?[\d.,]+)$/,' — $1')
                       .replace(/—\s*—/,'—');
-      return lines.map(l=>'<div style="padding:4px 0;border-bottom:1px solid #f3f4f6"><div>· '+clean(l)+'</div></div>').join('');
+      return parsed.lines.map(l=>'<div style="padding:4px 0;border-bottom:1px solid #f3f4f6"><div>· '+clean(l)+'</div></div>').join('');
     }
   })();
   // Diskon (qty dari kalkulator + diskon manual Order Masuk)
@@ -19501,47 +19542,10 @@ function bukaCetakStruk(id){
   const diskonTotal=qtyDiskon+manualDiskon;
 
   // Parse produk string: "NamaProduk (Bahan Ukuran xQty) [Sablon: A4/Dada, Logo/Punggung] | ..."
-  const lines = o.produk.split("|").map(x=>x.trim()).filter(Boolean);
-
-  // Extract sablon info from all lines (shared across sizes of same item)
-  // Group lines by produk+bahan
-  const itemMap = {};
-  const customItems = [];
-  lines.forEach(line=>{
-    // Produk lain (custom): harga satuan tersimpan di baris, tanpa diskon qty.
-    const ci = parseProdukLineInfo(line,0);
-    if(ci && ci.type==='custom'){ customItems.push(ci); return; }
-    const sablonMatch = line.match(/\[Sablon:\s*([^\]]+)\]/);
-    const lenganPanjang = /Lengan Panjang/i.test(line);
-    const cleanLine = line.replace(/\s*\[Sablon:[^\]]*\]/,'').replace(/\s*\[Lengan Panjang\]/i,'').trim();
-    const m = cleanLine.match(/^(.+?)\s*\(([^)]+?)\s+(S|M|L|XL|XXL|XXXL)\s+x(\d+)\)$/i);
-    if(m){
-      const produkNm = stripEmojiText(m[1].trim());
-      const bahanFull = m[2].trim(); // bisa "Combed 24s" saja, atau "Combed 24s - Hitam" kalau ada warna
-      const ukuran   = m[3].toUpperCase();
-      const qty      = parseInt(m[4]);
-      // Pisahkan nama bahan asli (buat cari harga di DB_BAHAN) dari nama warna (cuma buat ditampilkan)
-      // — sebelumnya seluruh "Bahan - Warna" dipakai langsung sebagai key lookup harga, jadi tidak
-      // pernah ketemu (DB_BAHAN cuma punya key nama bahan polos) dan harga kaos selalu tampil Rp 0.
-      // Pisahkan bahan & warna hanya untuk tampilan. Harga memakai helper terpusat
-      // yang sudah mengenali jersey ("Variant/Collar") maupun kaos (DB_BAHAN).
-      // Sablon sengaja dikosongkan di sini karena struk menambahkannya terpisah di bawah.
-      const bahanParts   = bahanFull.split(' - ');
-      const bahanNama    = bahanParts[0].trim();
-      const warnaNama    = bahanParts.length>1 ? bahanParts.slice(1).join(' - ').trim() : '';
-      const hargaKotor   = hargaApparelDariBahan(bahanFull, ukuran, '', lenganPanjang);
-      const hargaBersih  = hargaKotor - dk;
-      const key = produkNm+'||'+bahanFull;
-      if(!itemMap[key]) itemMap[key]={produkNm,bahan:bahanNama,warna:warnaNama,lenganPanjang,sablons:[],sizes:[]};
-      if(sablonMatch && itemMap[key].sablons.length===0){
-        // Parse sablons: "A4 2Warna/Dada, Logo/Punggung"
-        itemMap[key].sablons = sablonMatch[1].split(',').map(s=>s.trim()).filter(Boolean);
-      }
-      itemMap[key].sizes.push({ukuran,qty,hargaKotor,hargaBersih,lenganPanjang});
-    }
-  });
-
-  const hasItems = Object.keys(itemMap).length > 0 || customItems.length > 0;
+  // Gunakan helper yang sama dengan invoice: kunci grup memuat sablon sehingga
+  // baris dengan produk+bahan sama tapi sablon berbeda tidak saling meminjam sablon/harga.
+  const parsed = parseOrderDisplayGroups(o.produk, dk, true);
+  const hasItems = parsed.groups.length > 0 || parsed.customItems.length > 0;
 
   // Build struk body
   let itemsHtml = '';
@@ -19550,7 +19554,7 @@ function bukaCetakStruk(id){
     // tanya "harga per kaos berapa", tinggal lihat 1 angka di kolom Harga, nggak perlu jumlah manual
     // lagi dari beberapa baris terpisah. Cocok juga buat dicatat ulang di kertas kalau item-nya banyak.
     let rowsHtml = '';
-    Object.values(itemMap).forEach(item=>{
+    parsed.groups.forEach(item=>{
       const bahanLabel = item.bahan+(item.warna?' - '+item.warna:'');
 
       // Jumlahkan semua sisi sablon jadi 1 angka per pcs, sekalian kumpulkan nama+posisinya utk subtitle
@@ -19585,7 +19589,7 @@ function bukaCetakStruk(id){
     });
     // Baris produk non-apparel (bendera, banner, merchandise, produk lain lain).
     // Ditampilkan dengan format yang sama seperti kaos: nama + xqty, subtitle, harga satuan, total.
-    customItems.forEach(it=>{
+    parsed.customItems.forEach(it=>{
       const subtitle=it.label&&it.label!=='Produk lain'?it.label:'Produk lain';
       rowsHtml += '<tr style="border-bottom:1px dashed #eee">'
         +'<td style="padding:6px 4px;vertical-align:top">'
@@ -19617,7 +19621,7 @@ function bukaCetakStruk(id){
                                    .replace(/—\s*—/,'—');
     itemsHtml = '<div style="border-top:1px dashed #ccc;margin:6px 0;padding-top:6px">'
       +'<div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#888;margin-bottom:4px">Pesanan</div>'
-      + lines.map(l=>'<div class="sr"><span>&middot; '+stripEmojiText(cleanBannerLine(l))+'</span></div>').join('')
+      + parsed.lines.map(l=>'<div class="sr"><span>&middot; '+stripEmojiText(cleanBannerLine(l))+'</span></div>').join('')
       +'</div>';
   }
 
@@ -37222,6 +37226,116 @@ body.dark #page-order .empty small{color:#aebdd0}
 #mob-ord-detail-overlay .mob-odd-act-btn.aol-pay .pico{color:#059669}
 body.dark #mob-ord-detail-overlay .mob-odd-act-btn .pico{color:#cbd5e1}
 body.dark #mob-ord-detail-overlay .mob-odd-act-btn.aol-pay .pico{color:#6ee7b7}
+</style>
+
+<style id="ateena-confirm-centered-v1">
+/* Dialog konfirmasi (hapus item, dll) selalu di tengah layar, di atas bottom sheet
+   keranjang kalkulator (#kalc-popup z-index 9001), dengan animasi masuk/keluar halus. */
+#confirm-overlay.modal-overlay{
+  align-items:center!important;
+  justify-content:center!important;
+  padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))!important;
+  overflow-y:auto!important;
+  z-index:9700!important;
+  background:rgba(15,23,42,.56)!important;
+  -webkit-backdrop-filter:blur(8px) saturate(1.08)!important;
+  backdrop-filter:blur(8px) saturate(1.08)!important;
+}
+body.dark #confirm-overlay.modal-overlay{background:rgba(2,6,23,.72)!important}
+#confirm-overlay.modal-overlay.open{
+  display:flex!important;
+  animation:ateenaConfirmOverlayIn .22s ease-out both;
+}
+#confirm-overlay.modal-overlay.closing{
+  display:flex!important;
+  animation:ateenaConfirmOverlayOut .18s ease-in both;
+  pointer-events:none;
+}
+#confirm-overlay .confirm-modal{
+  position:relative;
+  width:min(340px,calc(100vw - 36px))!important;
+  max-width:340px!important;
+  max-height:calc(100vh - 36px)!important;
+  max-height:calc(100dvh - 36px)!important;
+  margin:auto!important;
+  padding:24px 22px 20px!important;
+  border:1px solid var(--bd)!important;
+  border-radius:24px!important;
+  background:var(--sf)!important;
+  box-shadow:0 24px 64px rgba(15,23,42,.28),0 6px 18px rgba(15,23,42,.12)!important;
+  overflow-y:auto!important;
+  text-align:center;
+  animation:ateenaConfirmCardIn .34s cubic-bezier(.22,1.08,.36,1) both!important;
+}
+body.dark #confirm-overlay .confirm-modal{
+  box-shadow:0 24px 64px rgba(0,0,0,.46),0 6px 18px rgba(0,0,0,.24)!important;
+}
+#confirm-overlay .confirm-modal::before{display:none!important;content:none!important}
+#confirm-overlay .confirm-modal-ico{
+  width:58px;height:58px;border-radius:18px;margin:0 auto 15px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--r2),rgba(220,38,38,.06));
+  border:1px solid rgba(220,38,38,.16);
+  color:var(--r);font-size:24px;line-height:1;
+  box-shadow:0 8px 22px rgba(220,38,38,.14),inset 0 1px 0 rgba(255,255,255,.65);
+  animation:ateenaConfirmIcoIn .46s cubic-bezier(.34,1.56,.64,1) .03s both;
+}
+#confirm-overlay .confirm-modal-ico svg{width:27px;height:27px;display:block;stroke-width:1.9}
+body.dark #confirm-overlay .confirm-modal-ico{
+  background:linear-gradient(145deg,rgba(248,113,113,.18),rgba(248,113,113,.05));
+  border-color:rgba(248,113,113,.24);
+  box-shadow:0 8px 22px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.06);
+}
+#confirm-overlay .confirm-modal-title{
+  font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.35;
+  color:var(--tx);margin:0 0 7px;
+}
+#confirm-overlay .confirm-modal-msg{
+  font-size:12.5px;color:var(--mt);line-height:1.55;margin:0 0 20px;
+  word-break:break-word;
+}
+#confirm-overlay .confirm-modal-ftr{display:flex;gap:10px}
+#confirm-overlay .confirm-modal-ftr .btn{
+  flex:1;min-height:46px;height:46px;padding:0 14px!important;
+  border-radius:13px!important;justify-content:center;
+  font-size:13px!important;font-weight:800;letter-spacing:0;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .18s ease,background .18s ease,filter .18s ease;
+}
+#confirm-overlay .confirm-modal-ftr .btn:active{transform:scale(.97)}
+#confirm-overlay .confirm-modal-ftr .btn-ghost{background:var(--sf2);border:1px solid var(--bd);color:var(--mt)}
+#confirm-overlay .confirm-modal-ftr .btn-ghost:hover{background:var(--bd);color:var(--tx)}
+#confirm-overlay #confirm-modal-yes{
+  background:linear-gradient(135deg,#ef4444,#dc2626)!important;
+  color:#fff!important;border-color:transparent!important;
+  box-shadow:0 8px 20px rgba(220,38,38,.26);
+}
+#confirm-overlay #confirm-modal-yes:hover{box-shadow:0 10px 24px rgba(220,38,38,.34);filter:brightness(1.03)}
+#confirm-overlay.modal-overlay.closing .confirm-modal{animation:ateenaConfirmCardOut .18s ease-in both!important}
+@keyframes ateenaConfirmOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes ateenaConfirmOverlayOut{from{opacity:1}to{opacity:0}}
+@keyframes ateenaConfirmCardIn{
+  0%{opacity:0;transform:translate3d(0,14px,0) scale(.92)}
+  60%{opacity:1}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes ateenaConfirmCardOut{
+  from{opacity:1;transform:translate3d(0,0,0) scale(1)}
+  to{opacity:0;transform:translate3d(0,6px,0) scale(.96)}
+}
+@keyframes ateenaConfirmIcoIn{
+  0%{opacity:0;transform:scale(.6) rotate(-8deg)}
+  65%{opacity:1;transform:scale(1.06) rotate(2deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@media(max-width:360px){
+  #confirm-overlay .confirm-modal{padding:22px 18px 18px!important}
+  #confirm-overlay .confirm-modal-ftr{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #confirm-overlay.modal-overlay.open,#confirm-overlay.modal-overlay.closing,
+  #confirm-overlay .confirm-modal,#confirm-overlay .confirm-modal-ico,
+  #confirm-overlay.modal-overlay.closing .confirm-modal{animation:none!important}
+}
 </style>
 
 <!-- AI Floating Button -->
