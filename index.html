@@ -2654,6 +2654,21 @@ cursor:pointer;transition:all .18s cubic-bezier(.34,1.56,.64,1);box-shadow:var(-
 }
 .fin-icon-btn:active{transform:scale(.88);background:var(--p3)}
 
+/* Export Excel — pilihan sheet & penyesuaian manual */
+.keu-xls-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.keu-xls-opt{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1.5px solid var(--bd);border-radius:11px;background:var(--sf2);font-size:12px;font-weight:700;color:var(--tx);cursor:pointer;transition:border-color .15s,background .15s;line-height:1.25}
+.keu-xls-opt:hover{border-color:var(--p1)}
+.keu-xls-opt:active{transform:scale(.985)}
+.keu-xls-opt input{width:15px;height:15px;accent-color:var(--p1);margin:0;flex-shrink:0;cursor:pointer}
+.keu-xls-opt span{min-width:0}
+.keu-xls-opt small{display:block;font-size:10px;font-weight:600;color:var(--mt);margin-top:1px}
+.keu-xls-opt.on{border-color:var(--p1);background:var(--p4)}
+.keu-xls-sec{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mt);margin:16px 0 7px}
+.keu-xls-sec span{font-weight:600;text-transform:none;letter-spacing:0}
+.keu-xls-ov{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#modal-export-keuangan .modal-ftr{position:sticky;bottom:-24px;margin:16px 0 -24px;padding:14px 0 24px;background:var(--sf);z-index:3}
+@media(max-width:560px){.keu-xls-grid,.keu-xls-ov{grid-template-columns:1fr}}
+
 .fin-month-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:16px}
 .fin-month-btn{
 width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bd);
@@ -5794,7 +5809,7 @@ html.gate-open,body.gate-open{overflow:hidden}
                 <input type="number" id="k-bn-custom-harga" min="1" step="1000" inputmode="numeric" placeholder="cth: 55000" oninput="updateBenderaCustom()" aria-label="Harga satuan bendera ukuran lain">
               </label>
             </div>
-            <div class="kalc-bn-note">Rumbai otomatis +Rp 15.000 bila dicentang.</div>
+            <div class="kalc-bn-note">Rumbai otomatis +Rp 25.000 bila dicentang.</div>
             <input type="hidden" id="k-bn-harga-custom" value="">
           </div>
 
@@ -8140,6 +8155,7 @@ _Ateena Clothing Store_</textarea>
       <div class="page-sub">Arus kas real + laba bersih dari Detail Profit + posisi order &amp; piutang</div>
     </div>
     <div class="topbar-right" style="gap:8px">
+      <button class="fin-icon-btn" onclick="keuOpenExportModal()" title="Export Excel" aria-label="Export Excel"><svg class="pico-inline" aria-hidden="true" focusable="false"><use href="#ico-download"></use></svg></button>
       <span class="fin-source-badge" id="keu-source-badge">● Jurnal Umum &amp; Order</span>
     </div>
   </div>
@@ -8552,6 +8568,75 @@ _Ateena Clothing Store_</textarea>
     <div class="modal-ftr">
       <button class="btn btn-ghost" onclick="closeModal('modal-tutup-buku')">Batal</button>
       <button class="btn btn-primary" id="tutup-buku-confirm" onclick="finProsesTutupBuku()" style="flex:1;justify-content:center"><svg class="pico-inline sm" aria-hidden="true" focusable="false"><use href="#ico-lock"></use></svg> Tutup &amp; Unduh Backup</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EXPORT LAPORAN KEUANGAN -->
+<div class="modal-overlay" id="modal-export-keuangan">
+  <div class="modal" style="width:660px;max-width:calc(100vw - 28px);padding:24px">
+    <div class="modal-hdr">
+      <div class="modal-hdr-icon purple"><svg class="pico" aria-hidden="true" focusable="false"><use href="#ico-download"></use></svg></div>
+      <div class="modal-hdr-info">
+        <div class="modal-hdr-title">Export Laporan Keuangan</div>
+        <div class="modal-hdr-sub">Satu file Excel berisi sheet pilihan</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-export-keuangan')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="fgroup">
+          <label>Bulan</label>
+          <select id="keu-xls-bulan" onchange="keuXlsRefreshHints()">
+            <option value="0">Januari</option>
+            <option value="1">Februari</option>
+            <option value="2">Maret</option>
+            <option value="3">April</option>
+            <option value="4">Mei</option>
+            <option value="5">Juni</option>
+            <option value="6">Juli</option>
+            <option value="7">Agustus</option>
+            <option value="8">September</option>
+            <option value="9">Oktober</option>
+            <option value="10">November</option>
+            <option value="11">Desember</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Tahun</label>
+          <select id="keu-xls-tahun" onchange="keuXlsRefreshHints()"></select>
+        </div>
+      </div>
+
+      <div class="keu-xls-sec">Sheet yang diexport</div>
+      <div class="keu-xls-grid" id="keu-xls-sheets">
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="jurnal" checked onchange="keuXlsToggle(this)"><span>Jurnal Umum<small>Kas toko &amp; rekening</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="piutang" checked onchange="keuXlsToggle(this)"><span>Piutang<small>Semua order bulan ini</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="operasional" checked onchange="keuXlsToggle(this)"><span>Operasional<small>Pengeluaran kas</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="transaksi" checked onchange="keuXlsToggle(this)"><span>Rekap Transaksi<small>Omzet, HPP, laba order</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="gaji" checked onchange="keuXlsToggle(this)"><span>Rekap Gaji<small>Gaji, barokah, garapan</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="bagi" checked onchange="keuXlsToggle(this)"><span>Bagi Hasil<small>Modal, CSR, owner, pengelola</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="labarugi" checked onchange="keuXlsToggle(this)"><span>Laba Rugi<small>Pendapatan &amp; beban</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="neraca" checked onchange="keuXlsToggle(this)"><span>Neraca<small>Aktiva &amp; pasiva</small></span></label>
+        <label class="keu-xls-opt on"><input type="checkbox" class="keu-xls-sheet" value="stok" checked onchange="keuXlsToggle(this)"><span>Stock Barang<small>Posisi stok saat ini</small></span></label>
+      </div>
+
+      <div class="keu-xls-sec">Penyesuaian manual <span>(opsional — kosongkan untuk pakai data aplikasi)</span></div>
+      <div class="keu-xls-ov">
+        <div class="fgroup"><label>Saldo awal kas toko</label><input id="keu-xls-ov-kas" type="number" placeholder="Otomatis"></div>
+        <div class="fgroup"><label>Saldo awal rekening</label><input id="keu-xls-ov-bank" type="number" placeholder="Otomatis"></div>
+        <div class="fgroup"><label>Modal awal (Neraca)</label><input id="keu-xls-ov-modal" type="number" placeholder="Otomatis"></div>
+        <div class="fgroup"><label>Laba ditahan (Neraca)</label><input id="keu-xls-ov-laba" type="number" placeholder="Otomatis"></div>
+      </div>
+
+      <div style="margin-top:14px;font-size:11px;line-height:1.6;color:var(--mt)">
+        Angka dihitung dari order, jurnal kas, gaji, dan stok aplikasi. Subtotal dan laba memakai formula hidup, jadi tetap bisa diedit langsung di Excel.
+      </div>
+
+      <div class="modal-ftr">
+        <button class="btn btn-ghost" onclick="closeModal('modal-export-keuangan')">Batal</button>
+        <button class="btn btn-primary" onclick="keuExportLaporanKeuangan()" style="flex:1;justify-content:center"><svg class="pico-inline sm" aria-hidden="true" focusable="false"><use href="#ico-download"></use></svg> Export Excel</button>
+      </div>
     </div>
   </div>
 </div>
@@ -10852,6 +10937,7 @@ window.__TEST_MODE__=TEST_MODE;// referensi untuk harness tests/ateena-tests.js
 // Tampilan, tombol, dan alur tetap sama; yang berubah hanya waktu unduh library-nya.
 var ATEENA_LAZY_LIBS={
   XLSX:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+  ExcelJS:'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',
   html2canvas:'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
 };
 var _ateenaLazyLibPromises={};
@@ -10920,14 +11006,24 @@ function bndrEmptyPriceBook(){
     },
     logo:{satin:{'120×80':125000}},
     umbul:{'300×50':70000},
-    rumbai:{'60×70':15000,'80×50':15000,'100×50':15000,'100×85':15000,'120×80':15000,'100×150':15000,'200×150':15000,'300×50':15000,custom:15000}
+    rumbai:{'60×70':25000,'80×50':25000,'100×50':25000,'100×85':25000,'120×80':25000,'100×150':25000,'200×150':25000,'300×50':25000,custom:25000}
   };
+}
+// Harga rumbai lama Rp15.000 dinaikkan ke Rp25.000 (berlaku juga untuk price book tersimpan/cloud).
+function bndrNormalizeRumbai(book){
+  if(!book||!book.rumbai) return book;
+  Object.keys(book.rumbai).forEach(function(k){
+    if(+book.rumbai[k]===15000) book.rumbai[k]=25000;
+  });
+  return book;
 }
 const BENDERA_PRICE_BOOK=(function(){
   var base=bndrEmptyPriceBook();
+  var hadSaved=false;
   try{
     var raw=localStorage.getItem('ateena_bendera_pricebook_v1');
     if(raw){
+      hadSaved=true;
       var saved=JSON.parse(raw)||{};
       if(saved.printing){
         Object.assign(base.printing.tetron,saved.printing.tetron||{});
@@ -10938,6 +11034,8 @@ const BENDERA_PRICE_BOOK=(function(){
       if(saved.rumbai) Object.assign(base.rumbai,saved.rumbai||{});
     }
   }catch(e){}
+  bndrNormalizeRumbai(base);
+  if(hadSaved){ try{ localStorage.setItem('ateena_bendera_pricebook_v1',JSON.stringify(base)); }catch(e){} }
   return base;
 })();
 
@@ -10955,6 +11053,7 @@ function applyBenderaPriceBook(saved){
     if(saved.umbul) Object.assign(base.umbul,saved.umbul||{});
     if(saved.rumbai) Object.assign(base.rumbai,saved.rumbai||{});
   }catch(e){ return false; }
+  bndrNormalizeRumbai(base);
   Object.keys(BENDERA_PRICE_BOOK).forEach(function(k){ delete BENDERA_PRICE_BOOK[k]; });
   Object.assign(BENDERA_PRICE_BOOK,base);
   try{ localStorage.setItem('ateena_bendera_pricebook_v1',JSON.stringify(BENDERA_PRICE_BOOK)); }catch(e){}
@@ -22972,6 +23071,873 @@ async function exportLabaRugiExcel(){
   XLSX.writeFile(wb,filename);
   if(typeof showNotif==='function') showNotif('Excel Berhasil Dibuat',filename+' sedang diunduh.');
 }
+
+// ============================================================
+// EXPORT LAPORAN KEUANGAN — satu workbook, banyak sheet
+// Gaya: judul berwarna, border tipis, angka 2 desimal, formula hidup.
+// ============================================================
+var KEU_XLS_BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var KEU_XLS_C={
+  brand:'FF1E4FD8', dark:'FF0F172A', soft:'FFE8EEFC', soft2:'FFF3F6FD',
+  ink:'FF0F172A', muted:'FF64748B', line:'FFD7DEEA', zebra:'FFF8FAFD',
+  green:'FF047857', red:'FFB91C1C', amber:'FFB45309', white:'FFFFFFFF',
+  money:'#,##0.00;[Red]-#,##0.00', int:'#,##0', pct:'0.0%', pct0:'0"%"'
+};
+// Kategori kas yang TIDAK masuk biaya operasional (sudah dihitung lewat HPP/Cetakan/Gaji akrual).
+var KEU_XLS_NON_OP=['Bahan Baku','DTF','Tinta/Cat','Tinta Manual','Gaji Karyawan'];
+// Ringkasan laba rugi format Excel: pendapatan = total order (Rekap Transaksi),
+// HPP & cetakan dari Rekap Transaksi, gaji dari Rekap Gaji (akrual), operasional dari sheet Operasional.
+function keuXlsFinSummary(y,m){
+  var range=finMonthRange(y,m);
+  var list=(typeof orders!=='undefined'?orders:[]).filter(function(o){return finDateInRange(o.tgl,range);});
+  var omzet=0,omzetProduk=0,omzetCetakan=0,hpp=0,cetakan=0;
+  list.forEach(function(o){
+    var p=getProfitOrder(o);
+    var t=+o.total||0;
+    omzet+=t;
+    var lines=String(o.produk||'').split('|');
+    var semuaBanner=lines.length>0&&lines.every(function(l){return l.indexOf('🖼️')>-1;});
+    if(semuaBanner) omzetCetakan+=t; else omzetProduk+=t;
+    hpp+=+p.vendorKaos||0;
+    cetakan+=+p.vendorDTF||0;
+  });
+  var gaji=0;
+  (typeof karyawanData!=='undefined'?karyawanData:[]).forEach(function(k){
+    var manual=typeof hitungBarokahManualKaryawan==='function'?hitungBarokahManualKaryawan(y,m,k.id):0;
+    var garapan=typeof hitungUpahGarapanKaryawan==='function'?hitungUpahGarapanKaryawan(y,m,k.id):0;
+    gaji+=(+k.gajiPokok||0)+(+k.tunjangan||0)+manual+garapan;
+  });
+  var operasional=(typeof kasirData!=='undefined'?kasirData:[]).filter(function(t){
+    return t.tipe==='pengeluaran'&&KEU_XLS_NON_OP.indexOf(t.kategori||'Lainnya')<0&&finDateInRange(t.tgl,range);
+  }).reduce(function(a,t){return a+(+t.jumlah||0);},0);
+  var lainlain=0;
+  var penyusutanPeralatan=+config.penyusutanPeralatan||0;
+  var penyusutanBangunan=+config.penyusutanBangunan||0;
+  var totalPenyusutan=penyusutanPeralatan+penyusutanBangunan;
+  var totalBebanPengeluaran=hpp+cetakan+gaji+operasional+lainlain;
+  var totalBeban=totalBebanPengeluaran+totalPenyusutan;
+  var labaBersih=omzet-totalBeban;
+  return {
+    omzet:omzet, omzetProduk:omzetProduk, omzetCetakan:omzetCetakan,
+    hpp:hpp, cetakan:cetakan, gaji:gaji, operasional:operasional, lainlain:lainlain,
+    penyusutanPeralatan:penyusutanPeralatan, penyusutanBangunan:penyusutanBangunan, totalPenyusutan:totalPenyusutan,
+    totalBebanPengeluaran:totalBebanPengeluaran, totalBeban:totalBeban, labaBersih:labaBersih,
+    margin:omzet?labaBersih/omzet*100:0, count:list.length
+  };
+}
+function keuXlsISO(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function keuXlsBorder(){ var s={style:'thin',color:{argb:KEU_XLS_C.line}}; return {top:s,left:s,bottom:s,right:s}; }
+function keuXlsMediumTop(){ var s={style:'medium',color:{argb:KEU_XLS_C.brand}}; var t={style:'thin',color:{argb:KEU_XLS_C.line}}; return {top:s,left:t,right:t,bottom:t}; }
+function keuXlsCol(n){ var s=''; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26); } return s; }
+function keuXlsSetFormula(ws,r,c,formula,result){
+  var cell=ws.getCell(r,c);
+  cell.value={formula:formula,result:(result===undefined?0:result)};
+  if(!cell.alignment){ cell.alignment={vertical:'middle',horizontal:'right'}; }
+  cell.alignment.vertical='middle';
+  cell.alignment.horizontal='right';
+  return cell;
+}
+
+function keuXlsSheet(wb,name,widths,title,period,note){
+  var C=KEU_XLS_C, n=widths.length;
+  var ws=wb.addWorksheet(name,{
+    views:[{state:'frozen',ySplit:6}],
+    pageSetup:{
+      paperSize:9,
+      orientation:n>=6?'landscape':'portrait',
+      fitToWidth:1,fitToHeight:0,horizontalCentered:true,
+      margins:{left:0.35,right:0.35,top:0.5,bottom:0.5,header:0.2,footer:0.2}
+    }
+  });
+  ws.columns=widths.map(function(w){return {width:w};});
+  ws.properties.defaultRowHeight=18;
+  ws.pageSetup.printTitlesRow='1:6';
+
+  ws.mergeCells(1,1,1,n);
+  var c1=ws.getCell(1,1);
+  c1.value='ATEENA CLOTHING STORE';
+  c1.font={name:'Calibri',size:9,bold:true,color:{argb:C.white}};
+  c1.fill={type:'pattern',pattern:'solid',fgColor:{argb:C.dark}};
+  c1.alignment={horizontal:'left',vertical:'middle',indent:1};
+  ws.getRow(1).height=20;
+
+  ws.mergeCells(2,1,2,n);
+  var c2=ws.getCell(2,1);
+  c2.value=String(title||'').toUpperCase();
+  c2.font={name:'Calibri',size:16,bold:true,color:{argb:C.white}};
+  c2.fill={type:'pattern',pattern:'solid',fgColor:{argb:C.brand}};
+  c2.alignment={horizontal:'left',vertical:'middle',indent:1};
+  ws.getRow(2).height=32;
+
+  ws.mergeCells(3,1,3,n);
+  var c3=ws.getCell(3,1);
+  c3.value=period||'';
+  c3.font={name:'Calibri',size:10,bold:true,color:{argb:C.ink}};
+  c3.fill={type:'pattern',pattern:'solid',fgColor:{argb:C.soft}};
+  c3.alignment={horizontal:'left',vertical:'middle',indent:1};
+  ws.getRow(3).height=21;
+
+  if(note){
+    ws.mergeCells(4,1,4,n);
+    var c4=ws.getCell(4,1);
+    c4.value=note;
+    c4.font={name:'Calibri',size:9,italic:true,color:{argb:C.muted}};
+    c4.alignment={horizontal:'left',vertical:'middle',indent:1,wrapText:true};
+    var noteWidth=widths.reduce(function(a,b){return a+b;},0);
+    var noteCap=Math.max(24,Math.floor((noteWidth-1)*1.45));
+    var noteLines=Math.max(1,Math.ceil(String(note).length/noteCap));
+    ws.getRow(4).height=10+noteLines*10;
+  }
+  ws.getRow(5).height=6;
+  return ws;
+}
+
+function keuXlsHeadAt(ws,row,cols,aligns){
+  var C=KEU_XLS_C;
+  cols.forEach(function(t,i){
+    var c=ws.getCell(row,i+1);
+    c.value=t;
+    c.font={name:'Calibri',size:9,bold:true,color:{argb:C.white}};
+    c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C.brand}};
+    c.alignment={horizontal:(aligns&&aligns[i])||'left',vertical:'middle',wrapText:true};
+    c.border=keuXlsBorder();
+  });
+  ws.getRow(row).height=30;
+}
+function keuXlsHead(ws,cols,aligns){ keuXlsHeadAt(ws,6,cols,aligns); }
+
+function keuXlsData(ws,r,vals,opt){
+  opt=opt||{};
+  var C=KEU_XLS_C;
+  for(var i=0;i<vals.length;i++){
+    var c=ws.getCell(r,i+1);
+    var v=vals[i];
+    c.value=(v===undefined||v===null||v==='')?null:v;
+    c.font={name:'Calibri',size:10,bold:!!opt.bold,color:{argb:opt.color||C.ink}};
+    c.alignment={vertical:'middle',horizontal:(opt.align&&opt.align[i])||'left',wrapText:!!opt.wrap};
+    c.border=opt.border||keuXlsBorder();
+    if(opt.fill) c.fill={type:'pattern',pattern:'solid',fgColor:{argb:opt.fill}};
+    if(opt.money&&opt.money.indexOf(i)>=0) c.numFmt=C.money;
+    if(opt.int&&opt.int.indexOf(i)>=0) c.numFmt=C.int;
+    if(opt.pct&&opt.pct.indexOf(i)>=0) c.numFmt=C.pct;
+    if(opt.pct0&&opt.pct0.indexOf(i)>=0) c.numFmt=C.pct0;
+  }
+  if(opt.height) ws.getRow(r).height=opt.height;
+}
+
+function keuXlsSection(ws,r,ncols,label,fill){
+  var C=KEU_XLS_C;
+  ws.mergeCells(r,1,r,ncols);
+  var c=ws.getCell(r,1);
+  c.value=label;
+  c.font={name:'Calibri',size:10,bold:true,color:{argb:C.brand}};
+  c.fill={type:'pattern',pattern:'solid',fgColor:{argb:fill||C.soft}};
+  c.alignment={vertical:'middle',indent:1};
+  c.border=keuXlsBorder();
+  ws.getRow(r).height=22;
+}
+
+function keuXlsTxList(akun,ctx){
+  return (typeof kasirData!=='undefined'?kasirData:[]).filter(function(t){
+    if(!finDateInRange(t.tgl,ctx.range)) return false;
+    if(t.tipe==='transfer') return t.dariAkun===akun||t.keAkun===akun;
+    return (t.akun||'kas_toko')===akun;
+  }).sort(function(a,b){
+    return String(a.tgl||'').localeCompare(String(b.tgl||'')) || String(a.createdAt||'').localeCompare(String(b.createdAt||''));
+  });
+}
+function keuXlsTxDK(t,akun){
+  var j=+t.jumlah||0;
+  if(t.tipe==='transfer'){
+    if(t.keAkun===akun) return {debit:j,kredit:0};
+    if(t.dariAkun===akun) return {debit:0,kredit:j};
+    return {debit:0,kredit:0};
+  }
+  if(t.tipe==='pengeluaran') return {debit:0,kredit:j};
+  return {debit:j,kredit:0};
+}
+function keuXlsTxKategori(t){
+  if(t.tipe==='transfer') return 'Transfer Antar Kas';
+  if(t.tipe==='koreksi') return t.kategori||'Penyesuaian Saldo';
+  return t.kategori||'Lainnya';
+}
+
+// ---------- 1. JURNAL UMUM ----------
+function keuXlsSheetJurnal(wb,ctx){
+  var C=KEU_XLS_C;
+  var cols=['Tanggal','Keterangan','Kategori','Akun','Debit (Rp)','Kredit (Rp)','Saldo (Rp)'];
+  var ws=keuXlsSheet(wb,'Jurnal Umum',[13,42,20,16,15,15,17],'Jurnal Umum','Periode: '+ctx.periodLabel,'Saldo berjalan dihitung dari seluruh transaksi. Saldo awal bisa ditimpa manual lewat opsi export.');
+  keuXlsHead(ws,cols,['center','left','left','left','right','right','right']);
+  var align=['center','left','left','left','right','right','right'];
+  var r=7, endRows=[], endVals=[];
+  [['kas_toko','Kas Toko'],['rekening_modal','Rekening Modal']].forEach(function(a,ai){
+    if(ai>0){ ws.getRow(r).height=8; r++; }
+    keuXlsSection(ws,r,7,a[1].toUpperCase());
+    r++;
+    var opening=(ctx.ov[a[0]]!=null)?ctx.ov[a[0]]:finSaldoKas(a[0],ctx.prevEndISO);
+    if(ctx.ov[a[0]]==null && typeof finOpeningDate==='function'){
+      var od=finOpeningDate();
+      if(od && od>=ctx.startISO && od<=ctx.endISO) opening+=finOpeningSaldo(a[0]);
+    }
+    keuXlsData(ws,r,['','Saldo Awal per '+ctx.startLabel,'','','','',opening],{money:[6],align:align,fill:C.soft2});
+    var openRow=r; r++;
+    var list=keuXlsTxList(a[0],ctx);
+    var firstTx=r, run=opening, sumD=0, sumK=0;
+    list.forEach(function(t){
+      var dk=keuXlsTxDK(t,a[0]);
+      sumD+=dk.debit; sumK+=dk.kredit; run+=dk.debit-dk.kredit;
+      keuXlsData(ws,r,[t.tgl||'',kasirKetPlain(t),keuXlsTxKategori(t),a[1],dk.debit||'',dk.kredit||'',0],{money:[4,5,6],align:align});
+      keuXlsSetFormula(ws,r,7,'G'+(r-1)+'+E'+r+'-F'+r,run);
+      r++;
+    });
+    var lastTx=r-1;
+    if(!list.length){
+      keuXlsData(ws,r,['','Tidak ada transaksi pada periode ini','','','','',''],{align:align,color:C.muted});
+      lastTx=r; r++;
+    }
+    keuXlsData(ws,r,['','Subtotal Mutasi','','',0,0,''],{money:[4,5],bold:true,fill:C.soft,align:align,height:20});
+    if(list.length){
+      keuXlsSetFormula(ws,r,5,'SUM(E'+firstTx+':E'+lastTx+')',sumD);
+      keuXlsSetFormula(ws,r,6,'SUM(F'+firstTx+':F'+lastTx+')',sumK);
+    }
+    var subRow=r; r++;
+    var ending=opening+sumD-sumK;
+    keuXlsData(ws,r,['','Saldo Akhir per '+ctx.endLabel,'','','','',0],{money:[6],bold:true,fill:C.soft,align:align,height:20});
+    keuXlsSetFormula(ws,r,7,'G'+openRow+'+E'+subRow+'-F'+subRow,ending);
+    ws.getCell(r,7).font={name:'Calibri',size:10,bold:true,color:{argb:ending<0?C.red:C.green}};
+    endRows.push(r); endVals.push(ending);
+    r++;
+  });
+  ws.getRow(r).height=8; r++;
+  keuXlsSection(ws,r,7,'TOTAL KESELURUHAN');
+  r++;
+  keuXlsData(ws,r,['TOTAL SALDO KESELURUHAN (KAS TOKO + REKENING MODAL)','','','','','',0],{money:[6],bold:true,fill:C.soft,border:keuXlsMediumTop(),height:24});
+  ws.mergeCells(r,1,r,6);
+  keuXlsSetFormula(ws,r,7,'G'+endRows[0]+'+G'+endRows[1],(endVals[0]||0)+(endVals[1]||0));
+  ws.getCell(r,7).font={name:'Calibri',size:11,bold:true,color:{argb:C.brand}};
+  return ws;
+}
+
+// ---------- 2. PIUTANG ----------
+function keuXlsSheetPiutang(wb,ctx){
+  var C=KEU_XLS_C;
+  var cols=['No','Tanggal','No. Order','Customer','Status Order','Total Order (Rp)','Pembayaran (Rp)','Sisa Tagihan (Rp)','Status Bayar'];
+  var ws=keuXlsSheet(wb,'Piutang',[5,12,14,26,14,16,16,16,15],'Daftar Piutang','Periode: '+ctx.periodLabel,'Semua order pada bulan terpilih, termasuk yang sudah lunas. Sisa tagihan memakai formula Total − Pembayaran. Order berstatus Diambil tidak dihitung sebagai piutang di Neraca.');
+  keuXlsHead(ws,cols,['center','center','left','left','center','right','right','right','center']);
+  var align=['center','center','left','left','center','right','right','right','center'];
+  var list=(typeof orders!=='undefined'?orders:[]).filter(function(o){return finDateInRange(o.tgl,ctx.range);})
+    .sort(function(a,b){return String(a.tgl||'').localeCompare(String(b.tgl||''))||String(a.noOrder||'').localeCompare(String(b.noOrder||''));});
+  var r=7,first=r,sumTotal=0,sumBayar=0,sumSisa=0;
+  list.forEach(function(o,i){
+    var tot=+o.total||0, byr=totalBayar(o), sisa=Math.max(0,tot-byr);
+    var st=(byr>=tot)?'Lunas':(byr>0?'DP / Sebagian':'Belum Bayar');
+    sumTotal+=tot; sumBayar+=byr; sumSisa+=sisa;
+    keuXlsData(ws,r,[i+1,o.tgl||'',o.noOrder||'',o.nama||'',o.status||'-',tot,byr,0,st],{money:[5,6,7],align:align});
+    keuXlsSetFormula(ws,r,8,'F'+r+'-G'+r,sisa);
+    ws.getCell(r,9).font={name:'Calibri',size:10,bold:true,color:{argb:st==='Lunas'?C.green:(st==='Belum Bayar'?C.red:C.amber)}};
+    r++;
+  });
+  if(!list.length){
+    keuXlsData(ws,r,['Belum ada order pada periode ini','','','','','','','',''],{color:C.muted});
+    ws.mergeCells(r,1,r,9);
+    r++;
+  }
+  var last=r-1;
+  keuXlsData(ws,r,['TOTAL','','','','',sumTotal,sumBayar,sumSisa,''],{money:[5,6,7],bold:true,fill:C.soft,align:align,border:keuXlsMediumTop(),height:22});
+  ws.mergeCells(r,1,r,5);
+  if(list.length){
+    keuXlsSetFormula(ws,r,6,'SUM(F'+first+':F'+last+')',sumTotal);
+    keuXlsSetFormula(ws,r,7,'SUM(G'+first+':G'+last+')',sumBayar);
+    keuXlsSetFormula(ws,r,8,'SUM(H'+first+':H'+last+')',sumSisa);
+  }
+  var endRow=r+2;
+  keuXlsSection(ws,endRow,9,'RINGKASAN');
+  var sumRows=[
+    ['Jumlah order',list.length,KEU_XLS_C.int],
+    ['Total nilai order',sumTotal,KEU_XLS_C.money],
+    ['Sudah dibayar',sumBayar,KEU_XLS_C.money],
+    ['Sisa tagihan',sumSisa,KEU_XLS_C.money]
+  ];
+  var sr=endRow+1;
+  sumRows.forEach(function(s){
+    ws.mergeCells(sr,1,sr,5);
+    var a=ws.getCell(sr,1); a.value=s[0]; a.font={name:'Calibri',size:10,bold:true,color:{argb:C.ink}}; a.alignment={vertical:'middle',indent:1};
+    var b=ws.getCell(sr,6); b.value=s[1]; b.numFmt=s[2]; b.font={name:'Calibri',size:10,bold:true,color:{argb:s[0]==='Sisa tagihan'?C.red:C.ink}}; b.alignment={horizontal:'right',vertical:'middle'}; b.border=keuXlsBorder();
+    sr++;
+  });
+  if(list.length) ws.autoFilter={from:{row:6,column:1},to:{row:last,column:9}};
+  return ws;
+}
+
+// ---------- 3. OPERASIONAL ----------
+function keuXlsSheetOperasional(wb,ctx){
+  var C=KEU_XLS_C;
+  var cols=['No','Tanggal','Keterangan','Kategori','Akun','Jumlah (Rp)'];
+  var ws=keuXlsSheet(wb,'Operasional',[5,12,44,22,16,18],'Biaya Operasional','Periode: '+ctx.periodLabel,'Pengeluaran operasional di luar bahan/cetakan/gaji (termasuk ongkir, listrik, wifi, konsumsi). Totalnya dipakai di sheet Laba Rugi.');
+  keuXlsHead(ws,cols,['center','center','left','left','left','right']);
+  var align=['center','center','left','left','left','right'];
+  var NON_OP=KEU_XLS_NON_OP;
+  var list=(typeof kasirData!=='undefined'?kasirData:[]).filter(function(t){return t.tipe==='pengeluaran'&&NON_OP.indexOf(t.kategori||'Lainnya')<0&&finDateInRange(t.tgl,ctx.range);})
+    .sort(function(a,b){return String(a.tgl||'').localeCompare(String(b.tgl||''))||String(a.createdAt||'').localeCompare(String(b.createdAt||''));});
+  var r=7,first=r,total=0,cats={};
+  list.forEach(function(t,i){
+    var j=+t.jumlah||0,k=t.kategori||'Lainnya';
+    total+=j; cats[k]=(cats[k]||0)+j;
+    keuXlsData(ws,r,[i+1,t.tgl||'',t.ket||k,k,t.akun==='rekening_modal'?'Rekening Modal':'Kas Toko',j],{money:[5],align:align});
+    r++;
+  });
+  if(!list.length){
+    keuXlsData(ws,r,['Belum ada pengeluaran pada periode ini','','','','',''],{color:C.muted});
+    ws.mergeCells(r,1,r,6);
+    r++;
+  }
+  var last=r-1;
+  keuXlsData(ws,r,['TOTAL PENGELUARAN','','','','',total],{money:[5],bold:true,fill:C.soft,align:align,border:keuXlsMediumTop(),height:22});
+  ws.mergeCells(r,1,r,5);
+  if(list.length) keuXlsSetFormula(ws,r,6,'SUM(F'+first+':F'+last+')',total);
+  ctx.xlsRows=ctx.xlsRows||{};
+  ctx.xlsRows.operasional={row:r,total:total};
+  r+=2;
+  keuXlsSection(ws,r,6,'RINGKASAN PER KATEGORI');
+  r++;
+  var shRow=r;
+  [['D','Kategori'],['F','Jumlah (Rp)']].forEach(function(h){
+    var c=ws.getCell(shRow,h[0]==='D'?4:6); c.value=h[1]; c.font={name:'Calibri',size:9,bold:true,color:{argb:C.muted}}; c.alignment={horizontal:h[0]==='F'?'right':'left',vertical:'middle'}; c.border={bottom:{style:'thin',color:{argb:C.line}}};
+  });
+  r++;
+  var catList=Object.keys(cats).map(function(k){return {nama:k,total:cats[k]};}).sort(function(a,b){return b.total-a.total;});
+  var catFirst=r;
+  catList.forEach(function(k){
+    var c=ws.getCell(r,4); c.value=k.nama; c.font={name:'Calibri',size:10}; c.alignment={vertical:'middle'}; c.border=keuXlsBorder();
+    var v=ws.getCell(r,6);
+    v.value={formula:'SUMIF($D$'+first+':$D$'+last+',D'+r+',$F$'+first+':$F$'+last+')',result:k.total};
+    v.numFmt=C.money; v.font={name:'Calibri',size:10}; v.alignment={horizontal:'right',vertical:'middle'}; v.border=keuXlsBorder();
+    r++;
+  });
+  var catLast=r-1;
+  if(catList.length){
+    var lc=ws.getCell(r,4); lc.value='TOTAL'; lc.font={name:'Calibri',size:10,bold:true}; lc.alignment={vertical:'middle'}; lc.border=keuXlsMediumTop();
+    var lv=ws.getCell(r,6); lv.value={formula:'SUM(F'+catFirst+':F'+catLast+')',result:total}; lv.numFmt=C.money; lv.font={name:'Calibri',size:10,bold:true}; lv.alignment={horizontal:'right',vertical:'middle'}; lv.border=keuXlsMediumTop();
+  }
+  if(list.length) ws.autoFilter={from:{row:6,column:1},to:{row:last,column:6}};
+  return ws;
+}
+
+// ---------- 4. REKAP TRANSAKSI ----------
+function keuXlsSheetTransaksi(wb,ctx){
+  var C=KEU_XLS_C;
+  var cols=['No','Tanggal','No. Order','Customer','Produk','Qty','Omzet (Rp)','HPP (Rp)','Cetakan (Rp)','Ongkir (Rp)','Laba (Rp)','Margin'];
+  var ws=keuXlsSheet(wb,'Rekap Transaksi',[5,12,14,22,44,6,15,15,15,14,15,9],'Rekap Transaksi','Periode: '+ctx.periodLabel,'Laba per order mengikuti format laporan: Omzet − HPP − Cetakan − Ongkir. Tenaga kerja & operasional ada di Detail Profit aplikasi.');
+  keuXlsHead(ws,cols,['center','center','left','left','left','center','right','right','right','right','right','right']);
+  var align=['center','center','left','left','left','center','right','right','right','right','right','right'];
+  var list=(typeof orders!=='undefined'?orders:[]).filter(function(o){return finDateInRange(o.tgl,ctx.range);})
+    .sort(function(a,b){return String(a.tgl||'').localeCompare(String(b.tgl||''))||String(a.noOrder||'').localeCompare(String(b.noOrder||''));});
+  var r=7,first=r,sumOmzet=0,sumHpp=0,sumCet=0,sumOng=0,sumLaba=0;
+  list.forEach(function(o,i){
+    var p=getProfitOrder(o);
+    var omzet=+o.total||0, hpp=+p.vendorKaos||0, cet=+p.vendorDTF||0, ong=+p.ongkir||0, laba=omzet-hpp-cet-ong;
+    sumOmzet+=omzet; sumHpp+=hpp; sumCet+=cet; sumOng+=ong; sumLaba+=laba;
+    keuXlsData(ws,r,[i+1,o.tgl||'',o.noOrder||'',o.nama||'',o.produk||'',+o.qty||0,omzet,hpp,cet,ong,laba,0],{
+      money:[6,7,8,9,10],int:[5],pct:[11],align:align,wrap:true
+    });
+    keuXlsSetFormula(ws,r,11,'G'+r+'-H'+r+'-I'+r+'-J'+r,laba);
+    keuXlsSetFormula(ws,r,12,'IF(G'+r+'=0,0,K'+r+'/G'+r+')',omzet?laba/omzet:0);
+    ws.getCell(r,11).font={name:'Calibri',size:10,bold:true,color:{argb:laba<0?C.red:C.ink}};
+    r++;
+  });
+  if(!list.length){
+    keuXlsData(ws,r,['Belum ada order pada periode ini','','','','','','','','','','',''],{color:C.muted});
+    ws.mergeCells(r,1,r,12);
+    r++;
+  }
+  var last=r-1;
+  keuXlsData(ws,r,['TOTAL','','','','','',sumOmzet,sumHpp,sumCet,sumOng,sumLaba,0],{money:[6,7,8,9,10],pct:[11],bold:true,fill:C.soft,align:align,border:keuXlsMediumTop(),height:22});
+  ws.mergeCells(r,1,r,6);
+  if(list.length){
+    ['G','H','I','J','K'].forEach(function(col,i){
+      var results=[sumOmzet,sumHpp,sumCet,sumOng,sumLaba];
+      keuXlsSetFormula(ws,r,7+i,'SUM('+col+first+':'+col+last+')',results[i]);
+    });
+  }
+  keuXlsSetFormula(ws,r,12,'IF(G'+r+'=0,0,K'+r+'/G'+r+')',sumOmzet?sumLaba/sumOmzet:0);
+  ws.getCell(r,11).font={name:'Calibri',size:10,bold:true,color:{argb:sumLaba<0?C.red:C.green}};
+  ctx.xlsRows=ctx.xlsRows||{};
+  ctx.xlsRows.transaksi={row:r,omzet:sumOmzet,hpp:sumHpp,cetakan:sumCet,ongkir:sumOng,laba:sumLaba};
+  if(list.length) ws.autoFilter={from:{row:6,column:1},to:{row:last,column:12}};
+  return ws;
+}
+
+// ---------- 5. REKAP GAJI ----------
+function keuXlsSheetGaji(wb,ctx){
+  var C=KEU_XLS_C;
+  var cols=['No','Nama','Jabatan','Gaji Pokok (Rp)','Tunjangan (Rp)','Qty Sablon','Qty Desain','Barokah Manual (Rp)','Garapan (Rp)','Total Gaji (Rp)'];
+  var ws=keuXlsSheet(wb,'Rekap Gaji',[5,24,18,16,14,11,11,16,15,17],'Rekap Gaji','Periode: '+ctx.periodLabel,'Total gaji = gaji pokok + tunjangan + barokah manual + garapan. Garapan dihitung otomatis dari Catat Produksi. Ini kewajiban gaji bulan berjalan (akrual), bukan kas keluar; total kolom ini dipakai sebagai beban Gaji Karyawan di Laba Rugi.');
+  keuXlsHead(ws,cols,['center','left','left','right','right','center','center','right','right','right']);
+  var align=['center','left','left','right','right','center','center','right','right','right'];
+  var list=(typeof karyawanData!=='undefined'?karyawanData:[]).slice();
+  var r=7,first=r;
+  var sumG=0,sumT=0,sumQ1=0,sumQ2=0,sumM=0,sumGa=0,sumTot=0;
+  list.forEach(function(k,i){
+    var qty=typeof hitungTotalQtyKaryawan==='function'?hitungTotalQtyKaryawan(ctx.y,ctx.m,k.id):{sablon:0,desain:0};
+    var manual=typeof hitungBarokahManualKaryawan==='function'?hitungBarokahManualKaryawan(ctx.y,ctx.m,k.id):0;
+    var garapan=typeof hitungUpahGarapanKaryawan==='function'?hitungUpahGarapanKaryawan(ctx.y,ctx.m,k.id):0;
+    var gp=+k.gajiPokok||0, tj=+k.tunjangan||0, tot=gp+tj+manual+garapan;
+    sumG+=gp; sumT+=tj; sumQ1+=+qty.sablon||0; sumQ2+=+qty.desain||0; sumM+=manual; sumGa+=garapan; sumTot+=tot;
+    keuXlsData(ws,r,[i+1,k.nama||'',k.jabatan||'-',gp,tj,+qty.sablon||0,+qty.desain||0,manual,garapan,tot],{money:[3,4,7,8,9],int:[5,6],align:align});
+    keuXlsSetFormula(ws,r,10,'D'+r+'+E'+r+'+H'+r+'+I'+r,tot);
+    ws.getCell(r,10).font={name:'Calibri',size:10,bold:true,color:{argb:C.green}};
+    r++;
+  });
+  if(!list.length){
+    keuXlsData(ws,r,['Belum ada data karyawan','','','','','','','','',''],{color:C.muted});
+    ws.mergeCells(r,1,r,10);
+    r++;
+  }
+  var last=r-1;
+  keuXlsData(ws,r,['TOTAL','','',sumG,sumT,sumQ1,sumQ2,sumM,sumGa,sumTot],{money:[3,4,7,8,9],int:[5,6],bold:true,fill:C.soft,align:align,border:keuXlsMediumTop(),height:22});
+  ws.mergeCells(r,1,r,3);
+  if(list.length){
+    [[4,sumG],[5,sumT],[6,sumQ1],[7,sumQ2],[8,sumM],[9,sumGa],[10,sumTot]].forEach(function(p){
+      keuXlsSetFormula(ws,r,p[0],'SUM('+keuXlsCol(p[0])+first+':'+keuXlsCol(p[0])+last+')',p[1]);
+    });
+  }
+  ctx.xlsRows=ctx.xlsRows||{};
+  ctx.xlsRows.gaji={row:r,total:sumTot,garapan:sumGa};
+  // Rincian garapan per order
+  var gItems=[];
+  if(typeof gajiGarapanItems==='function'){
+    list.forEach(function(k){
+      gajiGarapanItems(ctx.y,ctx.m,k.id).forEach(function(it){
+        gItems.push({
+          tanggal:it.order.tgl||'',
+          noOrder:it.order.noOrder||'',
+          customer:it.order.nama||'',
+          nama:it.share.nama||k.nama||'',
+          pcs:+it.share.pcs||0,
+          tarif:(it.log.upah&&+it.log.upah.tarifPerPcs)||0,
+          upah:+it.share.upah||0
+        });
+      });
+    });
+  }
+  gItems.sort(function(a,b){
+    return String(a.tanggal).localeCompare(String(b.tanggal))
+      || String(a.noOrder).localeCompare(String(b.noOrder))
+      || String(a.nama).localeCompare(String(b.nama));
+  });
+  var gr=r+2;
+  keuXlsSection(ws,gr,10,'DAFTAR ORDER & PENGERJA (GARAPAN)');
+  gr++;
+  var gcols=['No','Customer','No. Order','Tanggal','Dikerjakan','Pcs','Tarif /pcs (Rp)','Upah (Rp)'];
+  var galign=['center','left','left','center','left','center','right','right'];
+  keuXlsHeadAt(ws,gr,gcols,galign);
+  gr++;
+  if(!gItems.length){
+    keuXlsData(ws,gr,['Belum ada catatan produksi/upah pada periode ini','','','','','','',''],{color:C.muted});
+    ws.mergeCells(gr,1,gr,8);
+    gr++;
+  }
+  var gFirst=gr, gSumUpah=0, gSumPcs=0;
+  gItems.forEach(function(g,i){
+    gSumUpah+=g.upah; gSumPcs+=g.pcs;
+    keuXlsData(ws,gr,[i+1,g.customer,g.noOrder,g.tanggal,g.nama,g.pcs,g.tarif,g.upah],{money:[6,7],int:[5],align:galign});
+    gr++;
+  });
+  var gLast=gr-1;
+  if(gItems.length){
+    keuXlsData(ws,gr,['TOTAL','','','','',gSumPcs,'',gSumUpah],{money:[7],int:[5],bold:true,fill:C.soft,align:galign,border:keuXlsMediumTop(),height:22});
+    ws.mergeCells(gr,1,gr,5);
+    keuXlsSetFormula(ws,gr,6,'SUM(F'+gFirst+':F'+gLast+')',gSumPcs);
+    keuXlsSetFormula(ws,gr,8,'SUM(H'+gFirst+':H'+gLast+')',gSumUpah);
+    ws.getCell(gr,8).font={name:'Calibri',size:10,bold:true,color:{argb:C.green}};
+  }
+  if(list.length) ws.autoFilter={from:{row:6,column:1},to:{row:last,column:10}};
+  return ws;
+}
+
+// ---------- 6. BAGI HASIL ----------
+function keuXlsSheetBagiHasil(wb,ctx){
+  var C=KEU_XLS_C;
+  var ws=keuXlsSheet(wb,'Bagi Hasil',[52,14,20],'Bagi Hasil','Periode: '+ctx.periodLabel,'Dasar pembagian = laba bersih akrual bulan terpilih (total order − HPP − cetakan − gaji − operasional − penyusutan). Jika laba negatif, nilai yang dibagi = 0. Persentase mengikuti Pengaturan Gaji.');
+  keuXlsHead(ws,['Uraian','Persentase','Jumlah (Rp)'],['left','center','right']);
+  var lr=keuXlsFinSummary(ctx.y,ctx.m);
+  var laba=Math.max(0,+lr.labaBersih||0);
+  var pM=config.splitModal!=null?(+config.splitModal):40;
+  var pC=config.splitCSR!=null?(+config.splitCSR):10;
+  var pS=config.splitSaham!=null?(+config.splitSaham):70;
+  var pP=config.splitPengelola!=null?(+config.splitPengelola):30;
+  var vM=laba*pM/100, vC=laba*pC/100, sisa=laba-vM-vC, vS=sisa*pS/100, vP=sisa*pP/100, vTot=vM+vC+vS+vP;
+  var r=7, align=['left','center','right'];
+  keuXlsData(ws,r,['Laba Bersih (Akrual)','',laba],{money:[2],align:align,bold:true,fill:C.soft2,height:22});
+  var rowLaba=r; r++;
+  keuXlsData(ws,r,['Penambahan Modal',pM,0],{money:[2],pct0:[1],align:align});
+  keuXlsSetFormula(ws,r,3,'B'+r+'/100*C'+rowLaba,vM); r++;
+  keuXlsData(ws,r,['CSR / Bantuan Sosial',pC,0],{money:[2],pct0:[1],align:align});
+  keuXlsSetFormula(ws,r,3,'B'+r+'/100*C'+rowLaba,vC); r++;
+  keuXlsData(ws,r,['Sisa untuk Dibagi','',0],{money:[2],align:align,bold:true,fill:C.soft2});
+  keuXlsSetFormula(ws,r,3,'C'+rowLaba+'-C'+(rowLaba+1)+'-C'+(rowLaba+2),sisa);
+  var rowSisa=r; r++;
+  keuXlsData(ws,r,['Pemegang Saham (dari sisa)',pS,0],{money:[2],pct0:[1],align:align});
+  keuXlsSetFormula(ws,r,3,'B'+r+'/100*C'+rowSisa,vS); r++;
+  keuXlsData(ws,r,['Pengelola / Karyawan (dari sisa)',pP,0],{money:[2],pct0:[1],align:align});
+  keuXlsSetFormula(ws,r,3,'B'+r+'/100*C'+rowSisa,vP); r++;
+  keuXlsData(ws,r,['TOTAL DIBAGIKAN','',0],{money:[2],align:align,bold:true,fill:C.soft,border:keuXlsMediumTop(),height:22});
+  keuXlsSetFormula(ws,r,3,'C'+(rowLaba+1)+'+C'+(rowLaba+2)+'+C'+(rowLaba+4)+'+C'+(rowLaba+5),vTot);
+  ws.getCell(r,3).font={name:'Calibri',size:10,bold:true,color:{argb:C.brand}};
+  var lrx=keuXlsFinSummary(ctx.y,ctx.m);
+  r+=2;
+  ws.mergeCells(r,1,r,3);
+  var ncell=ws.getCell(r,1);
+  ncell.value='Catatan: laba bersih dihitung dari total order dikurangi HPP & cetakan (Rekap Transaksi), gaji akrual (Rekap Gaji), biaya operasional, dan penyusutan'
+    +(lrx.totalPenyusutan?' '+fmt(lrx.totalPenyusutan):'')
+    +' (lihat sheet Laba Rugi).';
+  ncell.font={name:'Calibri',size:9,italic:true,color:{argb:C.muted}};
+  ncell.alignment={horizontal:'left',vertical:'middle',wrapText:true};
+  ws.getRow(r).height=30;
+  return ws;
+}
+
+// ---------- 7. LABA RUGI ----------
+function keuXlsSheetLabaRugi(wb,ctx){
+  var C=KEU_XLS_C;
+  var x=keuXlsFinSummary(ctx.y,ctx.m);
+  var ws=keuXlsSheet(wb,'Laba Rugi',[8,58,20,10],'Laba Rugi','Bulan '+ctx.periodLabel,'Pendapatan dari total order bulan ini (pemasukan kas non-order tidak dihitung). HPP & cetakan mengikuti total Rekap Transaksi; gaji mengikuti Rekap Gaji (akrual); biaya operasional mengikuti sheet Operasional (termasuk ongkir, listrik, wifi, konsumsi); penyusutan dari Pengaturan. Ongkir per order di Rekap Transaksi hanya untuk melihat margin per order.');
+  keuXlsHead(ws,['Kode','Uraian','Jumlah (Rp)','Porsi'],['center','left','right','right']);
+  var align=['center','left','right','right'];
+  var xr=ctx.xlsRows||{};
+  var r=7;
+  function section(label){ keuXlsSection(ws,r,4,label); r++; }
+  section('A.  PENDAPATAN USAHA');
+  var aFirst=r;
+  keuXlsData(ws,r,['1','Penjualan Produk',x.omzetProduk,0],{money:[2],pct:[3],align:align}); r++;
+  keuXlsData(ws,r,['2','Penjualan Cetakan / Printing',x.omzetCetakan,0],{money:[2],pct:[3],align:align}); r++;
+  var aLast=r-1;
+  keuXlsData(ws,r,['','TOTAL PENDAPATAN USAHA',0,0],{money:[2],pct:[3],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:22});
+  keuXlsSetFormula(ws,r,3,'SUM(C'+aFirst+':C'+aLast+')',x.omzet);
+  var rowA=r;
+  for(var ra=aFirst;ra<=aLast;ra++){
+    var va=+ws.getCell(ra,3).value||0;
+    keuXlsSetFormula(ws,ra,4,'IF($C$'+rowA+'=0,0,C'+ra+'/$C$'+rowA+')',x.omzet?va/x.omzet:0);
+  }
+  keuXlsSetFormula(ws,rowA,4,'IF($C$'+rowA+'=0,0,C'+rowA+'/$C$'+rowA+')',1);
+  r+=2;
+
+  section('B.  BEBAN PENGELUARAN');
+  var bFirst=r;
+  keuXlsData(ws,r,['1','Beban HPP / Bahan Produksi',x.hpp,0],{money:[2],pct:[3],align:align});
+  if(xr.transaksi) keuXlsSetFormula(ws,r,3,"'Rekap Transaksi'!H"+xr.transaksi.row,x.hpp);
+  r++;
+  keuXlsData(ws,r,['2','Beban Cetakan / DTF',x.cetakan,0],{money:[2],pct:[3],align:align});
+  if(xr.transaksi) keuXlsSetFormula(ws,r,3,"'Rekap Transaksi'!I"+xr.transaksi.row,x.cetakan);
+  r++;
+  keuXlsData(ws,r,['3','Gaji Karyawan (pokok + tunjangan + barokah + garapan)',x.gaji,0],{money:[2],pct:[3],align:align});
+  if(xr.gaji) keuXlsSetFormula(ws,r,3,"'Rekap Gaji'!J"+xr.gaji.row,x.gaji);
+  r++;
+  keuXlsData(ws,r,['4','Beban Operasional (ongkir, listrik, wifi, konsumsi, dll)',x.operasional,0],{money:[2],pct:[3],align:align});
+  if(xr.operasional) keuXlsSetFormula(ws,r,3,'Operasional!F'+xr.operasional.row,x.operasional);
+  r++;
+  keuXlsData(ws,r,['5','Biaya Lain-lain',x.lainlain,0],{money:[2],pct:[3],align:align}); r++;
+  var bLast=r-1;
+  keuXlsData(ws,r,['','TOTAL BEBAN PENGELUARAN',0,0],{money:[2],pct:[3],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:22});
+  keuXlsSetFormula(ws,r,3,'SUM(C'+bFirst+':C'+bLast+')',x.totalBebanPengeluaran);
+  var rowB=r;
+  for(var rb=bFirst;rb<=bLast;rb++){
+    var vb=+ws.getCell(rb,3).value||0;
+    keuXlsSetFormula(ws,rb,4,'IF($C$'+rowB+'=0,0,C'+rb+'/$C$'+rowB+')',x.totalBebanPengeluaran?vb/x.totalBebanPengeluaran:0);
+  }
+  keuXlsSetFormula(ws,rowB,4,'IF($C$'+rowB+'=0,0,C'+rowB+'/$C$'+rowB+')',1);
+  r+=2;
+
+  section('C.  BEBAN PENYUSUTAN (NON-KAS)');
+  var cFirst=r;
+  keuXlsData(ws,r,['1','Beban Penyusutan Peralatan',x.penyusutanPeralatan,0],{money:[2],pct:[3],align:align}); r++;
+  keuXlsData(ws,r,['2','Beban Penyusutan Sewa Bangunan',x.penyusutanBangunan,0],{money:[2],pct:[3],align:align}); r++;
+  var cLast=r-1;
+  keuXlsData(ws,r,['','TOTAL PENYUSUTAN',0,0],{money:[2],pct:[3],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:22});
+  keuXlsSetFormula(ws,r,3,'SUM(C'+cFirst+':C'+cLast+')',x.totalPenyusutan);
+  var rowC=r;
+  for(var rc=cFirst;rc<=cLast;rc++){
+    var vc=+ws.getCell(rc,3).value||0;
+    keuXlsSetFormula(ws,rc,4,'IF($C$'+rowC+'=0,0,C'+rc+'/$C$'+rowC+')',x.totalPenyusutan?vc/x.totalPenyusutan:0);
+  }
+  keuXlsSetFormula(ws,rowC,4,'IF($C$'+rowC+'=0,0,C'+rowC+'/$C$'+rowC+')',1);
+  r+=2;
+
+  keuXlsData(ws,r,['','TOTAL BEBAN (B + C)',0,0],{money:[2],pct:[3],bold:true,fill:C.soft2,align:align,height:22});
+  keuXlsSetFormula(ws,r,3,'C'+rowB+'+C'+rowC,x.totalBeban);
+  keuXlsSetFormula(ws,r,4,'IF($C$'+rowA+'=0,0,C'+r+'/$C$'+rowA+')',x.omzet?x.totalBeban/x.omzet:0);
+  var rowTotalBeban=r; r++;
+
+  keuXlsData(ws,r,['','LABA BERSIH (A − TOTAL BEBAN)',0,0],{money:[2],pct:[3],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:24});
+  keuXlsSetFormula(ws,r,3,'C'+rowA+'-C'+rowTotalBeban,x.labaBersih);
+  keuXlsSetFormula(ws,r,4,'IF($C$'+rowA+'=0,0,C'+r+'/$C$'+rowA+')',x.margin/100);
+  ws.getCell(r,3).font={name:'Calibri',size:11,bold:true,color:{argb:x.labaBersih<0?C.red:C.green}};
+  r+=2;
+  return ws;
+}
+
+// ---------- 8. NERACA ----------
+function keuXlsLabaDitahanAsOf(y,m){
+  if(config.labaDitahanOverride!=null) return +config.labaDitahanOverride||0;
+  var cutoff=config.tanggalMulaiPembukuan||null;
+  var endISO=keuXlsISO(new Date(y,m+1,0));
+  var total=+config.labaDitahanArsip||0;
+  var seen={};
+  function addDate(raw){
+    var iso=String(raw||'').slice(0,10);
+    if(!iso||iso>endISO) return;
+    if(cutoff&&iso<cutoff) return;
+    var d=new Date(iso+'T00:00:00');
+    if(isNaN(d.getTime())) return;
+    seen[d.getFullYear()+'-'+d.getMonth()]=1;
+  }
+  (typeof kasirData!=='undefined'?kasirData:[]).forEach(function(t){ if(t&&t.tgl) addDate(t.tgl); });
+  (typeof orders!=='undefined'?orders:[]).forEach(function(o){ if(o&&o.tgl) addDate(o.tgl); });
+  Object.keys(seen).forEach(function(k){
+    var p=k.split('-');
+    total+=keuXlsFinSummary(+p[0],+p[1]).labaBersih;
+  });
+  return total;
+}
+function keuXlsSheetNeraca(wb,ctx){
+  var C=KEU_XLS_C;
+  var ws=keuXlsSheet(wb,'Neraca',[52,20,30],'Neraca','Posisi per '+ctx.endLabel,'Kas & piutang per akhir bulan. Persediaan memakai posisi stok saat ini. Modal awal dan laba ditahan bisa ditimpa manual lewat opsi export.');
+  keuXlsHead(ws,['Uraian','Jumlah (Rp)','Keterangan'],['left','right','left']);
+  var align=['left','right','left'];
+  var kasToko=finSaldoKas('kas_toko',ctx.endISO);
+  var kasBank=finSaldoKas('rekening_modal',ctx.endISO);
+  var cutoff=config.tanggalMulaiPembukuan||null;
+  var piutang=(typeof orders!=='undefined'?orders:[]).filter(function(o){
+    if(o.status==='Diambil') return false;
+    if(!o.tgl||String(o.tgl).slice(0,10)>ctx.endISO) return false;
+    if(cutoff&&String(o.tgl).slice(0,10)<cutoff) return false;
+    return true;
+  }).reduce(function(a,o){return a+sisaBayar(o);},0);
+  var persediaan=finPersediaanTotal();
+  var customA=config.neracaCustomAktiva||[];
+  var customP=config.neracaCustomPasiva||[];
+  var customATotal=customA.reduce(function(a,z){return a+(+z.jumlah||0);},0);
+  var customPTotal=customP.reduce(function(a,z){return a+(+z.jumlah||0);},0);
+  var totalA=kasToko+kasBank+piutang+persediaan+customATotal;
+  var modalAwal=(ctx.ovModal!=null)?ctx.ovModal:(+config.modalAwal||0);
+  var labaDitahan=(ctx.ovLaba!=null)?ctx.ovLaba:keuXlsLabaDitahanAsOf(ctx.y,ctx.m);
+  var totalP=modalAwal+labaDitahan+customPTotal;
+  var selisih=totalA-totalP;
+  var balanced=Math.abs(selisih)<1;
+  var r=7;
+  keuXlsSection(ws,r,3,'AKTIVA'); r++;
+  var aFirst=r;
+  keuXlsData(ws,r,['Kas Toko',kasToko,'Saldo per '+ctx.endLabel],{money:[1],align:align}); r++;
+  keuXlsData(ws,r,['Rekening Modal / Bank',kasBank,'Saldo per '+ctx.endLabel],{money:[1],align:align}); r++;
+  keuXlsData(ws,r,['Piutang Usaha',piutang,'Order belum lunas'],{money:[1],align:align}); r++;
+  keuXlsData(ws,r,['Persediaan Barang',persediaan,'Nilai stok saat ini'],{money:[1],align:align}); r++;
+  customA.forEach(function(z){ keuXlsData(ws,r,[z.nama||'Akun',+z.jumlah||0,z.ket||'Akun manual'],{money:[1],align:align}); r++; });
+  var aLast=r-1;
+  keuXlsData(ws,r,['TOTAL AKTIVA',0,''],{money:[1],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:22});
+  keuXlsSetFormula(ws,r,2,'SUM(B'+aFirst+':B'+aLast+')',totalA);
+  var rowA=r; r+=2;
+
+  keuXlsSection(ws,r,3,'PASIVA'); r++;
+  var pFirst=r;
+  keuXlsData(ws,r,['Modal Awal / Penyertaan',modalAwal,ctx.ovModal!=null?'Nilai manual':'Dari pengaturan'],{money:[1],align:align}); r++;
+  keuXlsData(ws,r,['Laba Ditahan',labaDitahan,ctx.ovLaba!=null?'Nilai manual':'Akumulasi laba akrual (setelah penyusutan)'],{money:[1],align:align}); r++;
+  customP.forEach(function(z){ keuXlsData(ws,r,[z.nama||'Akun',+z.jumlah||0,z.ket||'Akun manual'],{money:[1],align:align}); r++; });
+  var pLast=r-1;
+  keuXlsData(ws,r,['TOTAL PASIVA',0,''],{money:[1],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:22});
+  keuXlsSetFormula(ws,r,2,'SUM(B'+pFirst+':B'+pLast+')',totalP);
+  var rowP=r; r+=2;
+
+  keuXlsData(ws,r,['SELISIH (AKTIVA − PASIVA)',0,balanced?'Seimbang':'Perlu penyesuaian'],{money:[1],bold:true,fill:C.soft2,align:align,height:22});
+  keuXlsSetFormula(ws,r,2,'B'+rowA+'-B'+rowP,selisih);
+  ws.getCell(r,2).font={name:'Calibri',size:10,bold:true,color:{argb:balanced?C.green:C.red}};
+  ws.getCell(r,3).font={name:'Calibri',size:10,bold:true,color:{argb:balanced?C.green:C.red}};
+  r+=2;
+
+  var ttd=config.neracaTtd||{};
+  var tglTtd=new Date(ctx.endISO+'T00:00:00');
+  ws.mergeCells(r,1,r,3);
+  var dcell=ws.getCell(r,1);
+  dcell.value=(ttd.lokasi?ttd.lokasi+', ':'')+tglTtd.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  dcell.font={size:10,color:{argb:C.ink}};
+  dcell.alignment={horizontal:'right',vertical:'middle'};
+  r+=3;
+  ws.mergeCells(r,1,r,2);
+  var lcell=ws.getCell(r,1);
+  lcell.value=ttd.direktur||'Direktur';
+  lcell.font={size:10,bold:true}; lcell.alignment={horizontal:'center',vertical:'bottom'};
+  lcell.border={top:{style:'thin',color:{argb:'FF334155'}}};
+  var rcell=ws.getCell(r,3);
+  rcell.value=ttd.manager||'Manager';
+  rcell.font={size:10,bold:true}; rcell.alignment={horizontal:'center',vertical:'bottom'};
+  rcell.border={top:{style:'thin',color:{argb:'FF334155'}}};
+  ws.getRow(r).height=28;
+  return ws;
+}
+
+// ---------- 9. STOCK BARANG ----------
+function keuXlsSheetStok(wb,ctx){
+  var C=KEU_XLS_C;
+  var cols=['No','Lengan','Nama','Warna/Bahan','Ukuran','Stok Awal','Masuk','Keluar','Opname','Saldo','HPP (Rp)','Nilai Stok (Rp)','Harga Jual (Rp)','Nilai Jual (Rp)'];
+  var ws=keuXlsSheet(wb,'Stock Barang',[5,10,26,24,9,10,9,9,9,9,14,16,14,16],'Stock Barang','Posisi per '+ctx.endLabel,'Posisi stok saat ini (bukan rekap per bulan). Nilai stok = saldo × HPP; nilai jual = saldo × harga jual.');
+  keuXlsHead(ws,cols,['center','left','left','left','center','center','center','center','center','center','right','right','right','right']);
+  var align=['center','left','left','left','center','center','center','center','center','center','right','right','right','right'];
+  var list=(typeof stokSkuData!=='undefined'?stokSkuData:[]).slice().sort(function(a,b){
+    return String(a.lengan||'').localeCompare(String(b.lengan||''))||String(a.nama||'').localeCompare(String(b.nama||''))||String(a.ukuran||'').localeCompare(String(b.ukuran||''));
+  });
+  var r=7,first=r,sumSaldo=0,sumNilai=0,sumJual=0;
+  list.forEach(function(s,i){
+    var f=typeof stokSkuFinansial==='function'?stokSkuFinansial(s):{saldo:0,totalMasuk:0,totalKeluar:0};
+    var opname=(typeof stokTxData!=='undefined'?stokTxData:[]).filter(function(t){return t.skuId===s.id&&t.tipe==='opname';}).reduce(function(a,t){return a+(+t.qty||0);},0);
+    var awal=+s.stokAwal||0, masuk=+f.totalMasuk||0, keluar=+f.totalKeluar||0, saldo=awal+masuk-keluar+opname;
+    var hpp=+s.hpp||0, jual=+s.hargaJual||0, nilai=saldo*hpp, nilaiJual=saldo*jual;
+    sumSaldo+=saldo; sumNilai+=nilai; sumJual+=nilaiJual;
+    keuXlsData(ws,r,[i+1,s.lengan||'',s.nama||'',[s.warna,s.bahan].filter(Boolean).join(' / '),s.ukuran||'',awal,masuk,keluar,opname,0,hpp,0,jual,0],{
+      int:[5,6,7,8,9],money:[10,11,12,13],align:align
+    });
+    keuXlsSetFormula(ws,r,10,'F'+r+'+G'+r+'-H'+r+'+I'+r,saldo);
+    keuXlsSetFormula(ws,r,12,'J'+r+'*K'+r,nilai);
+    keuXlsSetFormula(ws,r,14,'J'+r+'*M'+r,nilaiJual);
+    r++;
+  });
+  if(!list.length){
+    keuXlsData(ws,r,['Belum ada data stock barang','','','','','','','','','','','','',''],{color:C.muted});
+    ws.mergeCells(r,1,r,14);
+    r++;
+  }
+  var last=r-1;
+  keuXlsData(ws,r,['TOTAL','','','','','','','','',sumSaldo,'',sumNilai,'',sumJual],{int:[9],money:[11,13],bold:true,fill:C.soft,border:keuXlsMediumTop(),align:align,height:22});
+  ws.mergeCells(r,1,r,9);
+  if(list.length){
+    keuXlsSetFormula(ws,r,10,'SUM(J'+first+':J'+last+')',sumSaldo);
+    keuXlsSetFormula(ws,r,12,'SUM(L'+first+':L'+last+')',sumNilai);
+    keuXlsSetFormula(ws,r,14,'SUM(N'+first+':N'+last+')',sumJual);
+  }
+  if(list.length) ws.autoFilter={from:{row:6,column:1},to:{row:last,column:14}};
+  return ws;
+}
+
+// ---------- MODAL & PROSES EXPORT ----------
+function keuXlsToggle(cb){
+  var lab=cb&&cb.closest?cb.closest('.keu-xls-opt'):null;
+  if(lab) lab.classList.toggle('on',!!cb.checked);
+}
+function keuXlsRefreshHints(){
+  var m=+((document.getElementById('keu-xls-bulan')||{}).value||0);
+  var y=+((document.getElementById('keu-xls-tahun')||{}).value||new Date().getFullYear());
+  var prevEnd=keuXlsISO(new Date(y,m,0));
+  var kas=finSaldoKas('kas_toko',prevEnd);
+  var bank=finSaldoKas('rekening_modal',prevEnd);
+  var modal=+config.modalAwal||0;
+  var laba=keuXlsLabaDitahanAsOf(y,m);
+  function ph(id,txt){ var el=document.getElementById(id); if(el) el.placeholder=txt; }
+  ph('keu-xls-ov-kas','Otomatis: '+fmt(kas));
+  ph('keu-xls-ov-bank','Otomatis: '+fmt(bank));
+  ph('keu-xls-ov-modal','Otomatis: '+fmt(modal));
+  ph('keu-xls-ov-laba','Otomatis: '+fmt(laba));
+}
+function keuOpenExportModal(){
+  var by=document.getElementById('keu-xls-bulan');
+  var ty=document.getElementById('keu-xls-tahun');
+  var now=new Date();
+  var curIdx=now.getFullYear()*12+now.getMonth();
+  var latest=null;
+  function scan(arr){ (arr||[]).forEach(function(o){
+    if(!o||!o.tgl) return;
+    var d=new Date(String(o.tgl).slice(0,10)+'T00:00:00');
+    if(isNaN(d.getTime())) return;
+    var idx=d.getFullYear()*12+d.getMonth();
+    if(idx<=curIdx&&(latest===null||idx>latest)) latest=idx;
+  }); }
+  scan(typeof orders!=='undefined'?orders:null);
+  scan(typeof kasirData!=='undefined'?kasirData:null);
+  var defIdx=(latest!==null)?latest:curIdx;
+  if(by) by.value=String(defIdx%12);
+  if(ty){
+    var years={};
+    (typeof orders!=='undefined'?orders:[]).forEach(function(o){ if(o&&o.tgl) years[+String(o.tgl).slice(0,4)]=1; });
+    (typeof kasirData!=='undefined'?kasirData:[]).forEach(function(t){ if(t&&t.tgl) years[+String(t.tgl).slice(0,4)]=1; });
+    for(var yy=now.getFullYear()-5;yy<=now.getFullYear()+1;yy++) years[yy]=1;
+    var list=Object.keys(years).map(function(v){return +v;}).filter(function(v){return v>=2000&&v<=2100;}).sort(function(a,b){return b-a;});
+    ty.innerHTML=list.map(function(v){return '<option value="'+v+'">'+v+'</option>';}).join('');
+    ty.value=String(Math.floor(defIdx/12));
+  }
+  ['keu-xls-ov-kas','keu-xls-ov-bank','keu-xls-ov-modal','keu-xls-ov-laba'].forEach(function(id){
+    var el=document.getElementById(id); if(el) el.value='';
+  });
+  keuXlsRefreshHints();
+  openModal('modal-export-keuangan');
+}
+async function keuExportLaporanKeuangan(){
+  if(typeof ExcelJS==='undefined'){
+    try{ await loadAteenaLib('ExcelJS'); }
+    catch(e){ alert('Library Excel belum termuat. Coba refresh halaman lalu ulangi.'); return; }
+  }
+  var m=parseInt(((document.getElementById('keu-xls-bulan')||{}).value),10);
+  var y=parseInt(((document.getElementById('keu-xls-tahun')||{}).value),10);
+  if(!isFinite(m)||m<0||m>11||!isFinite(y)||y<2000||y>2100){ alert('Pilih bulan dan tahun dulu.'); return; }
+  var picked={},any=false;
+  document.querySelectorAll('.keu-xls-sheet').forEach(function(cb){
+    if(cb.checked){ picked[cb.value]=true; any=true; }
+  });
+  if(!any){ alert('Pilih minimal satu sheet untuk diexport.'); return; }
+
+  var ov={};
+  var ovKas=parseFloat((document.getElementById('keu-xls-ov-kas')||{}).value);
+  var ovBank=parseFloat((document.getElementById('keu-xls-ov-bank')||{}).value);
+  var ovModal=parseFloat((document.getElementById('keu-xls-ov-modal')||{}).value);
+  var ovLaba=parseFloat((document.getElementById('keu-xls-ov-laba')||{}).value);
+  if(isFinite(ovKas)) ov.kas_toko=ovKas;
+  if(isFinite(ovBank)) ov.rekening_modal=ovBank;
+
+  closeModal('modal-export-keuangan');
+  if(typeof showNotif==='function') showNotif('Menyiapkan Excel','Laporan '+KEU_XLS_BULAN[m]+' '+y+' sedang dibuat.');
+
+  try{
+    var wb=new ExcelJS.Workbook();
+    wb.creator='Ateena Clothing Store';
+    wb.lastModifiedBy='Ateena';
+    wb.created=new Date();
+    wb.modified=new Date();
+    wb.calcProperties.fullCalcOnLoad=true;
+    var ctx={
+      y:y,m:m,
+      range:finMonthRange(y,m),
+      periodLabel:KEU_XLS_BULAN[m]+' '+y,
+      startLabel:'1 '+KEU_XLS_BULAN[m]+' '+y,
+      endLabel:new Date(y,m+1,0).getDate()+' '+KEU_XLS_BULAN[m]+' '+y,
+      startISO:keuXlsISO(new Date(y,m,1)),
+      endISO:keuXlsISO(new Date(y,m+1,0)),
+      prevEndISO:keuXlsISO(new Date(y,m,0)),
+      ov:ov,
+      ovModal:isFinite(ovModal)?ovModal:null,
+      ovLaba:isFinite(ovLaba)?ovLaba:null
+    };
+    if(picked.jurnal) keuXlsSheetJurnal(wb,ctx);
+    if(picked.piutang) keuXlsSheetPiutang(wb,ctx);
+    if(picked.operasional) keuXlsSheetOperasional(wb,ctx);
+    if(picked.transaksi) keuXlsSheetTransaksi(wb,ctx);
+    if(picked.gaji) keuXlsSheetGaji(wb,ctx);
+    if(picked.bagi) keuXlsSheetBagiHasil(wb,ctx);
+    if(picked.labarugi) keuXlsSheetLabaRugi(wb,ctx);
+    if(picked.neraca) keuXlsSheetNeraca(wb,ctx);
+    if(picked.stok) keuXlsSheetStok(wb,ctx);
+
+    var buf=await wb.xlsx.writeBuffer();
+    var blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='LaporanKeuangan_'+KEU_XLS_BULAN[m]+'_'+y+'.xlsx';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); },1500);
+    if(typeof showNotif==='function') showNotif('Excel selesai dibuat',a.download+' sedang diunduh.');
+  }catch(err){
+    console.error(err);
+    alert('Gagal membuat Excel: '+(err&&err.message?err.message:err));
+  }
+}
+
 
 var _lrTab=0;
 function lrSwitchTab(idx){
